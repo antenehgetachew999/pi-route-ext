@@ -24,7 +24,7 @@ Cost- and policy-aware model routing plugin for `@earendil-works/pi-coding-agent
 | Engine | `rules` (`RulesEngine`, no LLM); set in `config/route-ext.yaml` (`engine:`) or `ROUTE_EXT_ENGINE` |
 | Policy | `policy/policy.yaml` version 0.3.0, frozen at tag `policy-v0.3.0-frozen` |
 | Plugin build | tag `route-ext-v0.3.1` (adds quota recovery T-16; policy unchanged) |
-| Models | strong `google/gemini-3.8-flash`, cheap `openrouter/nvidia/nemotron-3.5-lightning:free` |
+| Models | strong `google/gemini-4-hydrogen` (policy 0.4.0; `gemini-3.8-flash` in the 0.3.0 runs), cheap `openrouter/nvidia/nemotron-3.5-lightning:free` |
 | Keys | `GEMINI_API_KEY_1..n`, `OPENROUTER_API_KEY_1..n` (free tier, used in turn) |
 | Run caps (A, B and Best alike) | 30 model turns, 4 GB memory, 10 GB disk (Daytona) |
 

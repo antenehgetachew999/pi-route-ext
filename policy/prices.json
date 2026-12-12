@@ -1,21 +1,21 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-12",
   "note": "Rates populated from Pi 1.8.0 catalog cost_rates observed in E3/log.jsonl and E1/E2/E3 cache behavior. Re-check provider pages before final.",
   "models": {
     "strong": {
       "provider": "google",
-      "id": "gemini-3.8-flash",
-      "base_input_usd_per_mtok": 0.75,
-      "output_usd_per_mtok": 3.75,
-      "cache_read_multiplier": 0.1,
+      "id": "gemini-4-hydrogen",
+      "base_input_usd_per_mtok": 1.5,
+      "output_usd_per_mtok": 7.5,
+      "cache_read_multiplier": 0.05,
       "cache_write_multiplier_5m": 1.0,
       "cache_write_multiplier_1h": 1.0,
       "cache_lifetime_s": 300,
-      "verified": "Pi 1.8.0 catalog cost_rates observed in E3/log.jsonl: input=0.75, output=3.75, cacheRead=0.075 (0.1x), cacheWrite=0 (implicit caching, no write premium). promptCache was null in catalog; 300s fallback TTL.",
+      "verified": "Pi 1.8.0 catalog (google.json) for gemini-4-hydrogen: input=1.5, output=7.5, cacheRead=0.075 (0.05x), cacheWrite=0. Same API and cache behaviour assumed as gemini-3.8-flash (implicit caching, 300s fallback TTL).",
       "reference": {
-        "input_usd_per_mtok": 0.75,
-        "output_usd_per_mtok": 3.75,
-        "source": "Google AI Studio paid-tier list price for gemini-3.8-flash (Pi 1.8.0 catalog, same as E3)",
+        "input_usd_per_mtok": 1.5,
+        "output_usd_per_mtok": 7.5,
+        "source": "Pi 1.8.0 catalog for google/gemini-4-hydrogen; OpenRouter listing google/gemini-4-hydrogen shows the same 1.5/7.5 per M",
         "checked": "2026-12-12"
       }
     },

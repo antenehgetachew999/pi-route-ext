@@ -5,7 +5,8 @@
 - Harbor environment: Daytona (`-e daytona`, `harbor[daytona]` extra) for all A/B/Best runs; local Docker was too slow to pull task images on the owner's connection (oracle hello-world: verifier apt-get at ~49 kB/s, reward 0 locally; reward 1.0 on Daytona, 2026-12-11). `scripts/harbor_run.sh` takes `HARBOR_ENV` (default docker). On Daytona every task runs with `--override-storage-mb 10240` (tasks request 16 GB; Daytona's per-sandbox maximum is 10 GB). Pi retry settings in the sandbox: 8 retries, 4 s base, 60 s cap (adapter).
 - Dataset: `swe-rebench/swe-rebench-leaderboard` in the Harbor package registry pinned to `swe-rebench/swe-rebench-leaderboard@sha256:ebe7444e313a0d8db94fa541139826eaebe2b0abcd4900c6f73e750494910dca` (860 tasks, the version that contains all five held-out ids; `heldout_ids.txt`). Tuning ids (`tuning_ids.txt`) share no repository with the held-out ids
 - Docker: 28.2.2
-- Models: strong = gemini-3.8-flash (provider google); cheap = nvidia/nemotron-3.5-lightning:free (provider openrouter)
+- Models: strong = gemini-4-hydrogen (provider google) from policy 0.4.0, gemini-3.8-flash up to 0.3.0; cheap = nvidia/nemotron-3.5-lightning:free (provider openrouter)
 - policy.yaml version: 0.1.0
 - Keys (2026-12-12): free tiers only (tutors' $0 rule). Gemini AI Studio free-tier keys in separate projects (`GEMINI_API_KEY_1..n`, 20 requests/day/model/project for gemini-3.8-flash, observed 429 `GenerateRequestsPerDayPerProjectPerModel-FreeTier`), OpenRouter `:free` (`OPENROUTER_API_KEY_1..n`, 50 requests/day per account). Rotated by `src/keys/pool.ts` (E5). Keys live only in `.env` (gitignored) and the sandbox environment.
 - Run caps: `max_turns=30`, Daytona `--override-storage-mb 10240 --override-memory-mb 4096`, concurrency 2 (`scripts/harbor_run.sh`).
+- Harbor CPUs: `HARBOR_CPUS` (optional, `--override-cpus`) from 2026-12-12; speed only, logged in each job config.json.

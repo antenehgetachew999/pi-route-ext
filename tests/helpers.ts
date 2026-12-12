@@ -6,7 +6,7 @@ import { loadPolicy, loadPrices, PACKAGE_ROOT } from "../src/config.ts";
 import type { Msg } from "../src/signals.ts";
 import type { RouterConfig } from "../src/config.ts";
 
-export const STRONG = { provider: "google", model: "gemini-3.8-flash" };
+export const STRONG = { provider: "google", model: "gemini-4-hydrogen" };
 export const CHEAP = { provider: "openrouter", model: "nvidia/nemotron-3.5-lightning:free" };
 
 export const policy = () => loadPolicy(join(PACKAGE_ROOT, "policy/policy.yaml"));

@@ -19,7 +19,7 @@ Every rule id below exists in code, and every id the code can write to `policy_r
 
 | Key | Model | Tier |
 |---|---|---|
-| strong | google / gemini-3.8-flash | 3 |
+| strong | google / gemini-4-hydrogen (policy 0.4.0; gemini-3.8-flash up to 0.3.0) | 3 |
 | cheap | openrouter / nvidia/nemotron-3.5-lightning:free | 1 |
 
 Pinned default (`/route off` and baseline A): **strong**.

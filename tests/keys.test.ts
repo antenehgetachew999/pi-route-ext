@@ -37,10 +37,10 @@ test("labels carry the key number only, never the key", () => {
 test("receipt: actual spend $0 next to reference spend at published prices", () => {
   const usage = (input: number, output: number) => ({ input, output, cacheRead: 0, cacheWrite: 0, cacheWrite1h: 0, reasoning: 0, cost_total: 0, totalFromProvider: true, latency_ms: 1 });
   const rec = (model: string, u: ReturnType<typeof usage>) => ({ run_id: "r", task_id: "t", policy_version: "x", level: "L1", switched: false, floor_applied: false, to: { provider: "p", model, effort: "medium" }, usage: u }) as any;
-  const r = buildReceipt([rec("gemini-3.8-flash", usage(1_000_000, 100_000)), rec("nvidia/nemotron-3.5-lightning:free", usage(1_000_000, 1_000_000))], prices(), false);
+  const r = buildReceipt([rec("gemini-4-hydrogen", usage(1_000_000, 100_000)), rec("nvidia/nemotron-3.5-lightning:free", usage(1_000_000, 1_000_000))], prices(), false);
   assert.equal(r.actual_spend_usd, 0);
-  // strong 0.75 + 0.1*3.75 = 1.125 ; cheap 0.05 + 0.16 = 0.21
-  assert.equal(r.reference_spend_usd, 1.335);
+  // strong 1.5 + 0.1*7.5 = 2.25 ; cheap 0.05 + 0.16 = 0.21
+  assert.equal(r.reference_spend_usd, 2.46);
   assert.equal(r.tokens_in, 2_000_000);
 });
 

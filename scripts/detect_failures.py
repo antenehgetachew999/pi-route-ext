@@ -85,7 +85,7 @@ def main():
     ap.add_argument("files", nargs="+")
     ap.add_argument("--config", default="BEST", help="run_id prefix to include (BEST, A, B); empty for all")
     ap.add_argument("--min-dwell", type=int, default=3)
-    ap.add_argument("--strong", default="google/gemini-3.8-flash")
+    ap.add_argument("--strong", default="google/gemini-4-hydrogen")
     ap.add_argument("--cheap", default="openrouter/nvidia/nemotron-3.5-lightning:free")
     a = ap.parse_args()
     tiers = {}

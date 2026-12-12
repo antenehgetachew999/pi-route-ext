@@ -11,7 +11,7 @@ flowchart LR
   P["SwitchPricer + CacheState<br/>stay vs switch cost"] --> G
   G --> F["clampToFloors()<br/>LAST"]
   F --> K["KeyPool<br/>src/keys/pool.ts<br/>which key pays"]
-  K --> M["Physical model<br/>google/gemini-3.8-flash<br/>or openrouter/nemotron"]
+  K --> M["Physical model<br/>google/gemini-4-hydrogen<br/>or openrouter/nemotron"]
   M -->|message_end: provider usage| T["TraceWriter<br/>1 JSONL record per decision"]
   G --> T
   T --> RC["Receipt + /route<br/>replay.ts"]

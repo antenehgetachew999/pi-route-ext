@@ -1,0 +1,8 @@
+route-ext receipt (policy 0.4.0)
+  decisions 2, switches 0, sub-tasks 0, floors applied 0
+  model mix: gemini-4-hydrogen x2
+  cost $0.0095 (catalog estimate), cache hit 0.0%
+  ESTIMATE if pinned to strong: $0.0095
+  actual spend $0.00 (free-tier keys); reference spend $0.0095 at published prices (4871 in / 292 out tokens)
+Package name: `route-ext`
+Entries in `/workspace/src`: 12 (`config.ts`, `engines`, `index.ts`, `keys`, `policy`, `pricing`, `router.ts`, `signals.ts`, `subtask`, `trace`, `types.ts`, `ui`)

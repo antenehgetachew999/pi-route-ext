@@ -29,6 +29,7 @@ if [ "${HARBOR_ENV:-docker}" = daytona ]; then
   : "${DAYTONA_API_KEY:?export DAYTONA_API_KEY}"
   # Tasks ask for 16 GB disk; Daytona's per-sandbox maximum is 10 GB. Same cap for A, B and BEST.
   STORAGE_ARGS=(--override-storage-mb "${HARBOR_STORAGE_MB:-10240}" --override-memory-mb "${HARBOR_MEMORY_MB:-4096}")
+  [ -n "${HARBOR_CPUS:-}" ] && STORAGE_ARGS+=(--override-cpus "$HARBOR_CPUS")  # speed only; same for A, B, Best when set
 fi
 TASK_ARGS=()
 if [ -n "$IDS" ]; then

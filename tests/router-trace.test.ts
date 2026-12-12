@@ -47,7 +47,7 @@ test("a step-down after steady progress is priced and recorded as a switch", asy
   assert.equal(d.record.switched, true);
   assert.equal(d.record.policy_rule, "stepdown.progress");
   assert.ok(d.record.est && d.record.est.breakeven_met);
-  assert.match(explain(d.record), /switched gemini-3.8-flash -> nvidia/);
+  assert.match(explain(d.record), /switched gemini-4-hydrogen -> nvidia/);
   w.flushPending("test");
 });
 
@@ -120,7 +120,7 @@ test("R7 receipt: model mix, cost, cache hit rate and the labelled ESTIMATE of s
   }
   const rc = buildReceipt(w.done, prices(), false);
   assert.equal(rc.decisions, 3);
-  assert.equal(rc.model_mix["gemini-3.8-flash"], 3);
+  assert.equal(rc.model_mix["gemini-4-hydrogen"], 3);
   assert.equal(rc.cost_usd, 0.006);
   assert.equal(rc.cache_hit_rate, 0.6);
   assert.equal(rc.est_label, "ESTIMATE");

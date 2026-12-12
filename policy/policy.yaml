@@ -1,7 +1,7 @@
-# Policy v0.3.0 (tuned on non-held-out tasks; frozen before held-out runs). v0.2.0 added provider_errors; v0.3.0 tightens stepdown.progress. spec/CHANGELOG.md. Plain-language explanation lives in POLICY.md. Schema: spec/03-policy-schema.md
-version: "0.3.0"
+# Policy v0.4.0 (frozen before the Hydrogen held-out runs). v0.2.0 added provider_errors; v0.3.0 tightens stepdown.progress (tuned on non-held-out tasks); v0.4.0 changes ONLY the strong model id (free-tier quota, CHANGELOG v0.4.0), no rule or threshold changed. spec/CHANGELOG.md. Plain-language explanation lives in POLICY.md. Schema: spec/03-policy-schema.md
+version: "0.4.0"
 models:
-  strong: { provider: google,     id: gemini-3.8-flash,                   tier: 3 }
+  strong: { provider: google,     id: gemini-4-hydrogen,                  tier: 3 }
   cheap:  { provider: openrouter, id: nvidia/nemotron-3.5-lightning:free, tier: 1 }
 allowed_models: [strong, cheap]
 pinned_default: strong
