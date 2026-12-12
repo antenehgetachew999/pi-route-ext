@@ -10,3 +10,4 @@
 - Keys (2026-12-12): free tiers only (tutors' $0 rule). Gemini AI Studio free-tier keys in separate projects (`GEMINI_API_KEY_1..n`, 20 requests/day/model/project for gemini-3.8-flash, observed 429 `GenerateRequestsPerDayPerProjectPerModel-FreeTier`), OpenRouter `:free` (`OPENROUTER_API_KEY_1..n`, 50 requests/day per account). Rotated by `src/keys/pool.ts` (E5). Keys live only in `.env` (gitignored) and the sandbox environment.
 - Run caps: `max_turns=30`, Daytona `--override-storage-mb 10240 --override-memory-mb 4096`, concurrency 2 (`scripts/harbor_run.sh`).
 - Harbor CPUs: `HARBOR_CPUS` (optional, `--override-cpus`) from 2026-12-12; speed only, logged in each job config.json.
+- `.env.example` (2026-12-12): lists the variables the runs use: numbered key pools `GEMINI_API_KEY_n` / `OPENROUTER_API_KEY_n`, `DAYTONA_API_KEY`, optional `HARBOR_*` and `ROUTE_EXT_*` settings, and `EXP_MODEL_A/B` for E1-E4. Names only, no values.
