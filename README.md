@@ -63,7 +63,7 @@ set -a; . ./.env; set +a; HARBOR_ENV=daytona HARBOR_CPUS=4 bash scripts/harbor_r
 
 ## Credit and what is ours
 - **Harbor's Pi agent:** `harbor_adapter/route_ext_agent.py` subclasses Harbor's built-in Pi agent (Harbor 0.28.0) and reuses its install and run steps. The subclass's additions are ours: Pi version pin, plugin install, retry settings, key and setting pass-through, trace download path.
-- **Starter kit:** `spec/`, `AGENTS.md`, `PLAN.md`, `START_HERE.md`, `experiments/` (E0–E4), `scripts/switch_math.py`, `scripts/scenario_numbers.py` and the `interim/` templates came from `trp2-interim-kit`, prepared with an AI assistant before the build. Every change since is logged in `spec/CHANGELOG.md`.
+- **Starter kit:** `spec/`, `AGENTS.md`, `experiments/` (E0–E4), `scripts/switch_math.py`, `scripts/scenario_numbers.py` and the `interim/` templates came from `trp2-interim-kit`, prepared with an AI assistant before the build. Every change since is logged in `spec/CHANGELOG.md`.
 - **Written in this repository** (with an AI coding assistant, reviewed by the owner):
   - the plugin `src/` and its tests `tests/`;
   - `harbor_adapter/`;
