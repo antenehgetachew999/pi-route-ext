@@ -455,6 +455,8 @@
     "total": 1.4945
    },
    "reference_usd_per_passed_task": null,
+   "paid_usd_per_passed_task_split": null,
+   "reference_usd_per_passed_task_split": null,
    "tokens": {
     "cached_input": 2052079,
     "uncached_input": 594196,
@@ -479,6 +481,8 @@
     "total": 0.0379
    },
    "reference_usd_per_passed_task": null,
+   "paid_usd_per_passed_task_split": null,
+   "reference_usd_per_passed_task_split": null,
    "tokens": {
     "cached_input": 3005376,
     "uncached_input": 304680,
@@ -503,6 +507,18 @@
     "total": 2.4005
    },
    "reference_usd_per_passed_task": 2.4005,
+   "paid_usd_per_passed_task_split": {
+    "cached_input": 0.0,
+    "uncached_input": 0.0,
+    "output": 0.0,
+    "total": 0.0
+   },
+   "reference_usd_per_passed_task_split": {
+    "cached_input": 0.2492,
+    "uncached_input": 1.3608,
+    "output": 0.7905,
+    "total": 2.4005
+   },
    "tokens": {
     "cached_input": 3475772,
     "uncached_input": 992686,

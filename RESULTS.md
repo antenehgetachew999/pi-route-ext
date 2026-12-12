@@ -56,11 +56,11 @@ The held-out ids are those in [HELDOUT.md](HELDOUT.md), all 5 of them, and only 
 
 ## Per configuration
 
-| Config | Tasks passed | Cost per passed task, prices paid | Cost per passed task, reference | Total reference cost: cached / uncached / output = total | Cache hit | Median latency per LLM call ms | Median wall-clock per task s | Switches |
+| Config | Tasks passed | Cost per passed task, prices paid: cached / uncached / output = total | Cost per passed task, reference: cached / uncached / output = total | Total reference cost: cached / uncached / output = total | Cache hit | Median latency per LLM call ms | Median wall-clock per task s | Switches |
 |---|---|---|---|---|---|---|---|---|
-| A | **0/5** | n/a (no task passed); total paid $0 | n/a; total $1.4945 | $0.1539 / $0.8913 / $0.4493 = $1.4945 | 0.775 | 2,484 | 222 | 0 |
-| B | **0/5** | n/a (no task passed); total paid $0 | n/a; total $0.0379 | $0.0150 / $0.0152 / $0.0076 = $0.0379 | 0.908 | 1,258 | 200 | 0 |
-| Best | **1/5** | $0 | $2.4005 | $0.2492 / $1.3608 / $0.7905 = $2.4005 | 0.778 | 2,908 | 277 | 2 |
+| A | **0/5** | n/a (no task passed); total paid $0 / $0 / $0 = $0 | n/a (no task passed); total $0.1539 / $0.8913 / $0.4493 = $1.4945 | $0.1539 / $0.8913 / $0.4493 = $1.4945 | 0.775 | 2,484 | 222 | 0 |
+| B | **0/5** | n/a (no task passed); total paid $0 / $0 / $0 = $0 | n/a (no task passed); total $0.0150 / $0.0152 / $0.0076 = $0.0379 | $0.0150 / $0.0152 / $0.0076 = $0.0379 | 0.908 | 1,258 | 200 | 0 |
+| Best | **1/5** | $0 / $0 / $0 = $0 | $0.2492 / $1.3608 / $0.7905 = $2.4005 | $0.2492 / $1.3608 / $0.7905 = $2.4005 | 0.778 | 2,908 | 277 | 2 |
 
 ## Where Best did worse than A, and what the numbers say
 - **Best cost more than A.** $2.40 against $1.49 at reference prices, 61% more, on the same strong model. Routing saved nothing: Best stayed on Hydrogen for 147 of its 155 calls, because the no-progress signal kept asking for the strong model.

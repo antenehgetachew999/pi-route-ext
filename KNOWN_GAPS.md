@@ -85,6 +85,16 @@ Every known gap, limit and confound, numbered so RESULTS.md, FAILURES.md and CLA
 
 25. **The repo was put under git after the interim, on 2026-12-12.**
     - The interim files (`interim/`, `PREDICTIONS.md`) are unchanged since the interim submission, but the first commit (`7cd1f4f`) cannot prove that by itself.
-    - There is no `HELDOUT.md`; the held-out ids are in `heldout_ids.txt`.
+    - `HELDOUT.md` holds the held-out list exactly as received. It was committed after the held-out runs, in `d018c30`; it was not in the repo when they ran. The runs read `heldout_ids.txt`, the same five ids one per line, which has been in the repo since the first commit (`7cd1f4f`).
 26. **The task outcome in `traces/` is attached after the run.** The plugin writes `outcome` as null, because the test result exists only after the agent stops. `scripts/attach_outcomes.py` fills `outcome` in the `traces/` copies from each trial's verifier files and records where it came from (`outcome.source`). The originals under `runs/` keep null.
 27. **"Default effort" for A and B is Pi's medium thinking level** as set by route-ext pinned mode, not each provider's own default.
+
+## More routing and estimator limits
+28. **Effort only goes up.**
+    - Best ran at high effort on 143 of its 155 decisions. In every task it reached high between decisions 2 and 5, and it never came back down.
+    - A failure signal raises effort, and no rule lowers it: a refused step-down, `stepup.no_progress` at the top tier (`src/policy/gate.ts:219`) and "no signal" all keep the current effort.
+    - A ran at medium throughout. This is the main reason Best cost 61% more than A on the same model (RESULTS.md, FAILURES.md).
+29. **A cache predicted warm can still miss.**
+    - On 20 of 119 Hydrogen calls, the router judged the cache warm, but the provider read 0 tokens from it. Example: copier decision 16, 17.9 s idle, 60,160 tokens uncached.
+    - Gemini's implicit cache is best-effort. Over all calls it covered 81% of the tokens the router expected (`runs/analysis/drift_best.json`).
+    - The estimator has no hit-rate factor, so these calls are priced as cached. They are part of the 56% underestimate in gap 16.

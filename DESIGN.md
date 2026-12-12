@@ -56,6 +56,7 @@ switch(B) = covered_B·r_B·p_B + (P+N−covered_B)·w_B·p_B + O·q_B     cover
 
 - A cache is warm if the model's last request started less than 0.9 × its cache lifetime ago, with no compaction and no prefix change since (`src/pricing/cache-state.ts`).
 - A step-down must pay back within `horizon_calls` (6) calls by at least `margin_pct` (10%): break-even `k* = (switch − stay) / (c_A − c_B)`, where c is the steady per-call cost. Otherwise it must happen when A's cache is already cold.
+- **The cache-write premium w** multiplies only the uncached part, `(P + N − covered)·w·p`, so a cold switch charges the whole prefix at `w·p`. Both models here have w = 1.0 (Gemini implicit caching has no write charge; Nemotron `:free` bills $0), so there is no premium. With w = 1.25, a cold switch would cost 25% more on input.
 - Both estimates go into every decision record (`est`), next to the usage the provider reported after the call.
 - With the cheap model free (p_B = 0), any step-down pays on price alone. What decides is whether the step-down rule's progress condition is met.
 
@@ -71,6 +72,8 @@ switch(B) = covered_B·r_B·p_B + (P+N−covered_B)·w_B·p_B + O·q_B     cover
 - Two causes. First, the estimate treats the whole prefix as cached when the cache is warm, but Gemini's implicit cache covered 81% of it: the uncached remainder adds about $0.89. Second, thinking tokens are billed as output, and the estimate does not model them: they add about $0.50 (39K estimated against 105K reported output tokens).
 - Nemotron (8 calls) is free, so its cost error is $0. Its cache estimate was too high as well (253K estimated against 165K reported).
 - Effect on decisions: the error makes staying on the strong model look cheaper than it is, so the estimator leans against switching. Example: copier decision 28 estimated stay at $0.0135 and switch at $0. With a free cheap model, the step-down pays from the first call either way.
+
+**Worked switch** (copier decision 28, every figure traced to a trace line), and when a switch pays: `runs/analysis/switch_example.md`.
 
 ## Two routing levels (R4)
 

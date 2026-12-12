@@ -7,7 +7,7 @@ Figures (brief, "How you prove it"):
 - tasks passed out of the held-out total (verifier reward == 1)
 - cost at the prices PAID (all keys free tier: $0), split into cached input, uncached input and output;
   the same split at REFERENCE prices (policy/prices.json `reference`; cached input at the reference input price
-  times the model's cache_read_multiplier), and cost per passed task
+  times the model's cache_read_multiplier), and cost per passed task, total and split the same way
 - cache hit rate = cacheRead / (input + cacheRead + cacheWrite), the receipt's definition (src/ui/receipt.ts)
 - median latency per LLM call = median of usage.latency_ms over calls that returned HTTP 200
 - wall-clock time per task = Harbor trial finished_at - started_at (setup + agent + verifier), and agent time
@@ -115,6 +115,11 @@ def main():
             "paid_usd_per_passed_task": 0.0 if passed else None,
             "reference_usd": ref,
             "reference_usd_per_passed_task": round(ref["total"] / passed, 4) if passed else None,
+            # The same split per passed task: cached input / uncached input / output (None if nothing passed).
+            "paid_usd_per_passed_task_split": ({k: 0.0 for k in ("cached_input", "uncached_input", "output", "total")}
+                                               if passed else None),
+            "reference_usd_per_passed_task_split": ({k: round(ref[k] / passed, 4) for k in ("cached_input", "uncached_input", "output", "total")}
+                                                    if passed else None),
             "tokens": tok,
             "cache_hit_rate": round(tok["cached_input"] / (tok["cached_input"] + tok["uncached_input"]), 3),
             "median_latency_ms": statistics.median(lat) if lat else None,
