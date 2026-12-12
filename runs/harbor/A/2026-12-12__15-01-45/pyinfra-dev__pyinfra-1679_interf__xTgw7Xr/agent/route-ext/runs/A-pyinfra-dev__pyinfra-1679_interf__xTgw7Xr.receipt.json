@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "A-pyinfra-dev__pyinfra-1679_interf__xTgw7Xr",
+  "task_id": "pyinfra-dev",
+  "policy_version": "0.3.0",
+  "decisions": 31,
+  "switches": 0,
+  "model_mix": {
+    "gemini-3.8-flash": 31
+  },
+  "cost_usd": 0.086674,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.695,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.086674,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.187896,
+  "tokens_in": 215673,
+  "tokens_out": 6971,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

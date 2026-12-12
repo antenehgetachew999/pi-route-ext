@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "B-sigma67__ytmusicapi-909_interfac__7gHJKEg",
+  "task_id": "sigma67",
+  "policy_version": "0.3.0",
+  "decisions": 31,
+  "switches": 0,
+  "model_mix": {
+    "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "cost_usd": 0,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.911,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.121187,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.032761,
+  "tokens_in": 623793,
+  "tokens_out": 9821,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "A-copier-org__copier-2646__bhsNbaA",
+  "task_id": "copier-org",
+  "policy_version": "0.3.0",
+  "decisions": 31,
+  "switches": 0,
+  "model_mix": {
+    "gemini-3.8-flash": 31
+  },
+  "cost_usd": 0.081014,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.361,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.081014,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.117794,
+  "tokens_in": 150919,
+  "tokens_out": 1228,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

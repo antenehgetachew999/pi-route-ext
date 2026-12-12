@@ -1,0 +1,24 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-copier-org__copier-2646__qnWPNm3",
+  "task_id": "copier-org",
+  "policy_version": "0.3.0",
+  "decisions": 31,
+  "switches": 1,
+  "model_mix": {
+    "gemini-3.8-flash": 17,
+    "nvidia/nemotron-3.5-lightning:free": 14
+  },
+  "cost_usd": 0.0234,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.753,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.059048,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.049888,
+  "tokens_in": 212443,
+  "tokens_out": 2070,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

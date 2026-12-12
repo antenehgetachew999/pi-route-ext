@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "A-olofk__fusesoc-776_interface__PbQLEP9",
+  "task_id": "olofk",
+  "policy_version": "0.3.0",
+  "decisions": 30,
+  "switches": 0,
+  "model_mix": {
+    "gemini-3.8-flash": 30
+  },
+  "cost_usd": 0.099713,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.695,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.099713,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.226226,
+  "tokens_in": 269499,
+  "tokens_out": 6427,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}
