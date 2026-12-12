@@ -65,7 +65,7 @@ Every known gap, limit and confound, numbered so RESULTS.md, FAILURES.md and CLA
     - Nemotron `:free` has no price; we use OpenRouter's paid listing of the same model ($0.05 / $0.16).
     - Both checked 2026-12-12.
 15. **The switch-cost estimate leaves out** prefix growth between calls, output-length differences between models, thinking tokens, latency, and the cost of a lower pass rate (spec/05).
-16. **There is no drift report.** spec/05 names `scripts/drift_report.py`, which would compare estimated and reported cache tokens per call; it was not written. Both numbers are in every decision record, but nobody has summarised them.
+16. **The estimator underestimates Hydrogen's cost by 56%.** `scripts/drift_report.py` (written after the held-out runs, from the existing traces; no rerun) compares estimates with reported usage: $1.05 estimated against $2.37 reported over 119 calls. It assumes a warm cache covers the whole prefix, but Gemini's implicit cache covered 81%. It also does not model thinking tokens, which are billed as output. Input token counts are within 5%. The error biases the gate towards staying on the strong model. It was not corrected, because changing the pricer now would be tuning after the held-out runs.
 17. **The Jev engine (R2) was not used on held-out tasks.** Best uses the rules engine. Jev was only checked in development.
 18. **There is no S2 detector.** The interim did not submit S2, and `detect_failures.py` does not implement it.
 

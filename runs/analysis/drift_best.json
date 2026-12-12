@@ -1,0 +1,32 @@
+{
+ "gemini-4-hydrogen": {
+  "calls": 119,
+  "warm_estimates": 119,
+  "warm_and_provider_reported_cache_read": 99,
+  "cold_estimates": 0,
+  "cold_but_provider_reported_cache_read": 0,
+  "cached_tokens_est_total": 4108265,
+  "cached_tokens_reported_total": 3311036,
+  "input_tokens_est_total": 4410182,
+  "input_tokens_reported_total": 4204068,
+  "cost_est_total_usd": 1.0504,
+  "cost_reported_total_usd": 2.3739,
+  "cost_ratio_est_over_reported": 0.442,
+  "median_abs_cost_error_usd": 0.00284
+ },
+ "nvidia/nemotron-3.5-lightning:free": {
+  "calls": 8,
+  "warm_estimates": 6,
+  "warm_and_provider_reported_cache_read": 4,
+  "cold_estimates": 2,
+  "cold_but_provider_reported_cache_read": 0,
+  "cached_tokens_est_total": 253184,
+  "cached_tokens_reported_total": 164736,
+  "input_tokens_est_total": 384209,
+  "input_tokens_reported_total": 253184,
+  "cost_est_total_usd": 0,
+  "cost_reported_total_usd": 0.0,
+  "cost_ratio_est_over_reported": null,
+  "median_abs_cost_error_usd": 0.0
+ }
+}

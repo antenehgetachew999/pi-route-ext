@@ -1,6 +1,6 @@
 # DESIGN: route-ext
 
-route-ext is a Pi 1.8.0 plugin that registers a virtual model, `router/auto`. Pi calls its `route()` before every model request, and route-ext answers with the physical model, effort and API key for that request. It does not edit what Pi sends.
+route-ext is a Pi 1.8.0 plugin that registers a virtual model, `router/auto`. Pi calls its `route()` before every model request, and route-ext answers with the physical model, effort and API key for that request. It does not edit what Pi sends, with one exception: after a provider error that means a dead key (quota), it appends one hidden note at the end of the context so Pi continues on the next key (T-16, KNOWN_GAPS 20). The front of the request, and so the cache prefix, is never changed.
 
 ```mermaid
 flowchart LR
@@ -58,6 +58,19 @@ switch(B) = covered_B·r_B·p_B + (P+N−covered_B)·w_B·p_B + O·q_B     cover
 - A step-down must pay back within `horizon_calls` (6) calls by at least `margin_pct` (10%): break-even `k* = (switch − stay) / (c_A − c_B)`, where c is the steady per-call cost. Otherwise it must happen when A's cache is already cold.
 - Both estimates go into every decision record (`est`), next to the usage the provider reported after the call.
 - With the cheap model free (p_B = 0), any step-down pays on price alone. What decides is whether the step-down rule's progress condition is met.
+
+**Estimates against reported usage** (`scripts/drift_report.py traces/*.jsonl`, output in `runs/analysis/drift_best.json`). This covers 127 of Best's 132 successful calls. The other 5 are the first call of each task, which has no prefix to estimate.
+
+| Gemini 4 Hydrogen, 119 calls | Estimated | Reported |
+|---|---|---|
+| Input tokens | 4.41M | 4.20M |
+| Cached tokens | 4.11M | 3.31M |
+| Cost (reference prices) | $1.05 | $2.37 |
+
+- Token counts are within 5%. The cost is underestimated by 56% (ratio 0.44; median error per call $0.003).
+- Two causes. First, the estimate treats the whole prefix as cached when the cache is warm, but Gemini's implicit cache covered 81% of it: the uncached remainder adds about $0.89. Second, thinking tokens are billed as output, and the estimate does not model them: they add about $0.50 (39K estimated against 105K reported output tokens).
+- Nemotron (8 calls) is free, so its cost error is $0. Its cache estimate was too high as well (253K estimated against 165K reported).
+- Effect on decisions: the error makes staying on the strong model look cheaper than it is, so the estimator leans against switching. Example: copier decision 28 estimated stay at $0.0135 and switch at $0. With a free cheap model, the step-down pays from the first call either way.
 
 ## Two routing levels (R4)
 

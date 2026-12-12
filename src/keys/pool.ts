@@ -7,7 +7,8 @@
 // - Pi never retries Gemini's daily-quota 429 (its text says "billing", which pi-ai treats as
 //   non-retryable), so the router cannot react to it; keys are therefore used in turn from the start.
 // - T-16: when a run still ends on such a refusal, index.ts retires the key and asks Pi for one
-//   context-only continuation at agent_before_settle (no new message; Pi drops the errored turn).
+//   continuation at agent_before_settle: Pi drops the errored turn, and index.ts appends one hidden
+//   custom_message at the end so the context does not end on an assistant turn (KNOWN_GAPS 20).
 // Keys are read from the environment by NAME only; the value is never logged, traced or written.
 // No Pi import here, so it is testable; index.ts applies the choice with pi.registerProvider.
 
