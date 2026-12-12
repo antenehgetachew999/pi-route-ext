@@ -1,0 +1,20 @@
+# Secrets & local env (never commit API keys)
+.env
+.env.*
+!.env.example
+
+# Node / TypeScript build artifacts
+node_modules/
+dist/
+
+# Pi local auth/session state
+.pi/
+
+# OS files
+.DS_Store
+
+# Temporary Sim Hours upload zips (contain sealed halves)
+interim/simhours-zips/
+
+# Local dev traces from running Pi in this folder (Harbor run outputs under runs/ ARE committed: RESULTS cites them)
+.route-ext/

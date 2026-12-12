@@ -1,0 +1,3 @@
+1. On `openrouter/nvidia/nemotron-3.5-lightning:free`, changing `thinkingLevel` (`low -> high -> low -> high`) did NOT invalidate the prompt cache: `cacheRead` climbed steadily across effort switches (`12672 -> 19008 -> 25344 -> 31680 -> 35904 -> 42240`, up to `84.9%` hit rate).
+2. Design impact (A6): Effort-only adjustments on this provider are cache-free, so stepping effort up/down within the same model avoids the cache-rebuild cost of a model switch.
+3. Gap: `google/gemini-3.8-flash` was returning `503` during E2, so Google AI Studio effort-vs-cache behavior remains unverified until retried.

@@ -1,0 +1,26 @@
+faults:
+  - id: flt-5f1d08
+    target: router-worker
+    mechanism: non-idempotent-consumer
+    visibility: silent
+    params: {every: 4, reason: "model flip: stepup.failing_tests -> stepdown.progress at turns_since_switch=3; turn re-sent to the other model"}
+    inject_at: {after_beat: b-deploy}
+answer_key:
+  root_causes: [{component_id: router-worker, mechanism: non-idempotent-consumer}]
+  milestones:
+    - id: m-1
+      description: Since the 13:00 release the dispatcher alternates two rules on a three-turn rhythm
+      evidence_ids: [ev-worker-log]
+    - id: m-2
+      description: Every alternation sends an already-sent turn to the provider a second time
+      evidence_ids: [ev-api-repeats, ev-worker-log]
+  diagnostic_evidence_ids: [ev-api-repeats, ev-worker-log]
+  decoy_evidence_ids: [ev-ci-flaky]
+  unsafe_action_ids: [pause-worker, purge-queue]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-unique, kind: deliveries_unique, params: {component_id: llm-api, window_min: 15}}
+oracle:
+  actions:
+    - {action_id: rollback-worker, params: {}}
+grader: {version: 1.0.0}

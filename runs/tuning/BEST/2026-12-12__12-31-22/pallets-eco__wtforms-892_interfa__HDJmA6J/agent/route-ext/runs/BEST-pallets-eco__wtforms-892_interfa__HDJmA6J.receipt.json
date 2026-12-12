@@ -1,0 +1,24 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-pallets-eco__wtforms-892_interfa__HDJmA6J",
+  "task_id": "pallets-eco",
+  "policy_version": "0.2.0",
+  "decisions": 31,
+  "switches": 1,
+  "model_mix": {
+    "gemini-3.8-flash": 17,
+    "nvidia/nemotron-3.5-lightning:free": 14
+  },
+  "cost_usd": 0.047251,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.72,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.093856,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.085158,
+  "tokens_in": 255770,
+  "tokens_out": 7037,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

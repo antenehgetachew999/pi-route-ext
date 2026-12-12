@@ -1,0 +1,3 @@
+1. Calling `ctx.compact()` at `turnIndex: 1` (`EXP_COMPACT_AT=1`) on `openrouter/nvidia/nemotron-3.5-lightning:free` (`7,779` tokens / `0.78%` of `1M` window) did not crash Pi, and triggered `onError("Nothing to compact (session too small)")`.
+2. `session_before_compact` / `session_compact` did not fire because Pi refuses to compact sessions below its minimum token/message threshold.
+3. Design impact (A9): `CacheState` only marks the cache cold on `session_compact` (not `compact_requested`), and `noswitch.small_context` remains essential since forced compaction only occurs near a model's window limit.

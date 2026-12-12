@@ -1,0 +1,14 @@
+events: 13
+
+# provider requests (payload model as sent):
+  req  0 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=5976
+  req  1 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=27204
+
+# assistant messages (what Pi recorded and what the provider reported):
+  msg  provider/model                        think   input  output cacheR cacheW  hit%   cost
+    0  openrouter/nvidia/nemotron-3.5-lightning:free medium   1715      98      0      0   0.0  0
+    1  openrouter/nvidia/nemotron-3.5-lightning:free medium   7760      19      0      0   0.0  0
+
+# other events:
+   {"ev": "compact_requested", "turnIndex": 1, "context": {"tokens": 7779, "contextWindow": 1000000, "percent": 0.7779}}
+   {"ev": "compact_error", "message": "Nothing to compact (session too small)"}

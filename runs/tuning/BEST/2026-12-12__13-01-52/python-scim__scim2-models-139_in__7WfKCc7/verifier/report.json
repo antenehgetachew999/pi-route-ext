@@ -1,0 +1,17 @@
+{
+  "fail_to_pass": {
+    "tests/test_annotated.py::test_validator_strips_read_only_fields_on_creation": "NOT_FOUND",
+    "tests/test_annotated.py::test_validator_rejects_missing_required_field": "NOT_FOUND",
+    "tests/test_annotated.py::test_validator_accepts_valid_creation_payload": "NOT_FOUND",
+    "tests/test_annotated.py::test_validator_passes_through_already_validated_instance": "NOT_FOUND",
+    "tests/test_annotated.py::test_validator_with_replacement_context": "NOT_FOUND",
+    "tests/test_annotated.py::test_serializer_excludes_write_only_fields": "NOT_FOUND",
+    "tests/test_annotated.py::test_serializer_includes_id_in_response": "NOT_FOUND",
+    "tests/test_annotated.py::test_serializer_uses_camel_case_keys": "NOT_FOUND",
+    "tests/test_annotated.py::test_validator_and_serializer_combined": "NOT_FOUND"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

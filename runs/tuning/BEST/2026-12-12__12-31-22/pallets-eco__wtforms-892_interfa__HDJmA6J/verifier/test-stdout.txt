@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/fields/test_button.py _________________
+ImportError while importing test module '/testbed/tests/fields/test_button.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/conda/envs/testbed/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fields/test_button.py:4: in <module>
+    from wtforms.fields import ButtonField
+E   ImportError: cannot import name 'ButtonField' from 'wtforms.fields' (/testbed/src/wtforms/fields/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/fields/test_button.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.08s ===============================
+SWE-rebench results:
+FAILED

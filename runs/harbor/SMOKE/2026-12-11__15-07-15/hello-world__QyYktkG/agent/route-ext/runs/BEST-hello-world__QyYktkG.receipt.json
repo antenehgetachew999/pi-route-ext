@@ -1,0 +1,19 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-hello-world__QyYktkG",
+  "task_id": "hello-world",
+  "policy_version": "0.1.0",
+  "decisions": 2,
+  "switches": 0,
+  "model_mix": {
+    "gemini-3.8-flash": 2
+  },
+  "cost_usd": 0.003252,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.003252,
+  "est_label": "ESTIMATE",
+  "aborted": false
+}

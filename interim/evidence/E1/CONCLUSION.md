@@ -1,0 +1,3 @@
+1. `pi.setModel()` called at `turnIndex: 1` took effect immediately on `req 1` (`gemini-3.8-flash` -> `openrouter/nvidia/nemotron-3.5-lightning:free`, cross-provider), disproving the third-party `pi-model-staging` claim on Pi 1.8.0 (and answering R9 / A1b).
+2. We still keep virtual-model `route()` (A1) for Level 1 because it gives per-request `reason`, `previous`, and router state without mutating session selection.
+3. Bonus observation: `openrouter/nvidia/nemotron-3.5-lightning:free` reported `cacheRead` starting at `msg 3` (6,336 -> 16,896 tokens, 72.9%–83.3% hit rate) with `cacheWrite: 0` (automatic caching with a minimum prefix threshold).

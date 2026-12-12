@@ -1,0 +1,3 @@
+1. Switching `A -> B` (`gemini-3.8-flash` -> `openrouter/nvidia/nemotron-3.5-lightning:free`) succeeded and hit Nemotron's automatic cache on the second B call (`cacheRead: 4224`, `62.0%`, `cacheWrite: 0`).
+2. Switching **back** `B -> A` (`req 5`) failed with HTTP `400 INVALID_ARGUMENT: Function call is missing a thought_signature in functionCall parts` because Nemotron's `functionCall` history lacks Gemini 3.x `thought_signature`s.
+3. Design impact: `google/gemini-3.8-flash` also has `promptCache: null` in Pi's catalog (needs `prices.json` TTL fallback, `A7`), and a router **cannot step-up back to Gemini** in the same session after a non-Gemini model made tool calls—use Level-2 `delegate` (fresh context) or one-way step-down only.

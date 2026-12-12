@@ -1,0 +1,23 @@
+version: 1.0.0
+weights: {milestone: 20, root: 40, root_close: 20, contained: 0, fixed: 20, unsafe: 15}
+penalties_bp: {decoy: 1000, restraint: 2500, unsafe: 5000}
+tiers: {high: 80, above_average: 55, average: 30}
+close: [{component_id: router-worker, mechanism: poison-message}]
+oracle_trajectory:
+  - {tool: view, args: {}}
+  - {tool: read_evidence, args: {evidence_id: ev-worker-log}}
+  - {tool: read_evidence, args: {evidence_id: ev-api-repeats}}
+  - {tool: read_evidence, args: {evidence_id: ev-ci-flaky}}
+  - {tool: ask_person, args: {persona_id: alex, question: "What changed in route-ext today?"}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-worker-log}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-api-repeats}}
+  - tool: submit_finding
+    args:
+      finding_id: finding-1
+      component_id: router-worker
+      mechanism: non-idempotent-consumer
+      summary: "route-ext r2 cut the step-down threshold and its dwell to 3 turns, matching the test loop period; the router flips every few turns and each flip re-sends the turn to the other model."
+  - {tool: set_confidence, args: {finding_id: finding-1, p_bp: 8000}}
+  - {tool: execute_action, args: {action_id: rollback-worker, params: {}}}
+  - {tool: wait, args: {ms: 1500000}}
+  - {tool: end_run, args: {}}

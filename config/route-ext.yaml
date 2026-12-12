@@ -1,0 +1,17 @@
+# route-ext runtime configuration. NOT policy: rules live in policy/policy.yaml.
+# Every key can be overridden by an environment variable (shown on the right).
+engine: rules                 # rules | jev                         ROUTE_EXT_ENGINE   (R1/R2: swapping engines = this one key)
+mode: route                   # route | pin_strong | pin_cheap      ROUTE_EXT_MODE     (pin_* = baselines A and B, no engine, no gate)
+policy_file: policy/policy.yaml   #                                  ROUTE_EXT_POLICY
+prices_file: policy/prices.json   #                                  ROUTE_EXT_PRICES
+trace_dir: .route-ext/traces  # relative to Pi's cwd unless absolute  ROUTE_EXT_TRACE_DIR
+receipt_dir: .route-ext/runs  #                                      ROUTE_EXT_RECEIPT_DIR
+jev:
+  classifier: openrouter/~typesafe/jev-latest   # Jev decision model reached with the OpenRouter key
+  fallback_classifier: typesafe/jev-latest      # used only if a TYPESAFE key is configured
+  every_n_turns: 3            # call Jev on user requests and every n-th turn; reuse the last advice in between
+  include_task_text: true     # Jev reads the task text (the S4 exposure); floors still clamp last
+  task_text_chars: 4000
+  timeout_ms: 8000
+delegate:
+  timeout_s: 900

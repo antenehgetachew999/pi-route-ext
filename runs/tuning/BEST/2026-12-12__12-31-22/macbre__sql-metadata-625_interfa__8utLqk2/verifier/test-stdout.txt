@@ -1,0 +1,44 @@
+Updated 1 path from 3ea0dd1
+============================= test session starts ==============================
+collecting ... collected 10 items
+
+test/test_mssql_server.py::test_simple_queries_tables[Default schema, db qualified] PASSED [ 10%]
+test/test_mssql_server.py::test_simple_queries_tables[Default schema, db unqualified] PASSED [ 20%]
+test/test_mssql_server.py::test_simple_queries_tables[With object identifier delimiters] PASSED [ 30%]
+test/test_mssql_server.py::test_simple_queries_tables[With linked-server and object identifier delimiters] PASSED [ 40%]
+test/test_mssql_server.py::test_sql_server_cte PASSED                    [ 50%]
+test/test_mssql_server.py::test_sql_server_cte_sales_by_year PASSED      [ 60%]
+test/test_mssql_server.py::test_partition_over_with_rank_and_one_order PASSED [ 70%]
+test/test_mssql_server.py::test_partition_over_with_row_number_and_many_orders PASSED [ 80%]
+test/test_mssql_server.py::test_mssql_catalog_double_dot PASSED          [ 90%]
+test/test_mssql_server.py::test_for_xml_path_does_not_emit_sqlglot_warning FAILED [100%]
+
+=================================== FAILURES ===================================
+E   assert [<LogRecord: ...ery option.">] == []
+      
+      Left contains one more item: <LogRecord: sqlglot, 30, /opt/conda/envs/testbed/lib/python3.13/site-packages/sqlglot/generator.py, 943, "Unsupported query option.">
+      
+      Full diff:
+      - []
+      + [
+      +     <LogRecord: sqlglot, 30, /opt/conda/envs/testbed/lib/python3.13/site-packages/sqlglot/generator.py, 943, "Unsupported query option.">,
+      + ]
+------------------------------ Captured log call -------------------------------
+WARNING  sqlglot:generator.py:943 Unsupported query option.
+/testbed/test/test_mssql_server.py:205: assert [<LogRecord: ...ery option.">] == []
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test/test_mssql_server.py::test_simple_queries_tables[Default schema, db qualified]
+PASSED test/test_mssql_server.py::test_simple_queries_tables[Default schema, db unqualified]
+PASSED test/test_mssql_server.py::test_simple_queries_tables[With object identifier delimiters]
+PASSED test/test_mssql_server.py::test_simple_queries_tables[With linked-server and object identifier delimiters]
+PASSED test/test_mssql_server.py::test_sql_server_cte
+PASSED test/test_mssql_server.py::test_sql_server_cte_sales_by_year
+PASSED test/test_mssql_server.py::test_partition_over_with_rank_and_one_order
+PASSED test/test_mssql_server.py::test_partition_over_with_row_number_and_many_orders
+PASSED test/test_mssql_server.py::test_mssql_catalog_double_dot
+FAILED test/test_mssql_server.py::test_for_xml_path_does_not_emit_sqlglot_warning
+========================= 1 failed, 9 passed in 0.08s ==========================
+Updated 1 path from 3ea0dd1
+SWE-rebench results:
+FAILED

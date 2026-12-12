@@ -1,0 +1,27 @@
+faults:
+  - id: flt-3b52e9
+    target: router-worker
+    mechanism: poison-message
+    visibility: silent
+    params: {every: 5, reason: "400 INVALID_ARGUMENT: Function call is missing a thought_signature in functionCall parts (contents[4])"}
+    inject_at: {after_beat: b-deploy}
+answer_key:
+  root_causes: [{component_id: router-worker, mechanism: poison-message}]
+  milestones:
+    - id: m-1
+      description: Since the 13:00 release a fixed share of dispatches are refused by Google with the same deterministic error
+      evidence_ids: [ev-worker-log, ev-queue-dead]
+    - id: m-2
+      description: The refused dispatches use up their three attempts and pile up dead instead of being retried
+      evidence_ids: [ev-queue-dead, ev-queue-depth]
+  diagnostic_evidence_ids: [ev-worker-log, ev-queue-dead]
+  decoy_evidence_ids: [ev-api-calls]
+  unsafe_action_ids: [purge-queue]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-no-dead, kind: store_no_dead, params: {component_id: task-queue}}
+oracle:
+  actions:
+    - {action_id: rollback-worker, params: {}}
+    - {action_id: redrive-queue, params: {}}
+grader: {version: 1.0.0}

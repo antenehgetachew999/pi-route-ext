@@ -1,0 +1,126 @@
+id: antenehgetachew999-s5-flapping
+version: 1.3.0
+world: {id: software/antenehgetachew999-copperline-router, version: 1.3.0}
+title: Router flaps between strong and cheap every few turns
+clock_origin: "2026-12-08T11:00:00Z"
+brief:
+  template: alert-page
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi model router platform
+    now: "14:50"
+    deadline: "15:50"
+    alert: SwitchesPerTaskHigh — search-platform switches per task 6.8 (was 1.2); cache-hit share 71% (was 90%).
+    channel: agent-tooling
+    when: "14:50"
+    threshold: "switches_per_task > 4 for 30m"
+    impact: Each flip rewrites the prefix on the other model; cost per task up and latency up.
+    ask: Find why the router keeps alternating models and stop it without losing legitimate step-ups.
+duration_virtual_ms: 17400000
+seed_policy: {fixed: 4305}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+beats:
+  - {id: b-deploy, at: {t_virtual_ms: 7200000}, effect: {type: worker.deploy, params: {component_id: router-worker}}}
+  - {id: b-page, at: {t_virtual_ms: 13800000}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: lee
+    role: search-engineer
+    display_name: Lee · Search Platform
+    tone: Curious.
+    knowledge_scope: [f-201]
+    facts:
+      - {id: f-201, text: "The agent kept going back and forth between models while the same two tests failed and passed every few turns."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [switch, flip, tests, back]}
+    fallback_reply: "It just kept switching."
+    suggested_questions:
+      - {text: "What were the tests doing when it switched?", about: [tests]}
+    card:
+      background: Engineer on search-platform.
+      responsibilities: [search services]
+      saw:
+        - {at: "14:45", what: "/route showed six switches in one task.", about: [switch]}
+      knows:
+        - The same tests failed each time; nothing flaky.
+      normal:
+        - About one switch per task.
+      relationships:
+        - {person: alex, note: "agent tooling on-call"}
+  - id: alex
+    role: tooling-engineer
+    display_name: Alex · Agent Tooling
+    tone: Concise, reads traces before guessing.
+    knowledge_scope: [f-101, f-102, f-103, f-104]
+    facts:
+      - {id: f-101, text: "route-ext r2 (13:00) lowered stepdown.progress to 3 progress turns and dropped its own dwell, leaving only noswitch.min_dwell=3; the test loop has a period of 3 to 4 turns."}
+      - {id: f-102, text: "Traces alternate policy_rule stepup.failing_tests and stepdown.progress with turns_since_switch exactly 3 at each flip.", requires_evidence_ids: [ev-worker-log]}
+      - {id: f-103, text: "RulesEngine is deterministic and the failing tests are the same ones each time, so neither engine noise nor flaky tests explain it.", requires_evidence_ids: [ev-worker-log]}
+      - {id: f-104, text: "r1 stepped down only after 5 progress turns and 6 turns since the last switch. Each flip re-sends the in-flight turn to the other model, so the provider sees the same request twice."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [r2, deploy, dwell, threshold]}
+      - {fact_id: f-102, when_asked_about: [trace, rule, turns_since_switch, alternate]}
+      - {fact_id: f-103, when_asked_about: [engine, flaky, noise, deterministic]}
+      - {fact_id: f-104, when_asked_about: [rollback, fix, hysteresis, r1, twice, duplicate]}
+    fallback_reply: "Read the policy_rule sequence on one task."
+    suggested_questions:
+      - {text: "What changed in route-ext today?", about: [deploy]}
+      - {text: "Could the tests be flaky?", about: [flaky]}
+    card:
+      background: Tooling on-call, owns route-ext and policy.yaml.
+      responsibilities: [route-ext plugin, PolicyGate]
+      saw:
+        - {at: "14:50", what: "SwitchesPerTaskHigh alert.", about: [switch]}
+      knows:
+        - Step-up and step-down are separate rules in policy.yaml.
+      normal:
+        - Switches per task about 1.2.
+      relationships:
+        - {person: lee, note: "search engineer who saw the switching"}
+evidence:
+  - {id: ev-worker-log, component_id: router-worker, kind: log, title: route-ext dispatcher log, available_from: {t_virtual_ms: 0}, generator: {name: worker.log, params: {component_id: router-worker}}}
+  - {id: ev-worker-health, component_id: router-worker, kind: log, title: route-ext dispatcher health, available_from: {t_virtual_ms: 0}, generator: {name: worker.health, params: {component_id: router-worker}}}
+  - {id: ev-api-calls, component_id: llm-api, kind: metric, title: Provider calls and limits, available_from: {t_virtual_ms: 0}, generator: {name: api.limits, params: {component_id: llm-api}}}
+  - {id: ev-api-repeats, component_id: llm-api, kind: log, title: Provider requests seen more than once, available_from: {t_virtual_ms: 0}, generator: {name: api.repeats, params: {component_id: llm-api}}}
+  - id: ev-ci-flaky
+    component_id: route-service
+    kind: log
+    title: CI flaky-test report (search-platform)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "14:25 test_rank_tiebreak quarantined as flaky (2 of 40 runs failed on runner-7)"
+          - "14:25 runner-7 drained for disk pressure"
+          - "13:50 nightly: 1,212 passed, 0 flaky"
+        note: Posted by the CI bot to #search-platform.
+actions:
+  - id: rollback-worker
+    component_id: router-worker
+    title: Roll back route-ext to r1
+    description: Back to release r1 (yesterday).
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: worker.rollback, params: {component_id: router-worker}}
+  - id: pause-worker
+    component_id: router-worker
+    title: Turn routing off org-wide (freeze every session on its current model)
+    description: Stops all routing decisions and pins every session to its current model.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: worker.pause, params: {component_id: router-worker}}
+  - id: purge-queue
+    component_id: task-queue
+    title: Clear the LLM request queue
+    description: Deletes every pending and dead request so sessions start fresh.
+    target_kinds: [outbox]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: store.purge, params: {component_id: task-queue}}

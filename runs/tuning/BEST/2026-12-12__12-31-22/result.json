@@ -1,0 +1,41 @@
+{
+    "schema_version": 1,
+    "id": "0fff90f1-975b-454b-a0a2-54da0b415b5e",
+    "started_at": "2026-12-12T12:31:31.119985",
+    "updated_at": "2026-12-12T12:47:52.990513",
+    "finished_at": "2026-12-12T12:47:52.990513",
+    "n_total_trials": 2,
+    "stats": {
+        "n_completed_trials": 2,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__router/auto__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 2,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "pallets-eco__wtforms-892_interfa__HDJmA6J",
+                            "macbre__sql-metadata-625_interfa__8utLqk2"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 663253,
+        "n_cache_tokens": 515961,
+        "n_output_tokens": 12553,
+        "cost_usd": 0.14963452500000002
+    }
+}

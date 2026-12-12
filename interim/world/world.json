@@ -1,0 +1,185 @@
+{
+  "components": [
+    {
+      "id": "pi-sessions",
+      "title": "Pi Coding Agent Sessions",
+      "use": "software/task-runner@1.0.0"
+    },
+    {
+      "id": "route-ext",
+      "title": "route-ext Model Router Plugin",
+      "use": "software/model-router@1.0.0"
+    },
+    {
+      "id": "llm-providers",
+      "title": "Google AI Studio & OpenRouter",
+      "use": "software/llm-provider@1.0.0"
+    },
+    {
+      "id": "agent-spend",
+      "title": "JSONL Trace & Usage Meter",
+      "use": "software/usage-meter@1.0.0"
+    },
+    {
+      "id": "trace-store",
+      "props": {
+        "files": "hourly_parquet",
+        "role": "plain",
+        "team": "tooling"
+      },
+      "title": "Trace Object Store",
+      "use": "builtin/object_store@1"
+    },
+    {
+      "id": "usage-table",
+      "props": {
+        "partitioned_by": "hour",
+        "source": "trace-store",
+        "team": "finops"
+      },
+      "title": "Usage & Cost Table",
+      "use": "builtin/table@1"
+    },
+    {
+      "id": "spend-dashboard",
+      "props": {
+        "metric": "cached_share_bp",
+        "ratio_bp": 7500,
+        "source": "usage-table",
+        "team": "finops"
+      },
+      "title": "Spend & Cache Hit Dashboard",
+      "use": "builtin/dashboard@1"
+    },
+    {
+      "id": "agent-tooling-chat",
+      "props": {
+        "team": "tooling",
+        "threads": [
+          {
+            "id": "t-ops",
+            "messages": [
+              {
+                "at_min": 10,
+                "sender": "alex",
+                "text": "All model routing and cache telemetry nominal."
+              }
+            ],
+            "title": "#agent-tooling"
+          }
+        ]
+      },
+      "title": "#agent-tooling Channel",
+      "use": "builtin/chat@1"
+    },
+    {
+      "id": "route-service",
+      "props": {
+        "team": "tooling"
+      },
+      "title": "Pi Session Service",
+      "use": "builtin/service@1"
+    },
+    {
+      "id": "task-queue",
+      "props": {
+        "backoff": "linear",
+        "first_id": 100100,
+        "max_attempts": 3,
+        "producers": [
+          {
+            "attrs": {
+              "source": "auto",
+              "task": "coding"
+            },
+            "id": "auto-router",
+            "per_min": 4
+          },
+          {
+            "attrs": {
+              "source": "manual",
+              "task": "coding"
+            },
+            "id": "manual-cli",
+            "per_min": 2
+          }
+        ],
+        "retry_after_min": 1,
+        "team": "tooling"
+      },
+      "title": "LLM Request Queue",
+      "use": "builtin/outbox@1"
+    },
+    {
+      "id": "llm-api",
+      "props": {
+        "key_version": 1,
+        "team": "providers"
+      },
+      "title": "Google & OpenRouter APIs",
+      "use": "builtin/external_api@1"
+    },
+    {
+      "id": "router-worker",
+      "props": {
+        "batch_per_min": 60,
+        "source": "task-queue",
+        "target": "llm-api",
+        "team": "tooling"
+      },
+      "title": "Provider Dispatcher & Reconciler",
+      "use": "builtin/worker@1"
+    },
+    {
+      "id": "floor-gate",
+      "props": {
+        "engaged": 1,
+        "holds": {
+          "source": [
+            "auto"
+          ]
+        },
+        "target": "router-worker",
+        "team": "security"
+      },
+      "title": "PolicyGate Path Floors",
+      "use": "builtin/gate@1"
+    }
+  ],
+  "connectors": [
+    {
+      "from": "pi-sessions.tasks_out",
+      "id": "c-tasks",
+      "kind": "query",
+      "to": "route-ext.tasks_in"
+    },
+    {
+      "from": "route-ext.requests_out",
+      "id": "c-req",
+      "kind": "query",
+      "to": "llm-providers.requests_in"
+    },
+    {
+      "from": "llm-providers.responses_out",
+      "id": "c-resp",
+      "kind": "query",
+      "to": "route-ext.responses_in"
+    },
+    {
+      "from": "route-ext.results_out",
+      "id": "c-results",
+      "kind": "query",
+      "to": "pi-sessions.results_in"
+    },
+    {
+      "from": "llm-providers.usage_out",
+      "id": "c-usage",
+      "kind": "stream",
+      "to": "agent-spend.usage_in"
+    }
+  ],
+  "domain": "software",
+  "id": "software/antenehgetachew999-copperline-router",
+  "title": "Copperline Pi Model Router",
+  "version": "1.3.0"
+}

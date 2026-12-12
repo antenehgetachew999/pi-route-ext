@@ -1,0 +1,40 @@
+{
+  "as_of": "2026-12-08",
+  "note": "Rates populated from Pi 1.8.0 catalog cost_rates observed in E3/log.jsonl and E1/E2/E3 cache behavior. Re-check provider pages before final.",
+  "models": {
+    "strong": {
+      "provider": "google",
+      "id": "gemini-3.8-flash",
+      "base_input_usd_per_mtok": 0.75,
+      "output_usd_per_mtok": 3.75,
+      "cache_read_multiplier": 0.1,
+      "cache_write_multiplier_5m": 1.0,
+      "cache_write_multiplier_1h": 1.0,
+      "cache_lifetime_s": 300,
+      "verified": "Pi 1.8.0 catalog cost_rates observed in E3/log.jsonl: input=0.75, output=3.75, cacheRead=0.075 (0.1x), cacheWrite=0 (implicit caching, no write premium). promptCache was null in catalog; 300s fallback TTL.",
+      "reference": {
+        "input_usd_per_mtok": 0.75,
+        "output_usd_per_mtok": 3.75,
+        "source": "Google AI Studio paid-tier list price for gemini-3.8-flash (Pi 1.8.0 catalog, same as E3)",
+        "checked": "2026-12-12"
+      }
+    },
+    "cheap": {
+      "provider": "openrouter",
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "base_input_usd_per_mtok": 0.0,
+      "output_usd_per_mtok": 0.0,
+      "cache_read_multiplier": 0.1,
+      "cache_write_multiplier": 1.0,
+      "cache_lifetime_s": 300,
+      "verified": "OpenRouter :free tier (billed $0.00 in E1/E2/E3). E1/E2/E3 observed automatic caching (cacheRead 62%-84.9%, cacheWrite=0) once past minimum prefix threshold (~6k-8k tokens).",
+      "reference": {
+        "input_usd_per_mtok": 0.05,
+        "output_usd_per_mtok": 0.16,
+        "source": "OpenRouter paid listing nvidia/nemotron-3.5-lightning (the :free variant bills $0)",
+        "checked": "2026-12-12"
+      }
+    }
+  },
+  "reference_note": "Reference spend = input tokens (input + cacheRead + cacheWrite) x reference input price + output tokens x reference output price (tutors' formula). Actual spend is $0: AI Studio free-tier keys and OpenRouter :free. Price gap strong/cheap: 15x input, 23.4x output (>= 3x required)."
+}

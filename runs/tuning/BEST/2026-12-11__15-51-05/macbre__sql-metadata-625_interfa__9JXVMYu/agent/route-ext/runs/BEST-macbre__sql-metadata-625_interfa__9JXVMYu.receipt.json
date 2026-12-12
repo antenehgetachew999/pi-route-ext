@@ -1,0 +1,19 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-macbre__sql-metadata-625_interfa__9JXVMYu",
+  "task_id": "macbre",
+  "policy_version": "0.1.0",
+  "decisions": 20,
+  "switches": 0,
+  "model_mix": {
+    "gemini-3.8-flash": 20
+  },
+  "cost_usd": 0.054996,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.538,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.054996,
+  "est_label": "ESTIMATE",
+  "aborted": false
+}

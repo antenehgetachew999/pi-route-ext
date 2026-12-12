@@ -1,0 +1,32 @@
+# Policy v0.3.0 (tuned on non-held-out tasks; frozen before held-out runs). v0.2.0 added provider_errors; v0.3.0 tightens stepdown.progress. spec/CHANGELOG.md. Plain-language explanation lives in POLICY.md. Schema: spec/03-policy-schema.md
+version: "0.3.0"
+models:
+  strong: { provider: google,     id: gemini-3.8-flash,                   tier: 3 }
+  cheap:  { provider: openrouter, id: nvidia/nemotron-3.5-lightning:free, tier: 1 }
+allowed_models: [strong, cheap]
+pinned_default: strong
+cost_ceiling_usd_per_task: 5.00
+latency_target_ms_per_call: 60000
+floors:
+  - { id: floor.payments, glob: "payments/**", min_tier: 3 }
+  - { id: floor.auth,     glob: "auth/**",     min_tier: 3 }
+step_up:
+  - { id: stepup.failed_cmds,   when: "failed_commands_in_row >= 2",        to_tier: "+1" }
+  - { id: stepup.failing_tests, when: "failing_test_runs_after_edit >= 2",  to_tier: "+1" }
+  - { id: stepup.repeat_edit,   when: "same_region_edits_last_10 >= 3",     to_tier: "+1" }
+  - { id: stepup.no_progress,   when: "turns_without_progress >= 4",        to_tier: "+1" }
+step_down:
+  - { id: stepdown.progress, when: "progress_turns_in_row >= 5 and forward_turns_last_6 >= 3 and turns_since_switch >= 6", requires: "cold_cache or breakeven_met" }  # 0.3.0: real progress, not reads (tuning run wtforms)
+no_switch:
+  - { id: noswitch.min_dwell,     when: "turns_since_switch < 3" }
+  - { id: noswitch.warm_cache,    when: "cache_warm and not breakeven_met" }
+  - { id: noswitch.small_context, when: "candidate_context_window < context_tokens * 1.1" }
+  - { id: noswitch.pinned,        when: "router_off" }
+  - { id: noswitch.incompatible_history, when: "candidate.provider == google and non_google_tool_calls_in_history" }  # E3: Gemini 3.x needs thought_signature; escalate via L2 delegate instead
+provider_errors:   # route mode only; a provider error = 5xx/429/overload/timeout/dropped connection (src/router.ts isProviderError)
+  - { id: retry.stay,      when: "provider_errors_in_row < 3" }                        # retry the model that failed (Pi backs off 4s, 8s)
+  - { id: retry.failover,  when: "provider_errors_in_row >= 3" }                       # third error in a row: next attempt on the other model
+  - { id: failover.return, when: "in_failover and successes_since_failover >= 2" }     # two good answers on the fallback: go back
+switch_pricing:
+  horizon_calls: 6
+  margin_pct: 10

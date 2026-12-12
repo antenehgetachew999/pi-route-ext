@@ -1,0 +1,18 @@
+{
+  "fail_to_pass": {
+    "tests/fields/test_button.py::test_button_field": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_default_value": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_render_kw": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_label_override": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_with_postdata": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_with_empty_value": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_not_pressed": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_label_markup_at_render": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_label_markup_at_declaration": "NOT_FOUND",
+    "tests/fields/test_button.py::test_button_field_label_str_is_escaped": "NOT_FOUND"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

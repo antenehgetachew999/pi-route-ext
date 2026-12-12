@@ -1,0 +1,114 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26501-75ec-7303-996f-5280d837ca0a",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "router/auto"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T12:08:45.213Z",
+      "source": "user",
+      "message": "Create a file called hello.txt with \"Hello, world!\" as the content.",
+      "extra": {
+        "pi_event_id": "e78db06f",
+        "pi_parent_id": "1b0b9b49"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T12:08:57.220Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "**Drafting the text file**\n\nI am preparing to create the new `hello.txt` file and populate it with the specified greeting. By selecting the appropriate write tool, I will ensure the content is correctly formatted as requested before executing the operation.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2533320740886591668",
+          "function_name": "write",
+          "arguments": {
+            "content": "Hello, world!\n",
+            "path": "hello.txt"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2533320740886591668",
+            "content": "Successfully wrote to hello.txt",
+            "extra": {
+              "tool_name": "write",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1619,
+        "completion_tokens": 159,
+        "cached_tokens": 0,
+        "cost_usd": 0.0018105,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 133,
+          "pi_total_tokens": 1778
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cc7425c6",
+        "pi_parent_id": "ab458247",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "zecba4fXIIS1ytMPxKz74Ak",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T12:08:58.828Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "Created `hello.txt` with the content `\"Hello, world!\"`.",
+      "metrics": {
+        "prompt_tokens": 1847,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cost_usd": 0.0014415,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 1862
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2e86241f",
+        "pi_parent_id": "422e04b1",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "2ecba932FbjgytMPiMutCQ",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "STOP"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 3466,
+    "total_completion_tokens": 174,
+    "total_cached_tokens": 0,
+    "total_cost_usd": 0.003252,
+    "total_steps": 3,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 133,
+      "pi_total_tokens": 3640
+    }
+  }
+}

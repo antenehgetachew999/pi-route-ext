@@ -1,0 +1,30 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+pi-coding-agent version: 1.8.0
+node: v22.23.5
+registerVirtualModel        node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts
+setModel                    node_modules/@earendil-works/pi-coding-agent/dist/modes/rpc/rpc-client.d.ts
+setThinkingLevel            node_modules/@earendil-works/pi-coding-agent/dist/modes/rpc/rpc-client.d.ts
+appendUsage                 node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts
+cache_warming_decision      node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts
+session_before_compact      node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts
+session_compact             node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts
+before_provider_request     node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts
+agent_settled               node_modules/@earendil-works/pi-coding-agent/dist/modes/rpc/rpc-client.d.ts
+--- Usage type
+303:export interface Usage {
+304-    input: number;
+305-    output: number;
+306-    cacheRead: number;
+307-    cacheWrite: number;
+308-    /** Subset of `cacheWrite` written with 1h retention. Only Anthropic reports this split. */
+309-    cacheWrite1h?: number;
+310-    /**
+311-     * Reasoning/thinking tokens, when the provider reports them. This is a subset of
+312-     * `output`: `output` already includes these tokens. Set to a number (possibly 0) by
+313-     * providers that expose a reasoning breakdown; left undefined by providers that don't.
+314-     */
+315-    reasoning?: number;
+--- route signature
+86-    /** Pick the physical model, which must have credentials, and thinking level for one request. */
+87:    route(request: ModelRouteRequest<TState>): ModelRoute<TState> | Promise<ModelRoute<TState>>;
+88-}

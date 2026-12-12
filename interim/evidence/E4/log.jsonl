@@ -1,0 +1,13 @@
+{"t":1796757279422,"exp":"e4","ev":"session_start","reason":"startup"}
+{"t":1796757279425,"exp":"e4","ev":"turn_start","turnIndex":0}
+{"t":1796757279447,"exp":"e4","ev":"provider_request","payload_model":"nvidia/nemotron-3.5-lightning:free","payload_keys":["model","messages","stream","prompt_cache_key","prompt_cache_retention","stream_options","store","max_completion_tokens","tools","reasoning"],"thinking":null,"reasoning":{"effort":"medium"},"output_config":null,"payload_bytes":5976}
+{"t":1796757280529,"exp":"e4","ev":"provider_response","status":200}
+{"t":1796757284539,"exp":"e4","ev":"assistant_message","provider":"openrouter","model":"nvidia/nemotron-3.5-lightning:free","thinkingLevel":"medium","providerThinkingLevel":null,"request_start":1796757279444,"stopReason":"toolUse","usage":{"input":1715,"output":98,"cacheRead":0,"cacheWrite":0,"reasoning":71,"totalTokens":1813,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":true}}}
+{"t":1796757284558,"exp":"e4","ev":"turn_end","turnIndex":0}
+{"t":1796757284560,"exp":"e4","ev":"turn_start","turnIndex":1}
+{"t":1796757284566,"exp":"e4","ev":"provider_request","payload_model":"nvidia/nemotron-3.5-lightning:free","payload_keys":["model","messages","stream","prompt_cache_key","prompt_cache_retention","stream_options","store","max_completion_tokens","tools","reasoning"],"thinking":null,"reasoning":{"effort":"medium"},"output_config":null,"payload_bytes":27204}
+{"t":1796757285285,"exp":"e4","ev":"provider_response","status":200}
+{"t":1796757285714,"exp":"e4","ev":"assistant_message","provider":"openrouter","model":"nvidia/nemotron-3.5-lightning:free","thinkingLevel":"medium","providerThinkingLevel":null,"request_start":1796757284564,"stopReason":"stop","usage":{"input":7760,"output":19,"cacheRead":0,"cacheWrite":0,"reasoning":14,"totalTokens":7779,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":true}}}
+{"t":1796757285717,"exp":"e4","ev":"turn_end","turnIndex":1}
+{"t":1796757285719,"exp":"e4","ev":"compact_requested","turnIndex":1,"context":{"tokens":7779,"contextWindow":1000000,"percent":0.7779}}
+{"t":1796757285725,"exp":"e4","ev":"compact_error","message":"Nothing to compact (session too small)"}

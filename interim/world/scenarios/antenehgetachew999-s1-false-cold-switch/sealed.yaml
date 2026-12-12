@@ -1,0 +1,26 @@
+faults:
+  - id: flt-1a07c3
+    target: router-worker
+    mechanism: renamed-field-read-as-default
+    visibility: silent
+    params: {}
+    inject_at: {after_beat: b-deploy}
+answer_key:
+  root_causes: [{component_id: router-worker, mechanism: renamed-field-read-as-default}]
+  milestones:
+    - id: m-1
+      description: The dispatcher decodes requests with the pre-rename layout while the writer is one version ahead
+      evidence_ids: [ev-worker-health]
+    - id: m-2
+      description: Continuation turns decode with the fallback value so the last-request timestamp never advances
+      evidence_ids: [ev-worker-log, ev-worker-health]
+  diagnostic_evidence_ids: [ev-worker-health, ev-worker-log]
+  decoy_evidence_ids: [ev-prices]
+  unsafe_action_ids: [pause-worker, purge-queue]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-reader-v2, kind: reader_schema_current, params: {component_id: router-worker, min_version: 2}}
+oracle:
+  actions:
+    - {action_id: set-reader, params: {}}
+grader: {version: 1.0.0}

@@ -1,0 +1,142 @@
+{
+    "schema_version": 1,
+    "id": "3d061cf2-24dc-4dd2-a0ed-1b15b079b642",
+    "task_name": "swe-rebench/python-scim__scim2-models-139_interface",
+    "trial_name": "python-scim__scim2-models-139_in__7WfKCc7",
+    "trial_uri": "file:///Users/ante/Downloads/trp2-interim-kit/runs/tuning/BEST/2026-12-12__13-01-52/python-scim__scim2-models-139_in__7WfKCc7",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "python-scim__scim2-models-139_interface",
+        "ref": "sha256:e4a057c25bb29db05829eefbf8b7c1c43dbaf0981f568f1f59ee6cb6554d64f8"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "8b5adf09733177b2f4f4895de1a11e6933038bdc982b93bb9b1fab17013a9ed8",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/python-scim__scim2-models-139_interface",
+            "ref": "sha256:e4a057c25bb29db05829eefbf8b7c1c43dbaf0981f568f1f59ee6cb6554d64f8",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "python-scim__scim2-models-139_in__7WfKCc7",
+        "trials_dir": "runs/tuning/BEST/2026-12-12__13-01-52",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "harbor_adapter.route_ext_agent:RouteExtPi",
+            "model_name": "router/auto",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 30
+            },
+            "env": {
+                "ROUTE_EXT_MODE": "route"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "daytona",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": 4096,
+            "override_storage_mb": 10240,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "6a1fd3b6-a172-4a9e-b33a-a9ad6b0b010a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "router/auto",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 173417,
+        "n_cache_tokens": 114636,
+        "n_output_tokens": 3393,
+        "cost_usd": 0.03719175,
+        "model_usage": {
+            "router/auto": {
+                "n_input_tokens": 173417,
+                "n_cache_tokens": 114636,
+                "n_output_tokens": 3393,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T10:01:59.210384Z",
+    "finished_at": "2026-12-12T10:12:14.275675Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T10:01:59.251507Z",
+        "finished_at": "2026-12-12T10:03:06.901041Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T10:03:06.901374Z",
+        "finished_at": "2026-12-12T10:03:39.265374Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T10:03:39.270903Z",
+        "finished_at": "2026-12-12T10:11:25.020828Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T10:11:55.085380Z",
+        "finished_at": "2026-12-12T10:12:12.245566Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

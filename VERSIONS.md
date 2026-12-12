@@ -1,0 +1,11 @@
+# VERSIONS (fill when installed; commit the output of the commands)
+- Pi package: @earendil-works/pi-coding-agent = 1.8.0 (npm latest on 2026-12-08 was 1.8.0; Node >= 22.19.0 required; the pinned version you install is what counts)
+- Node: v22.23.5 (container)
+- Harbor: 0.28.0 (`uv tool install harbor==0.28.0`, Python 3.12)   Agent adapter for Pi: `harbor_adapter.route_ext_agent:RouteExtPi` (subclass of Harbor's built-in `harbor.agents.installed.pi.Pi`; installs Pi 1.8.0 + route-ext as a global Pi extension)
+- Harbor environment: Daytona (`-e daytona`, `harbor[daytona]` extra) for all A/B/Best runs; local Docker was too slow to pull task images on the owner's connection (oracle hello-world: verifier apt-get at ~49 kB/s, reward 0 locally; reward 1.0 on Daytona, 2026-12-11). `scripts/harbor_run.sh` takes `HARBOR_ENV` (default docker). On Daytona every task runs with `--override-storage-mb 10240` (tasks request 16 GB; Daytona's per-sandbox maximum is 10 GB). Pi retry settings in the sandbox: 8 retries, 4 s base, 60 s cap (adapter).
+- Dataset: `swe-rebench/swe-rebench-leaderboard` in the Harbor package registry pinned to `swe-rebench/swe-rebench-leaderboard@sha256:ebe7444e313a0d8db94fa541139826eaebe2b0abcd4900c6f73e750494910dca` (860 tasks, the version that contains all five held-out ids; `heldout_ids.txt`). Tuning ids (`tuning_ids.txt`) share no repository with the held-out ids
+- Docker: 28.2.2
+- Models: strong = gemini-3.8-flash (provider google); cheap = nvidia/nemotron-3.5-lightning:free (provider openrouter)
+- policy.yaml version: 0.1.0
+- Keys (2026-12-12): free tiers only (tutors' $0 rule). Gemini AI Studio free-tier keys in separate projects (`GEMINI_API_KEY_1..n`, 20 requests/day/model/project for gemini-3.8-flash, observed 429 `GenerateRequestsPerDayPerProjectPerModel-FreeTier`), OpenRouter `:free` (`OPENROUTER_API_KEY_1..n`, 50 requests/day per account). Rotated by `src/keys/pool.ts` (E5). Keys live only in `.env` (gitignored) and the sandbox environment.
+- Run caps: `max_turns=30`, Daytona `--override-storage-mb 10240 --override-memory-mb 4096`, concurrency 2 (`scripts/harbor_run.sh`).

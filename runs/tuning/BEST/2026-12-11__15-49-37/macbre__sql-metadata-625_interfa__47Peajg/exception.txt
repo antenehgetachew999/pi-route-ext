@@ -1,0 +1,89 @@
+Traceback (most recent call last):
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/errors.py", line 220, in async_wrapper
+    return await async_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/timeout.py", line 437, in async_wrapper
+    return await asyncio.wait_for(task, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_async/daytona.py", line 725, in _create
+    response = await self._sandbox_api.create_sandbox(sandbox_data, _request_timeout=http_timeout(timeout))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/pydantic/_internal/_validate_call.py", line 35, in wrapper_function
+    return await wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona_api_client_async/api/sandbox_api.py", line 994, in create_sandbox
+    return self.api_client.response_deserialize(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona_api_client_async/api_client.py", line 328, in response_deserialize
+    raise ApiException.from_response(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona_api_client_async/exceptions.py", line 142, in from_response
+    raise BadRequestException(http_resp=http_resp, body=body, data=data)
+daytona_api_client_async.exceptions.BadRequestException: (400)
+Reason: Bad Request
+HTTP response headers: <CIMultiDictProxy('Content-Type': 'application/json; charset=utf-8', 'Content-Length': '287', 'Connection': 'keep-alive', 'Date': 'Fri, 11 Dec 2026 12:50:14 GMT', 'Etag': 'W/"11f-28pSFV6RpjPk5s6uJSr2hzH5U40"', 'X-Powered-By': 'Express', 'Vary': 'Origin', 'X-Daytona-Api-Version': 'v0.242.0', 'X-RateLimit-Limit-sandbox-create': '600', 'X-RateLimit-Remaining-sandbox-create': '597', 'X-RateLimit-Reset-sandbox-create': '43', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 cc4f80645578d97b61be8217c3d2ceaa.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'MXP53-P7', 'X-Amz-Cf-Id': 'cU8HtpuWPAXhUTyxOP8evF6A0EUgN_JS_Z6-BpNWmWKOKwO_6ZpYHw==', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Content-Security-Policy': "frame-ancestors 'none'", 'X-Content-Type-Options': 'nosniff', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload')>
+HTTP response body: {"path":"/api/sandbox","timestamp":"2026-12-11T12:50:14.299Z","statusCode":400,"error":"Bad Request","message":"Disk request 16GB exceeds maximum allowed per sandbox (10GB).\nNeed higher resource limits per-sandbox? Contact us at support@daytona.io and let us know about your use case."}
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/Users/ante/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 2317, in start
+    await self._strategy.start(force_build)
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 359, in start
+    await env._create_sandbox(params=params, daytona=daytona)
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 1644, in _create_sandbox
+    self._sandbox = await asyncio.shield(create_task)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/otel_decorator.py", line 129, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/otel_decorator.py", line 257, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_async/daytona.py", line 593, in create
+    return await self._create(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/errors.py", line 222, in async_wrapper
+    process_n_raise_exception(e)
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/errors.py", line 165, in process_n_raise_exception
+    raise create_daytona_error(
+daytona.common.errors.DaytonaBadRequestError: Failed to create sandbox: Disk request 16GB exceeds maximum allowed per sandbox (10GB).
+Need higher resource limits per-sandbox? Contact us at support@daytona.io and let us know about your use case.

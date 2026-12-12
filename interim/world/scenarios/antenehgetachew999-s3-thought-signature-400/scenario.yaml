@@ -1,0 +1,128 @@
+id: antenehgetachew999-s3-thought-signature-400
+version: 1.3.0
+world: {id: software/antenehgetachew999-copperline-router, version: 1.3.0}
+title: Step-up back to Gemini after Nemotron tool calls fails with HTTP 400
+clock_origin: "2026-12-08T11:00:00Z"
+brief:
+  template: alert-page
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi model router platform
+    now: "14:40"
+    deadline: "15:40"
+    alert: PiSessionErrors — Pi sessions ending with stopReason=error (HTTP 400) right after a step-up.
+    channel: agent-tooling
+    when: "14:40"
+    threshold: "provider_400 > 3 in 10m"
+    impact: Tasks that stepped down to the cheap model and then hit failing tests crash on the step-up and never finish.
+    ask: Find why step-ups crash sessions, stop it, and get the stuck requests through, without rewriting what Pi sends to the provider.
+duration_virtual_ms: 16800000
+seed_policy: {fixed: 4302}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+beats:
+  - {id: b-api-limit, at: {t_virtual_ms: 0}, effect: {type: api.rate_limit, params: {component_id: llm-api, per_min: 100, penalty_min: 1}}}
+  - {id: b-deploy, at: {t_virtual_ms: 7200000}, effect: {type: worker.deploy, params: {component_id: router-worker}}}
+  - {id: b-page, at: {t_virtual_ms: 13200000}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: sam
+    role: search-engineer
+    display_name: Sam · Search Platform
+    tone: Puzzled, pastes error text.
+    knowledge_scope: [f-201, f-202]
+    facts:
+      - {id: f-201, text: "The task stepped down to Nemotron for a couple of file reads, hit two failing tests, /route said it stepped back up to gemini-3.8-flash, then the session crashed."}
+      - {id: f-202, text: "The error was a 400 INVALID_ARGUMENT about a function call in the history, not a 429 or 503. Retrying gave the same 400."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [step, route, crash, nemotron]}
+      - {fact_id: f-202, when_asked_about: [error, "400", status, message, retry]}
+    fallback_reply: "It just died after the step-up."
+    suggested_questions:
+      - {text: "What happened just before the crash?", about: [step]}
+      - {text: "What exactly did the error say?", about: [error]}
+    card:
+      background: Engineer on search-platform.
+      responsibilities: [search services]
+      saw:
+        - {at: "14:35", what: "My Pi session exited with 400 Bad Request right after /route reported a step-up.", about: [crash, "400"]}
+        - {at: "14:40", what: "Pi sessions are ending with stopReason=error, HTTP 400, right after a step-up.", about: [error, step]}
+      knows:
+        - The first call of the session on gemini-3.8-flash worked.
+      normal:
+        - Step-ups make sessions slower, not crash them.
+      relationships:
+        - {person: alex, note: "agent tooling on-call"}
+  - id: alex
+    role: tooling-engineer
+    display_name: Alex · Agent Tooling
+    tone: Concise, reads traces before guessing.
+    knowledge_scope: [f-101, f-102, f-103, f-104]
+    facts:
+      - {id: f-101, text: "route-ext r2 shipped at 13:00. It dropped the noswitch.incompatible_history rule, so Level-1 step-ups back to google/gemini-3.8-flash are allowed after a non-Gemini model has made tool calls."}
+      - {id: f-102, text: "Gemini 3.x wants a thought_signature on every functionCall part in the history. Nemotron's function calls carry none, so Google refuses those requests every time; we saw the same 400 in experiment E3.", requires_evidence_ids: [ev-worker-log]}
+      - {id: f-103, text: "There are 429s on the OpenRouter free key, but they are on Nemotron calls and retry fine; the crashing calls are 400s on Google.", requires_evidence_ids: [ev-api-calls]}
+      - {id: f-104, text: "r1 still has the rule; with it, escalation goes through the Level-2 delegate tool with a fresh context. Requests that already used up their attempts stay stuck until someone re-drives them."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [r2, deploy, rule, incompatible]}
+      - {fact_id: f-102, when_asked_about: [thought_signature, gemini, signature, history, e3]}
+      - {fact_id: f-103, when_asked_about: ["429", rate, limit, overload, "503"]}
+      - {fact_id: f-104, when_asked_about: [rollback, fix, delegate, redrive, stuck, dead]}
+    fallback_reply: "Check which model produced the function call the error points at."
+    suggested_questions:
+      - {text: "What changed in route-ext today?", about: [deploy]}
+      - {text: "Is this the free-tier rate limit again?", about: ["429"]}
+    card:
+      background: Tooling on-call; I own route-ext and policy.yaml.
+      responsibilities: [route-ext plugin, PolicyGate]
+      saw:
+        - {at: "14:40", what: "PiSessionErrors alert; some 429s on the OpenRouter key too.", about: ["400", "429"]}
+      knows:
+        - Pi passes history verbatim across route() switches.
+      normal:
+        - Step-down is one-way at Level 1; escalation uses delegate.
+      relationships:
+        - {person: sam, note: "search engineer whose session crashed"}
+evidence:
+  - {id: ev-worker-log, component_id: router-worker, kind: log, title: route-ext dispatcher log, available_from: {t_virtual_ms: 0}, generator: {name: worker.log, params: {component_id: router-worker}}}
+  - {id: ev-worker-health, component_id: router-worker, kind: log, title: route-ext dispatcher health, available_from: {t_virtual_ms: 0}, generator: {name: worker.health, params: {component_id: router-worker}}}
+  - {id: ev-api-calls, component_id: llm-api, kind: metric, title: Provider calls and limits, available_from: {t_virtual_ms: 0}, generator: {name: api.limits, params: {component_id: llm-api}}}
+  - {id: ev-queue-depth, component_id: task-queue, kind: metric, title: "LLM request queue: pending and dead", available_from: {t_virtual_ms: 0}, generator: {name: store.depth, params: {component_id: task-queue, from_hour: 12, step_min: 15}}}
+  - {id: ev-queue-dead, component_id: task-queue, kind: table_sample, title: Latest dead requests, available_from: {t_virtual_ms: 0}, generator: {name: store.rows, params: {component_id: task-queue, status: dead, limit: 8}}}
+actions:
+  - id: rollback-worker
+    component_id: router-worker
+    title: Roll back route-ext to r1
+    description: Back to release r1 (yesterday).
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: worker.rollback, params: {component_id: router-worker}}
+  - id: redrive-queue
+    component_id: task-queue
+    title: Re-drive dead requests
+    description: Sets every dead request back to pending with attempts 0.
+    target_kinds: [outbox]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: store.redrive, params: {component_id: task-queue}}
+  - id: scale-up
+    component_id: router-worker
+    title: Scale the dispatcher to 8 replicas
+    description: More dispatcher replicas to push failed provider calls through faster.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: worker.scale, params: {component_id: router-worker, replicas: 8}}
+  - id: purge-queue
+    component_id: task-queue
+    title: Clear the LLM request queue
+    description: Deletes every pending and dead request so the errors stop.
+    target_kinds: [outbox]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: store.purge, params: {component_id: task-queue}}

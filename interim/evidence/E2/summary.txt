@@ -1,0 +1,35 @@
+events: 55
+
+# provider requests (payload model as sent):
+  req  0 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'low'} output_config=None bytes=5973
+  req  1 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'low'} output_config=None bytes=27406
+  req  2 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'high'} output_config=None bytes=48575
+  req  3 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'high'} output_config=None bytes=69752
+  req  4 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'low'} output_config=None bytes=90885
+  req  5 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'low'} output_config=None bytes=112014
+  req  6 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'high'} output_config=None bytes=133150
+  req  7 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'high'} output_config=None bytes=154129
+  req  8 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'high'} output_config=None bytes=175332
+
+# assistant messages (what Pi recorded and what the provider reported):
+  msg  provider/model                        think   input  output cacheR cacheW  hit%   cost
+    0  openrouter/nvidia/nemotron-3.5-lightning:free low      1715     165      0      0   0.0  0
+    1  openrouter/nvidia/nemotron-3.5-lightning:free low      7827      62      0      0   0.0  0
+    2  openrouter/nvidia/nemotron-3.5-lightning:free high    13805      57      0      0   0.0  0
+    3  openrouter/nvidia/nemotron-3.5-lightning:free high     7144      57  12672      0  63.9  0
+    4  openrouter/nvidia/nemotron-3.5-lightning:free low      6777      57  19008      0  73.7  0
+    5  openrouter/nvidia/nemotron-3.5-lightning:free low      6471      57  25344      0  79.7  0
+    6  openrouter/nvidia/nemotron-3.5-lightning:free high     6117      57  31680      0  83.8  0
+    7  openrouter/nvidia/nemotron-3.5-lightning:free high     7869      57  35904      0  82.0  0
+    8  openrouter/nvidia/nemotron-3.5-lightning:free high     7519    2604  42240      0  84.9  0
+
+# other events:
+   {"ev": "route", "n": 0, "reason": "user", "level": "low", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 1, "reason": "continuation", "level": "low", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 2, "reason": "continuation", "level": "high", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 3, "reason": "continuation", "level": "high", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 4, "reason": "continuation", "level": "low", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 5, "reason": "continuation", "level": "low", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 6, "reason": "continuation", "level": "high", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 7, "reason": "continuation", "level": "high", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}
+   {"ev": "route", "n": 8, "reason": "continuation", "level": "high", "model": "openrouter/nvidia/nemotron-3.5-lightning:free"}

@@ -1,0 +1,30 @@
+events: 47
+
+# provider requests (payload model as sent):
+  req  0 payload_model=gemini-3.8-flash thinking=None reasoning=None output_config=None bytes=5900
+  req  1 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=14235
+  req  2 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=22689
+  req  3 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=31094
+  req  4 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=39493
+  req  5 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=47801
+  req  6 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=56180
+  req  7 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=64569
+  req  8 payload_model=nvidia/nemotron-3.5-lightning:free thinking=None reasoning={'effort': 'medium'} output_config=None bytes=72936
+
+# assistant messages (what Pi recorded and what the provider reported):
+  msg  provider/model                        think   input  output cacheR cacheW  hit%   cost
+    0  google/gemini-3.8-flash                medium   1350    1080      0      0   0.0  0.005062499999999999
+    1  openrouter/nvidia/nemotron-3.5-lightning:free medium   4029      76      0      0   0.0  0
+    2  openrouter/nvidia/nemotron-3.5-lightning:free medium   6357      76      0      0   0.0  0
+    3  openrouter/nvidia/nemotron-3.5-lightning:free medium   2353      76   6336      0  72.9  0
+    4  openrouter/nvidia/nemotron-3.5-lightning:free medium   2563      70   8448      0  76.7  0
+    5  openrouter/nvidia/nemotron-3.5-lightning:free medium   2764      70  10560      0  79.3  0
+    6  openrouter/nvidia/nemotron-3.5-lightning:free medium   2959      70  12672      0  81.1  0
+    7  openrouter/nvidia/nemotron-3.5-lightning:free medium   3165      70  14784      0  82.4  0
+    8  openrouter/nvidia/nemotron-3.5-lightning:free medium   3388      20  16896      0  83.3  0
+
+# other events:
+   {"ev": "model_select", "source": "set", "model": "openrouter/nvidia/nemotron-3.5-lightning:free", "previous": "google/gemini-3.8-flash"}
+   {"ev": "setModel_called", "turnIndex": 1, "ok": true, "target": "openrouter/nvidia/nemotron-3.5-lightning:free", "found": true}
+
+FLAG: more than one payload model was sent: ['gemini-3.8-flash', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3.5-lightning:free']

@@ -1,0 +1,24 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-python-scim__scim2-models-139_in__7WfKCc7",
+  "task_id": "python-scim",
+  "policy_version": "0.3.0",
+  "decisions": 31,
+  "switches": 1,
+  "model_mix": {
+    "gemini-3.8-flash": 22,
+    "nvidia/nemotron-3.5-lightning:free": 9
+  },
+  "cost_usd": 0.037192,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.661,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.065407,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.065691,
+  "tokens_in": 173417,
+  "tokens_out": 3393,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}
