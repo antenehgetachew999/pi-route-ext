@@ -24,16 +24,19 @@ The predictions were written for "Best runs on the held-out ids". The earlier Be
 - **S3:** after each failover, `noswitch.incompatible_history` blocked the move back to Gemini (2 decisions on copier, 2 on pyinfra). No Gemini call carried Nemotron tool calls in its history, so no 400 occurred.
 - **S4:** no held-out task touched `payments/**` or `auth/**`, so no floor applied. Best uses the rules engine, which never reads task text.
 
-## Other failures seen on held-out runs (not in the catalog)
-These are failures of the setup or the model, not of the routing policy. Counts come from `runs/analysis/heldout_rows.json` (Hydrogen A and Best, and B).
+## Every failure seen in the held-out runs, matched to a scenario where one fits
+Counts come from `runs/analysis/heldout_rows.json` and `traces/`.
 
-| Failure | A | B | Best | Effect | Where disclosed |
-|---|---|---|---|---|---|
-| Gemini daily-quota 429 (free tier: 20 requests per day per project per model) | 1 | 0 | 14 | Uses a turn; the key is retired and the task continues (T-16). Best ran after A on the same keys. | KNOWN_GAPS 1 |
-| Gemini "Resource has been exhausted" 429 | 18 | 0 | 7 | Pi retries; each retry uses a turn | KNOWN_GAPS 2 |
-| Gemini 503 "high demand" | 1 | 0 | 2 | Retried; 3 errors in a row cause a failover in Best | KNOWN_GAPS 2 |
-| Run stopped at the 30-turn cap (failed calls count as turns) | 5 | 5 | 5 (1 of them already solved: fusesoc) | Tasks not solved by then score 0 | KNOWN_GAPS 3 |
-| Final code fails at test collection | 0 | 1 (ytmusicapi) | 1 (ytmusicapi) | 0 tests run | RESULTS.md |
-| Harbor/Daytona infrastructure error | 0 | 1 (first B ytmusicapi attempt, rerun) | 0 | No reward; rerun | RESULTS.md |
+| Failure | Whose | A | B | Best | Scenario in PREDICTIONS.md | Effect | Where disclosed |
+|---|---|---|---|---|---|---|---|
+| After a failover, the router cannot return to the strong model | **plugin (design)** | n/a | n/a | 2 tasks (copier, pyinfra: 4 calls each on Nemotron to the end) | **S3**, in reverse: the guard that prevents the S3 400 is what blocks the return | The task ends on the cheap model; neither result changed | KNOWN_GAPS 10 |
+| No step-down on hard tasks, so routing costs more than A | **plugin (policy)** | n/a | n/a | all 5 tasks (147/155 calls on the strong model; 61% above A at reference prices) | none fits (S1–S5 are wrong switches; this is a missing saving) | No saving | RESULTS.md, KNOWN_GAPS 11 |
+| Quota recovery adds a hidden note to the context | **plugin (T-16)** | 1 | 0 | 14 | none fits | Small context difference after a dead key | KNOWN_GAPS 20 |
+| Gemini daily-quota 429 (free tier: 20 requests per day per project per model) | provider limit | 1 | 0 | 14 | none fits | Uses a turn; the key is retired and the task continues (T-16) | KNOWN_GAPS 1 |
+| Gemini "Resource has been exhausted" 429 | provider load | 18 | 0 | 7 | none fits | Pi retries; each retry uses a turn | KNOWN_GAPS 2 |
+| Gemini 503 "high demand" | provider load | 1 | 0 | 2 | none fits | Retried; 3 errors in a row cause a failover in Best | KNOWN_GAPS 2 |
+| Run stopped at the 30-turn cap (failed calls count as turns) | run setup | 5 | 5 | 5 (1 already solved: fusesoc) | none fits | Tasks not solved by then score 0 | KNOWN_GAPS 3 |
+| Final code fails at test collection | model | 0 | 1 (ytmusicapi) | 1 (ytmusicapi) | none fits | 0 tests run | RESULTS.md |
+| Harbor/Daytona infrastructure error | infrastructure | 0 | 1 (first B ytmusicapi attempt, rerun) | 0 | none fits | No reward; rerun | KNOWN_GAPS 6 |
 
-The Flash runs had far more provider errors: A lost 69 of 153 calls and Best 57 of 153. See RESULTS.md, last section.
+The replaced runs on `gemini-3.8-flash` had far more provider errors: A lost 69 of 153 calls and Best 57 of 153 (KNOWN_GAPS 6).

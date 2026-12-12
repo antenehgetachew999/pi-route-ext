@@ -29,7 +29,17 @@ Every known gap, limit and confound, numbered so RESULTS.md, FAILURES.md and CLA
    - Policy 0.4.0 changes only the strong model id and its prices; every rule and threshold is the same as 0.3.0.
    - It was frozen and tagged (`policy-v0.4.0-frozen`) before the Hydrogen held-out runs.
    - Before that, T-16 (quota recovery, plugin code, CHANGELOG v0.3.1) was also added after the first Flash A run.
-   - Neither change touched routing logic. All three Flash configs scored 0/5, so there was no score to tune towards. Still, both changes followed held-out results, and AGENTS.md rule 9 aims to rule out exactly that kind of change. The Flash runs are kept and reported (RESULTS.md, last section).
+   - Neither change touched routing logic. All three Flash configs scored 0/5, so there was no score to tune towards. Still, both changes followed held-out results. The brief asks for a policy "changed only when the evidence says the new version is better", and AGENTS.md rule 9 aims to rule out exactly this kind of change.
+   - The replaced runs are kept in `runs/` and listed here. They are not in RESULTS.md, which reports only the runs it lists:
+
+   | Replaced held-out run | Config | Passed | OK/calls | Why replaced | Folder |
+   |---|---|---|---|---|---|
+   | Flash A, first run (before T-16) | A | 0/4 + 1 Daytona error | 36/47 | Each task ended on its first daily-quota 429 | `runs/harbor/A/2026-12-12__13-22-27` |
+   | Flash A, rerun | A | 0/5 | 84/153 | 69 calls lost to quota and overload errors | `runs/harbor/A/2026-12-12__15-01-45` |
+   | Flash Best | Best | 0/5 | 96/153 | 57 calls lost | `runs/harbor/BEST/2026-12-12__15-02-05` |
+   | B ytmusicapi, first attempt | B | no reward | 31/31 | Harbor `DownloadVerifierDirError`; rerun as `runs/harbor/B/2026-12-12__15-55-21` | `runs/harbor/B/2026-12-12__13-22-27/sigma67__…wHxwbAr` |
+
+   The Flash analysis is in `runs/analysis/*_flash.*`. There, too, no failure detector fired and replay changed 0 decisions.
 7. **Tuning evidence is thin.** We tuned on 3 non-held-out tasks (sql-metadata, wtforms, scim2-models), all reward 0 and all on Flash. The 0.3.0 step-down change rests on one observed bad step-down (wtforms) and on replay. The thresholds were never tested with Hydrogen on non-held-out tasks.
 8. **Partial test counts are a weak signal.** copier 6/7, pyinfra 10/13 and fusesoc 14/15 come out the same for A and B, and mostly for Best too, so most passing tests passed before any change. The "tests passed" column in RESULTS.md should not be read as progress.
 9. **Best's one solve is within run-to-run variation.**
@@ -46,9 +56,10 @@ Every known gap, limit and confound, numbered so RESULTS.md, FAILURES.md and CLA
     - The planned escape route, the Level-2 `delegate` sub-task, was never used (`l2_subtasks: 0` in every Best receipt).
 11. **The router never stepped down on these tasks.** The step-down rule needs a run of progress turns. These tasks never produced one, so Best stayed on the strong model unless an error forced a failover, and it could not save money.
 12. **Switch pricing has nothing to trade off when the cheap model is free.** Actual spend is $0 on both models, so the decision uses catalog and reference prices, not money actually spent.
-13. **Reference spend is an upper bound.**
+13. **The receipts' reference spend is an upper bound.**
     - It charges cache reads at the full input price (`src/ui/receipt.ts`). With 65–89% cache reads on Hydrogen, that roughly doubles or triples the figure.
     - The receipt's `est_cost_pinned_strong_usd` uses catalog prices with cache discounts, so the two columns are not directly comparable.
+    - RESULTS.md therefore does not use the receipts' `reference_spend_usd`. It recomputes cost from the provider-reported usage with cached input at the cache-read price (`scripts/results_figures.py`): A $1.49, B $0.04, Best $2.40. The receipts' upper bound is A $4.42, B $0.17, Best $7.13.
 14. **The reference prices are stand-ins.**
     - Hydrogen: Pi 1.8.0 catalog and OpenRouter's listing ($1.50 / $7.50 per M); not checked on a Google pricing page.
     - Nemotron `:free` has no price; we use OpenRouter's paid listing of the same model ($0.05 / $0.16).
@@ -75,3 +86,5 @@ Every known gap, limit and confound, numbered so RESULTS.md, FAILURES.md and CLA
 25. **The repo was put under git after the interim, on 2026-12-12.**
     - The interim files (`interim/`, `PREDICTIONS.md`) are unchanged since the interim submission, but the first commit (`7cd1f4f`) cannot prove that by itself.
     - There is no `HELDOUT.md`; the held-out ids are in `heldout_ids.txt`.
+26. **The task outcome in `traces/` is attached after the run.** The plugin writes `outcome` as null, because the test result exists only after the agent stops. `scripts/attach_outcomes.py` fills `outcome` in the `traces/` copies from each trial's verifier files and records where it came from (`outcome.source`). The originals under `runs/` keep null.
+27. **"Default effort" for A and B is Pi's medium thinking level** as set by route-ext pinned mode, not each provider's own default.

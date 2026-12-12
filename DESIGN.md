@@ -1,4 +1,4 @@
-# DESIGN: route-ext in one page
+# DESIGN: route-ext
 
 route-ext is a Pi 1.8.0 plugin that registers a virtual model, `router/auto`. Pi calls its `route()` before every model request, and route-ext answers with the physical model, effort and API key for that request. It does not edit what Pi sends.
 
@@ -33,6 +33,32 @@ flowchart LR
    Then `clampToFloors()` runs last, so nothing below a floor can come out (R1b).
 4. **The switch is priced before it happens** (R3). `SwitchPricer` estimates the cost of staying and of switching from prefix tokens, cache state and prices. After the call, the provider's reported usage goes into the same record.
 
+## Engines and their shared interface (R1, R2)
+Both engines implement one interface (`src/types.ts`):
+
+```ts
+interface DecisionEngine { readonly name: string; advise(features: Features, context: EngineContext): Advice | Promise<Advice> }
+interface Advice { model: "strong" | "cheap"; effort: "low" | "medium" | "high"; confidence: number; rationale: string }
+```
+
+- **`RulesEngine`** (`src/engines/rules.ts`, the Best engine) maps the signals to advice with no LLM. It never reads the task text.
+- **`JevEngine`** (`src/engines/jev.ts`) asks a hosted classifier. It may read the task text and falls back to `RulesEngine` on error.
+- Changing engine means changing one key, `engine:` in `config/route-ext.yaml`, with no policy change.
+- An engine's answer is only advice. The gate can refuse it, and the floors clamp it last, so text in the task can at most raise the tier, never push it below a floor.
+
+## Switch-cost model (R3; `src/pricing/pricer.ts`, spec/05)
+For a prefix of P tokens, N new tokens and O expected output tokens, with base input price p, cache-read multiplier r, cache-write multiplier w and output price q per model:
+
+```
+stay(A)   = covered_A·r_A·p_A + (P+N−covered_A)·w_A·p_A + O·q_A     covered_A = P if A's cache is warm, else 0
+switch(B) = covered_B·r_B·p_B + (P+N−covered_B)·w_B·p_B + O·q_B     covered_B > 0 only if B cached this prefix recently
+```
+
+- A cache is warm if the model's last request started less than 0.9 × its cache lifetime ago, with no compaction and no prefix change since (`src/pricing/cache-state.ts`).
+- A step-down must pay back within `horizon_calls` (6) calls by at least `margin_pct` (10%): break-even `k* = (switch − stay) / (c_A − c_B)`, where c is the steady per-call cost. Otherwise it must happen when A's cache is already cold.
+- Both estimates go into every decision record (`est`), next to the usage the provider reported after the call.
+- With the cheap model free (p_B = 0), any step-down pays on price alone. What decides is whether the step-down rule's progress condition is met.
+
 ## Two routing levels (R4)
 
 | Level | Context | Cost |
@@ -45,8 +71,11 @@ L2 is the only place route-ext writes context. L2 was not used in any held-out r
 ## What a switch loses (R5)
 - **The old model's prompt cache.** The new model pays full input price on its first call.
 - **Thinking blocks.** Pi drops the old model's thinking blocks.
-- **The way back to Gemini.** Gemini 3.x needs a `thought_signature` on every earlier function call, so going back to Gemini after Nemotron has made tool calls returns a 400 (E3). `noswitch.incompatible_history` therefore makes L1 step-down one-way.
-- **Compaction** resets every cache. `CacheState` treats compaction, idle gaps longer than the TTL, and sub-task starts as cold.
+- **The way back to Gemini.** Gemini 3.x and 4 need a `thought_signature` on every earlier function call, so going back to Gemini after Nemotron has made tool calls returns a 400 (E3). `noswitch.incompatible_history` therefore makes L1 step-down one-way.
+- **Compaction** rewrites history and resets every cache. route-ext does not compact. It listens for Pi's `session_compact` event, calls `markCompaction()` and writes a `compaction` record. After that, `CacheState` treats every model's cache as cold (`compaction_since`), so the next stay is priced without cache reads. This is one of the cheap moments to switch. Idle gaps longer than the cache lifetime and sub-task starts are treated as cold too. No held-out run reached a compaction; their contexts stayed under 80K tokens of a 1M window.
+
+## Does a model change take effect at the next LLM call? (R9, E1)
+Yes. E1 (`interim/evidence/E1/`) called `pi.setModel()` during a run at `turnIndex: 1`, and the very next request (`req 1`) went to the new model, across providers (Gemini to OpenRouter). route-ext still uses the virtual model's `route()` instead, because it is asked before every request, with the request's reason and the failed attempt, and does not change the session's selected model. The traces show it applies at once: in each Best failover, the decision record's `to` model is the model whose usage is reported for that same call.
 
 ## Errors, keys and providers (tutors' free-key setup)
 
@@ -57,25 +86,14 @@ L2 is the only place route-ext writes context. L2 was not used in any held-out r
 | 413 or context overflow | Not handled; the task ends (KNOWN_GAPS 19) | n/a |
 | Key choice | Keys are used in turn from a start offset hashed from the run id. Only the key on Pi's built-in provider is swapped (`registerProvider(name, {apiKey: "$ENV"})`), which keeps Gemini's signatures valid (E5). | `src/keys/pool.ts` |
 
-## What is recorded, and replay (R7, R8)
-- **Decision records.** Every decision, including "stay", writes one JSONL record with:
-  - the engine's input and output;
-  - the rule that fired and the rules considered;
-  - the stay and switch estimates and the cache state;
-  - `from`/`to`;
-  - `key` (a label such as `google#7`, never a key value);
-  - `provider_error` and `failover`;
-  - the result (stop reason, HTTP status, error);
-  - the usage the provider reported.
-- **Other records:** `plugin_loaded`, `compaction`, `key_recovery`, `receipt`.
-- **Receipt.** At the end of each task it shows the model mix, cost, cache hit rate and an ESTIMATE of the cost if pinned to strong, plus actual spend ($0) and reference spend at published prices.
-- **Controls.** `/route` explains the latest decisions, and `/route off` pins one model.
-- **Replay.** `scripts/replay.ts` re-runs any policy version over old traces.
-
-## Keys and secrets
-Keys exist only as environment variables (`GEMINI_API_KEY_1..n`, `OPENROUTER_API_KEY_1..n`). They come from `.env`, which git ignores, and are passed by name into the Harbor sandbox (`harbor_adapter/route_ext_agent.py`). The plugin refers to them by env var name only.
+## What is recorded and shown (R7, R8)
+- **Decision records:** every decision, including "stay", writes one JSONL record. Fields are listed in `traces/README.md` and `spec/04-trace-schema.md`. Key values never appear; only labels like `google#7`.
+- **Receipt:** at the end of each task, the model mix, cost, cache hit rate, the ESTIMATE of the cost had A's model been pinned, actual spend and reference spend.
+- **Controls:** `/route` explains the latest decisions, and `/route off` pins one model.
+- **Replay:** `scripts/replay.ts` re-runs a policy version over old traces.
+- **Keys:** keys are read from environment variables in the sandbox only (`.env` is ignored by git).
 
 ## Testing
 - 72 unit tests cover the gate, floors, signals, pricing, provider errors, the key pool and quota recovery, and the plugin's registrations.
-- Experiments E1–E5 ran on the real providers.
+- Experiments E1–E6 ran on the real providers (E5 and E6: key rotation keeps Gemini's history valid).
 - Harbor runs on Daytona: three tuning tasks, then 5 held-out SWE-rebench tasks for each of A, B and Best (`RESULTS.md`).

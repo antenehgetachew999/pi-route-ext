@@ -1,39 +1,39 @@
-# MEMO: should Copperline turn on model routing in Pi?
+# MEMO
 
-**To:** Copperline engineering lead
+**To:** VP of Engineering, Copperline
 **Date:** 2026-12-12
-**Re:** route-ext, week 1 held-out results
+**Re:** Model routing in Pi (route-ext): results on the shared held-out tasks
 
 ## Recommendation
-**Do not turn routing on by default yet.** Keep route-ext installed with routing off (`/route off`, which pins the strong model). Turn it on only after a larger rerun shows it saving money at no loss of pass rate.
+**Do not turn routing on by default.** Install route-ext with routing off, which pins Pi to the strong model. Engineers then get the per-task receipt and decision records at no extra cost. Turn routing on only after a larger test shows it saving money at an equal pass rate.
 
-## Why
-- **It did not pay on held-out tasks.** On 5 SWE-rebench tasks not used for tuning:
-  - pinned strong (A, `gemini-4-hydrogen`) solved 0/5, pinned cheap (B, Nemotron) 0/5, and the router (Best) 1/5;
-  - Best's reference cost was $7.13, against $4.42 for A and $0.17 for B;
-  - Best stayed on the strong model for 147 of its 155 calls, because the no-progress signal kept asking for it. It never made a planned step-down.
+## What routing saved and cost on these tasks
+We ran 5 SWE-rebench tasks that were not used for tuning, in three configurations (RESULTS.md):
 
-  (`RESULTS.md`)
-- **Best's one solve was not won by routing.** On that task (fusesoc) Best used the strong model for every call, exactly like A. Best simply had more successful calls in that run (29 against 23), and the model is not deterministic. Best also did worse than A on one task (ytmusicapi: its code failed to load in the tests). With 5 tasks and one run each, none of this is a significant difference (`CLAIMS.md` N1–N4).
-- **The mechanics work and can be audited.**
-  - Every decision, including "stay", is a JSON record with its rule, key label, cost estimate and the usage the provider reported.
-  - A replay of Best's 155 held-out decisions reproduces all of them.
-  - Floors for `payments/` and `auth/` are enforced in code.
-  - None of the four failure detectors fired.
-  - Two cross-provider failovers were handled without the known Gemini history error (`CLAIMS.md`, `FAILURES.md`).
-- **How the test changed along the way.** The first runs used `gemini-3.8-flash` on free keys and lost about 40% of the strong model's calls to quota errors. We switched the strong model to Hydrogen, which has its own free quota, and left every routing rule unchanged. Failed calls fell to about 15%. Both sets of runs are reported (`RESULTS.md`, `KNOWN_GAPS.md` 1, 6).
+| | Tasks passed | Cost at prices paid | Cost at published prices | Median latency per call |
+|---|---|---|---|---|
+| Strong model only (`gemini-4-hydrogen`) | 0/5 | $0 | $1.49 | 2.5 s |
+| Cheap model only (Nemotron) | 0/5 | $0 | $0.04 | 1.3 s |
+| Routing (Best) | 1/5 | $0 | $2.40 | 2.9 s |
 
-## What it costs to keep it installed with routing off
-Nothing extra per request: in pinned mode there is no engine call and no gate. Engineers still get the per-task receipt and the trace, which show token use and the reference cost next to actual spend.
+- **Routing saved nothing; it cost 61% more than the strong model alone.** On these hard tasks the agent rarely made steady progress. The router is built to move to the cheap model only after a run of progress, so it stayed on the strong model for 147 of 155 calls.
+- **Its one pass is not a routing win.** On that task the router never left the strong model, so it ran exactly as the strong-only setup did. The difference was run-to-run variation.
+- **It also did worse on one task,** where its final code did not load in the tests.
+- **Five tasks run once each cannot rank the three setups.** Partial test counts were almost identical across them.
 
-## What would change the recommendation
-1. **A larger rerun:** at least 20 held-out tasks, several runs per task, a higher turn cap, and keys without daily limits.
-2. **A cost saving at equal pass rate:** if Best solves as many as A at clearly lower cost, turn it on for non-sensitive paths. Floors already keep `payments/` and `auth/` on the strong model.
-3. **Two design fixes first:**
-   - the router only steps down after a run of progress turns, so it never saves on tasks the agent finds hard (`KNOWN_GAPS.md` 11);
-   - after a failover to the cheap model it cannot come back to the strong one (`KNOWN_GAPS.md` 10). The Level-2 sub-task, or a cheap model whose tool-call history Gemini accepts, would address this.
+## What an engineer will see
+- **A receipt at the end of every task:** which models ran and how often, the cost, the cache hit rate, an estimate of the cost had the strong model been pinned, the actual spend, and the spend at published prices.
+- **`/route` in Pi:** explains the latest decisions in plain words, for example "stayed on gemini-4-hydrogen: no progress for 3 turns (stepup.no_progress)".
+- **One JSON record per decision** (`traces/`): the signals seen, the rule that fired, the cost of staying against switching, which key paid, and the usage the provider reported. A replay tool re-runs any policy version over these records.
+- **Guarantees:** files under `payments/` and `auth/` are never handled by the cheap model; this is enforced in code after every other rule.
 
-## Risks if turned on today
-- It costs more than pinning the strong model, and brings no shown gain in pass rate.
-- After a failover, the router stays on the cheap model for the rest of that task.
-- A request that is too large (413) ends the task.
+## How to turn it off
+- In a session: type `/route off`. Pi is pinned to the strong model until `/route on`.
+- For every session: set `ROUTE_EXT_MODE=pin_strong`, or uninstall with `pi remove <path to route-ext>`.
+
+## What would change this recommendation
+- **A larger test:** at least 20 tasks, run several times, with a higher turn limit and keys without daily limits.
+- **The result to look for:** the router passing as many tasks as the strong model at clearly lower cost.
+- **Two design fixes, needed before then:**
+  - let the router step down on tasks that are going badly but are cheap to retry;
+  - let it return to the strong model after a failover. Today it cannot, because Gemini rejects the cheap model's tool-call history.

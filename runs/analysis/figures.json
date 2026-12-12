@@ -1,0 +1,522 @@
+{
+ "per_task": {
+  "A": [
+   {
+    "task": "nesquena__hermes-webui-330_interface",
+    "trial": "nesquena__hermes-webui-330_inter__6AqJgEy",
+    "passed": false,
+    "tokens": {
+     "cached_input": 695312,
+     "uncached_input": 90022,
+     "output": 6815
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.052148,
+     "uncached_input": 0.135033,
+     "output": 0.051112,
+     "total": 0.238294
+    },
+    "cache_hit_rate": 0.885,
+    "median_latency_ms": 1941,
+    "wall_clock_s": 151,
+    "agent_s": 106,
+    "switches": 0,
+    "calls": 30,
+    "job": "runs/harbor/A/2026-12-12__17-19-13"
+   },
+   {
+    "task": "copier-org__copier-2646",
+    "trial": "copier-org__copier-2646__HgbWSSQ",
+    "passed": false,
+    "tokens": {
+     "cached_input": 258926,
+     "uncached_input": 125921,
+     "output": 13472
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.019419,
+     "uncached_input": 0.188882,
+     "output": 0.10104,
+     "total": 0.309341
+    },
+    "cache_hit_rate": 0.673,
+    "median_latency_ms": 2674.5,
+    "wall_clock_s": 205,
+    "agent_s": 152,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/A/2026-12-12__17-26-16"
+   },
+   {
+    "task": "olofk__fusesoc-776_interface",
+    "trial": "olofk__fusesoc-776_interface__mKifdVE",
+    "passed": false,
+    "tokens": {
+     "cached_input": 270219,
+     "uncached_input": 90511,
+     "output": 7829
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.020266,
+     "uncached_input": 0.135767,
+     "output": 0.058717,
+     "total": 0.21475
+    },
+    "cache_hit_rate": 0.749,
+    "median_latency_ms": 1675,
+    "wall_clock_s": 296,
+    "agent_s": 248,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/A/2026-12-12__17-26-16"
+   },
+   {
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "trial": "pyinfra-dev__pyinfra-1679_interf__vorar3D",
+    "passed": false,
+    "tokens": {
+     "cached_input": 295842,
+     "uncached_input": 111497,
+     "output": 18690
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.022188,
+     "uncached_input": 0.167246,
+     "output": 0.140175,
+     "total": 0.329609
+    },
+    "cache_hit_rate": 0.726,
+    "median_latency_ms": 3224,
+    "wall_clock_s": 222,
+    "agent_s": 183,
+    "switches": 0,
+    "calls": 30,
+    "job": "runs/harbor/A/2026-12-12__17-26-16"
+   },
+   {
+    "task": "sigma67__ytmusicapi-909_interface",
+    "trial": "sigma67__ytmusicapi-909_interfac__QKmVpVo",
+    "passed": false,
+    "tokens": {
+     "cached_input": 531780,
+     "uncached_input": 176245,
+     "output": 13105
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.039884,
+     "uncached_input": 0.264368,
+     "output": 0.098287,
+     "total": 0.402539
+    },
+    "cache_hit_rate": 0.751,
+    "median_latency_ms": 3775.5,
+    "wall_clock_s": 726,
+    "agent_s": 479,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/A/2026-12-12__17-26-16"
+   }
+  ],
+  "B": [
+   {
+    "task": "copier-org__copier-2646",
+    "trial": "copier-org__copier-2646__f2VsEiD",
+    "passed": false,
+    "tokens": {
+     "cached_input": 257664,
+     "uncached_input": 46306,
+     "output": 3716
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.001288,
+     "uncached_input": 0.002315,
+     "output": 0.000595,
+     "total": 0.004198
+    },
+    "cache_hit_rate": 0.848,
+    "median_latency_ms": 912,
+    "wall_clock_s": 200,
+    "agent_s": 53,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/B/2026-12-12__13-22-27"
+   },
+   {
+    "task": "nesquena__hermes-webui-330_interface",
+    "trial": "nesquena__hermes-webui-330_inter__qBDr3Bc",
+    "passed": false,
+    "tokens": {
+     "cached_input": 1417152,
+     "uncached_input": 102201,
+     "output": 16843
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.007086,
+     "uncached_input": 0.00511,
+     "output": 0.002695,
+     "total": 0.014891
+    },
+    "cache_hit_rate": 0.933,
+    "median_latency_ms": 1162,
+    "wall_clock_s": 231,
+    "agent_s": 169,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/B/2026-12-12__13-22-27"
+   },
+   {
+    "task": "olofk__fusesoc-776_interface",
+    "trial": "olofk__fusesoc-776_interface__zdeBF3U",
+    "passed": false,
+    "tokens": {
+     "cached_input": 350592,
+     "uncached_input": 48514,
+     "output": 5665
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.001753,
+     "uncached_input": 0.002426,
+     "output": 0.000906,
+     "total": 0.005085
+    },
+    "cache_hit_rate": 0.878,
+    "median_latency_ms": 902,
+    "wall_clock_s": 178,
+    "agent_s": 58,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/B/2026-12-12__13-22-27"
+   },
+   {
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "trial": "pyinfra-dev__pyinfra-1679_interf__tcCwjkr",
+    "passed": false,
+    "tokens": {
+     "cached_input": 411840,
+     "uncached_input": 51994,
+     "output": 11739
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.002059,
+     "uncached_input": 0.0026,
+     "output": 0.001878,
+     "total": 0.006537
+    },
+    "cache_hit_rate": 0.888,
+    "median_latency_ms": 1834,
+    "wall_clock_s": 281,
+    "agent_s": 127,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/B/2026-12-12__13-22-27"
+   },
+   {
+    "task": "sigma67__ytmusicapi-909_interface",
+    "trial": "sigma67__ytmusicapi-909_interfac__7gHJKEg",
+    "passed": false,
+    "tokens": {
+     "cached_input": 568128,
+     "uncached_input": 55665,
+     "output": 9821
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.002841,
+     "uncached_input": 0.002783,
+     "output": 0.001571,
+     "total": 0.007195
+    },
+    "cache_hit_rate": 0.911,
+    "median_latency_ms": 2300,
+    "wall_clock_s": 183,
+    "agent_s": 131,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/B/2026-12-12__15-55-21"
+   }
+  ],
+  "BEST": [
+   {
+    "task": "copier-org__copier-2646",
+    "trial": "copier-org__copier-2646__ogb25Wt",
+    "passed": false,
+    "tokens": {
+     "cached_input": 944450,
+     "uncached_input": 199510,
+     "output": 26508
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.063885,
+     "uncached_input": 0.223476,
+     "output": 0.169465,
+     "total": 0.456826
+    },
+    "cache_hit_rate": 0.826,
+    "median_latency_ms": 2611,
+    "wall_clock_s": 277,
+    "agent_s": 217,
+    "switches": 1,
+    "calls": 31,
+    "job": "runs/harbor/BEST/2026-12-12__17-50-43"
+   },
+   {
+    "task": "nesquena__hermes-webui-330_interface",
+    "trial": "nesquena__hermes-webui-330_inter__iLHcPMS",
+    "passed": false,
+    "tokens": {
+     "cached_input": 658346,
+     "uncached_input": 88520,
+     "output": 1964
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.049376,
+     "uncached_input": 0.13278,
+     "output": 0.01473,
+     "total": 0.196886
+    },
+    "cache_hit_rate": 0.881,
+    "median_latency_ms": 1784,
+    "wall_clock_s": 142,
+    "agent_s": 99,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/BEST/2026-12-12__17-50-43"
+   },
+   {
+    "task": "olofk__fusesoc-776_interface",
+    "trial": "olofk__fusesoc-776_interface__bnCdqfA",
+    "passed": true,
+    "tokens": {
+     "cached_input": 818206,
+     "uncached_input": 440645,
+     "output": 20163
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.061365,
+     "uncached_input": 0.660967,
+     "output": 0.151222,
+     "total": 0.873555
+    },
+    "cache_hit_rate": 0.65,
+    "median_latency_ms": 4723,
+    "wall_clock_s": 438,
+    "agent_s": 385,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/BEST/2026-12-12__17-50-43"
+   },
+   {
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "trial": "pyinfra-dev__pyinfra-1679_interf__WKLMY3j",
+    "passed": false,
+    "tokens": {
+     "cached_input": 387435,
+     "uncached_input": 158318,
+     "output": 13003
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.024475,
+     "uncached_input": 0.185016,
+     "output": 0.08856,
+     "total": 0.298051
+    },
+    "cache_hit_rate": 0.71,
+    "median_latency_ms": 4104,
+    "wall_clock_s": 239,
+    "agent_s": 196,
+    "switches": 1,
+    "calls": 31,
+    "job": "runs/harbor/BEST/2026-12-12__17-50-43"
+   },
+   {
+    "task": "sigma67__ytmusicapi-909_interface",
+    "trial": "sigma67__ytmusicapi-909_interfac__uoGDC4K",
+    "passed": false,
+    "tokens": {
+     "cached_input": 667335,
+     "uncached_input": 105693,
+     "output": 48875
+    },
+    "paid_usd": {
+     "cached_input": 0.0,
+     "uncached_input": 0.0,
+     "output": 0.0,
+     "total": 0.0
+    },
+    "reference_usd": {
+     "cached_input": 0.05005,
+     "uncached_input": 0.15854,
+     "output": 0.366563,
+     "total": 0.575152
+    },
+    "cache_hit_rate": 0.863,
+    "median_latency_ms": 2561.0,
+    "wall_clock_s": 399,
+    "agent_s": 324,
+    "switches": 0,
+    "calls": 31,
+    "job": "runs/harbor/BEST/2026-12-12__17-50-43"
+   }
+  ]
+ },
+ "per_config": {
+  "A": {
+   "tasks": 5,
+   "passed": 0,
+   "paid_usd_total": 0.0,
+   "paid_usd_per_passed_task": null,
+   "reference_usd": {
+    "cached_input": 0.1539,
+    "uncached_input": 0.8913,
+    "output": 0.4493,
+    "total": 1.4945
+   },
+   "reference_usd_per_passed_task": null,
+   "tokens": {
+    "cached_input": 2052079,
+    "uncached_input": 594196,
+    "output": 59911
+   },
+   "cache_hit_rate": 0.775,
+   "median_latency_ms": 2484,
+   "llm_calls_with_latency": 133,
+   "median_wall_clock_s": 222,
+   "median_agent_s": 183,
+   "switches": 0
+  },
+  "B": {
+   "tasks": 5,
+   "passed": 0,
+   "paid_usd_total": 0.0,
+   "paid_usd_per_passed_task": null,
+   "reference_usd": {
+    "cached_input": 0.015,
+    "uncached_input": 0.0152,
+    "output": 0.0076,
+    "total": 0.0379
+   },
+   "reference_usd_per_passed_task": null,
+   "tokens": {
+    "cached_input": 3005376,
+    "uncached_input": 304680,
+    "output": 47784
+   },
+   "cache_hit_rate": 0.908,
+   "median_latency_ms": 1258,
+   "llm_calls_with_latency": 155,
+   "median_wall_clock_s": 200,
+   "median_agent_s": 127,
+   "switches": 0
+  },
+  "BEST": {
+   "tasks": 5,
+   "passed": 1,
+   "paid_usd_total": 0.0,
+   "paid_usd_per_passed_task": 0.0,
+   "reference_usd": {
+    "cached_input": 0.2492,
+    "uncached_input": 1.3608,
+    "output": 0.7905,
+    "total": 2.4005
+   },
+   "reference_usd_per_passed_task": 2.4005,
+   "tokens": {
+    "cached_input": 3475772,
+    "uncached_input": 992686,
+    "output": 110513
+   },
+   "cache_hit_rate": 0.778,
+   "median_latency_ms": 2908.0,
+   "llm_calls_with_latency": 132,
+   "median_wall_clock_s": 277,
+   "median_agent_s": 217,
+   "switches": 2
+  }
+ },
+ "skipped": [
+  "runs/harbor/B/2026-12-12__13-22-27/sigma67__ytmusicapi-909_interfac__wHxwbAr/"
+ ]
+}
