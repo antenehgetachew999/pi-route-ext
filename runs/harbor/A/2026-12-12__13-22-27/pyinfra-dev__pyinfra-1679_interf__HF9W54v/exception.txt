@@ -1,0 +1,100 @@
+Traceback (most recent call last):
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/errors.py", line 220, in async_wrapper
+    return await async_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/otel_decorator.py", line 129, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/otel_decorator.py", line 257, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_async/process.py", line 371, in get_session_command
+    return await self._api_client.get_session_command(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/pydantic/_internal/_validate_call.py", line 35, in wrapper_function
+    return await wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona_toolbox_api_client_async/api/process_api.py", line 3098, in get_session_command
+    return self.api_client.response_deserialize(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona_toolbox_api_client_async/api_client.py", line 327, in response_deserialize
+    raise ApiException.from_response(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona_toolbox_api_client_async/exceptions.py", line 150, in from_response
+    raise NotFoundException(http_resp=http_resp, body=body, data=data)
+daytona_toolbox_api_client_async.exceptions.NotFoundException: (404)
+Reason: Not Found
+HTTP response headers: <CIMultiDictProxy('Date': 'Sat, 12 Dec 2026 10:59:49 GMT', 'Content-Type': 'application/json', 'Content-Length': '350', 'Connection': 'keep-alive', 'WWW-Authenticate': 'Bearer realm="daytona"', 'X-Daytona-Error-Code': 'NOT_FOUND', 'Strict-Transport-Security': 'max-age=31536000;includeSubDomains;preload')>
+HTTP response body: {"statusCode":404,"message":"not found: sandbox 9c9d3d08-9d0b-4f0c-904b-af7610d25a53 not found (it has been deleted)","code":"NOT_FOUND","timestamp":"2026-12-12T10:59:49.591254803Z","path":"/toolbox/9c9d3d08-9d0b-4f0c-904b-af7610d25a53/process/session/46cd79e0-c5f0-4fe4-9c61-ad62962abab7/command/744f1d61-20f5-4bc8-817a-d3b7d4c11cf9","method":"GET"}
+HTTP response data: code=<DaemonErrorCode.CodeNotFound: 'NOT_FOUND'> message='not found: sandbox 9c9d3d08-9d0b-4f0c-904b-af7610d25a53 not found (it has been deleted)' method='GET' path='/toolbox/9c9d3d08-9d0b-4f0c-904b-af7610d25a53/process/session/46cd79e0-c5f0-4fe4-9c61-ad62962abab7/command/744f1d61-20f5-4bc8-817a-d3b7d4c11cf9' source=None status_code=404 timestamp='2026-12-12T10:59:49.591254803Z' additional_properties={}
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 800, in _run_agent_phase
+    await wait_for_real_time(
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/deadline.py", line 56, in wait_for_real_time
+    result = await aw
+             ^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py", line 202, in wrapper
+    return await fn(self, instruction, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/pi.py", line 558, in run
+    await self.exec_as_agent(
+  File "/Users/ante/Downloads/trp2-interim-kit/harbor_adapter/route_ext_agent.py", line 126, in exec_as_agent
+    return await super().exec_as_agent(environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py", line 1077, in _exec
+    result = await environment.exec(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 2338, in exec
+    return await self._strategy.exec(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 409, in exec
+    return await self._env._sandbox_exec(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 2133, in _sandbox_exec
+    result = await self._poll_response(session_id, response.cmd_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 1989, in _poll_response
+    response = await self._get_session_command_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/daytona/environment.py", line 1965, in _get_session_command_with_retry
+    return await self._sandbox.process.get_session_command(session_id, command_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/errors.py", line 222, in async_wrapper
+    process_n_raise_exception(e)
+  File "/Users/ante/.local/share/uv/tools/harbor/lib/python3.12/site-packages/daytona/_utils/errors.py", line 165, in process_n_raise_exception
+    raise create_daytona_error(
+daytona.common.errors.DaytonaNotFoundError: Failed to get session command: not found: sandbox 9c9d3d08-9d0b-4f0c-904b-af7610d25a53 not found (it has been deleted)

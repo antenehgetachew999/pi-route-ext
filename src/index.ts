@@ -11,7 +11,7 @@ import { PACKAGE_ROOT, loadConfig, loadPolicy, loadPrices } from "./config.ts";
 import { JevEngine, type ClassifyFn } from "./engines/jev.ts";
 import { RulesEngine } from "./engines/rules.ts";
 import { clampToFloors } from "./policy/gate.ts";
-import { KEY_PREFIX, KeyPool, keyEnvNames, startOffset, type KeyChoice } from "./keys/pool.ts";
+import { KEY_PREFIX, KeyPool, MAX_KEY_RECOVERIES, isKeyDead, keyEnvNames, startOffset, type KeyChoice } from "./keys/pool.ts";
 import { Router } from "./router.ts";
 import { computeFeatures, type Msg } from "./signals.ts";
 import { buildSpec, specPaths } from "./subtask/spec-builder.ts";
@@ -43,6 +43,9 @@ export default function routeExt(pi: ExtensionAPI) {
     if (envs.length) pools.set(provider, new KeyPool(provider, envs, startOffset(config.run_id ?? sessionId)));
   }
   const lastKey = new Map<string, KeyChoice>();
+  let keyRecovery: { provider: string; retired: string } | null = null;  // T-16
+  const KEY_RECOVERY_NOTE = "The previous model request failed with a provider error (API key quota) and produced no output. Continue the task from where you left off.";
+  let keyRecoveries = 0;
   const useKey = (provider: string): KeyChoice | null => {
     const pool = pools.get(provider);
     if (!pool || pool.size === 0) return null;
@@ -149,8 +152,38 @@ export default function routeExt(pi: ExtensionAPI) {
   // ---- UsageReconciler: provider-reported usage into the pending decision ---------------------
   pi.on("message_end", async (event) => {
     const m: any = event.message;
-    if (m?.role !== "assistant" || !writer) return;
-    writer.reconcile(m);
+    if (m?.role !== "assistant") return;
+    writer?.reconcile(m);
+    // T-16: a key-level refusal (daily quota, bad key) is not retried by Pi, so it would end the task.
+    // Retire the key now; agent_before_settle below asks for one continuation on the next key.
+    if (m.stopReason === "error" && isKeyDead(m.errorMessage)) {
+      const prev = lastKey.get(m.provider);
+      if (prev) {
+        pools.get(prev.provider)?.reportFailure(prev.env, m.errorMessage);
+        keyRecovery = { provider: prev.provider, retired: prev.label };
+      }
+    } else if (m.stopReason !== "error") {
+      keyRecovery = null;
+    }
+  });
+
+  // T-16: continue past a key-level refusal while the pool still has live keys (at most
+  // MAX_KEY_RECOVERIES times). Pi continues only when the context does not end on an assistant turn,
+  // so one hidden note is APPENDED (never inserted earlier: the cached prefix stays the same); pi-ai
+  // drops the errored assistant turn from the request.
+  pi.on("agent_before_settle", async (event: any, ctx) => {
+    if (!keyRecovery) return;
+    const rec = keyRecovery;
+    keyRecovery = null;
+    const live = pools.get(rec.provider)?.live ?? 0;
+    const continued = live > 0 && keyRecoveries < MAX_KEY_RECOVERIES;
+    if (continued) keyRecoveries++;
+    getWriter(ctx.cwd).write({ type: "key_recovery", provider: rec.provider, retired: rec.retired, live_keys: live, attempt: keyRecoveries, continued });
+    if (!continued) return;
+    return {
+      entries: [...(event?.entries ?? []), { type: "custom_message", customType: "route-ext-key-recovery", content: KEY_RECOVERY_NOTE, display: false }],
+      continue: true,
+    };
   });
 
   pi.on("session_start", async (event, ctx) => {

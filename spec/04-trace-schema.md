@@ -36,3 +36,5 @@ Added in v0.2 (policy 0.2.0), optional, present on every route-mode decision:
 Added in v0.2.2: `key` on every decision record: `"google#7"` (provider and key number, never the key value), or null when no key pool is set. `plugin_loaded.key_pools` gives the number of keys per provider. Receipts add `actual_spend_usd` (0), `reference_spend_usd`, `tokens_in`, `tokens_out`.
 
 Other record types in the same file: `plugin_loaded` (version, policy_version, engine, models; proves loading in Harbor), `compaction` (reason, tokens_before), `router_off`, `router_on`, `receipt`.
+
+Added in v0.3.1 (T-16): record `{type: "key_recovery", provider, retired: "google#9", live_keys, attempt, continued}` written when an assistant turn ends on a key-level refusal (daily quota, invalid key, 401/403). `continued: true` means the plugin appended one hidden note and asked Pi to continue on the next key.

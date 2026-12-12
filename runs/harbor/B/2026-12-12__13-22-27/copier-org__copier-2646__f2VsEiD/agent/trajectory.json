@@ -1,0 +1,1547 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a269c7-e974-72db-a785-202a97e7457b",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "router/auto"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T10:23:59.800Z",
+      "source": "user",
+      "message": "/tmp/copier._vcs.clone... directories er not being deleted after failed update\n### Describe the problem\n\n/tmp/copier._vcs.clone... directories er not being deleted after failed update.\nWe run batch updates of almost 200 subprojects in CI piplines. If it fails a number of times the disk runs full.\nTo do the cleanup outside of copier requires locks because of parallel processes and unknown directory names.\n\n\n### Template\n\nAny template\n\n### To Reproduce\n\nrun `copier update` in a subproject, kill it before it finishes.\n\n\n\n### Logs\n\n```console\n\n```\n\n### Expected behavior\n\ntmp directories are always deleted (optionally left for investigation if an option is provided).\n\n### Screenshots/screencasts/logs\n\n_No response_\n\n### Operating system\n\nLinux\n\n### Operating system distribution and version\n\nFedora, CentOS, RHEL\n\n### Copier version\n\n9.14.3\n\n### Python version\n\n3.12.x,  3.13.11\n\n### Installation method\n\npip+pypi\n\n### Additional context\n\nuv installed also fails",
+      "extra": {
+        "pi_event_id": "739158da",
+        "pi_parent_id": "8f10dc1d"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T10:24:01.100Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me understand the problem:\n\n1. When running `copier update` in a subproject and it fails before completion, temporary directories are not being deleted\n2. This causes disk space issues when running batch updates of many subprojects\n3. The user wants these temp directories to be automatically cleaned up, with an optional option to leave them for investigation\n\nLet me first explore the codebase to understand how copier handles temporary directories and updates.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8bec912b-e298-47db-8aff-e9dcd432ad3d",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find /testbed -type f -name \"*.py\" | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8bec912b-e298-47db-8aff-e9dcd432ad3d",
+            "content": "/testbed/copier/__init__.py\n/testbed/copier/__main__.py\n/testbed/copier/_cli.py\n/testbed/copier/_deprecation.py\n/testbed/copier/_jinja_ext.py\n/testbed/copier/_main.py\n/testbed/copier/_settings.py\n/testbed/copier/_subproject.py\n/testbed/copier/_template.py\n/testbed/copier/_tools.py\n/testbed/copier/_types.py\n/testbed/copier/_user_data.py\n/testbed/copier/_vcs.py\n/testbed/copier/cli.py\n/testbed/copier/errors.py\n/testbed/copier/jinja_ext.py\n/testbed/copier/main.py\n/testbed/copier/settings.py\n/testbed/copier/subproject.py\n/testbed/copier/template.py\n/testbed/copier/tools.py\n/testbed/copier/types.py\n/testbed/copier/user_data.py\n/testbed/copier/vcs.py\n/testbed/devtasks.py\n/testbed/mkdocs_hooks.py\n/testbed/tests/__init__.py\n/testbed/tests/conftest.py\n/testbed/tests/demo_legacy_migrations/migrations.py\n/testbed/tests/demo_legacy_migrations/tasks.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2299,
+        "completion_tokens": 132,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 90,
+          "pi_total_tokens": 2431
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d683d77f",
+        "pi_parent_id": "27095d11",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071039-AbdgGRBlXggMhRvpH8cA",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T10:24:01.754Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me explore the copier source code to understand how it handles temporary directories and updates.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8d3bbd40-8bf6-4db4-ae5d-bd870cedaa79",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -r \"temp\\|tmp\\|directory\" /testbed/copier --include=\"*.py\" -l"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8d3bbd40-8bf6-4db4-ae5d-bd870cedaa79",
+            "content": "/testbed/copier/_cli.py\n/testbed/copier/_jinja_ext.py\n/testbed/copier/_main.py\n/testbed/copier/_settings.py\n/testbed/copier/_subproject.py\n/testbed/copier/_template.py\n/testbed/copier/_tools.py\n/testbed/copier/_types.py\n/testbed/copier/_user_data.py\n/testbed/copier/_vcs.py\n/testbed/copier/errors.py\n/testbed/copier/template.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2720,
+        "completion_tokens": 66,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 2786
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "edbe783e",
+        "pi_parent_id": "aa8d1fe1",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071041-haYeL7yyZmikv2bwmAap",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T10:24:02.928Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me search for temp directory handling in the codebase, especially related to updates.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9c3d97b6-df0d-42a3-a45e-8b35f7ab6f1d",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"temp\\|tmp\\|work_dir\\|workdir\" /testbed/copier --include=\"*.py\" | grep -v __pycache__ | head -50"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9c3d97b6-df0d-42a3-a45e-8b35f7ab6f1d",
+            "content": "/testbed/copier/_cli.py:25:    a template.\n/testbed/copier/_cli.py:34:    project to a newer version of its template.\n/testbed/copier/_cli.py:43:    project is using the latest version of its template.\n/testbed/copier/_cli.py:98:    DESCRIPTION = \"Create a new project from a template.\"\n/testbed/copier/_cli.py:108:                WARNING! Use only trusted project templates, as they might\n/testbed/copier/_cli.py:145:            \"Git reference to checkout in `template_src`. \"\n/testbed/copier/_cli.py:150:            \"of the template if it already exists.\"\n/testbed/copier/_cli.py:163:        help=\"Use prereleases to compare template VCS tags.\",\n/testbed/copier/_cli.py:168:            \"Allow templates with unsafe features (Jinja extensions, migrations, tasks)\"\n/testbed/copier/_cli.py:174:        help=\"Skip template tasks execution\",\n/testbed/copier/_cli.py:182:        help=\"Make VARIABLE available as VALUE when rendering the template\",\n/testbed/copier/_cli.py:219:    Use this subcommand to bootstrap a new subproject from a template, or to override\n/testbed/copier/_cli.py:223:    DESCRIPTION = \"Copy from a template source to a destination.\"\n/testbed/copier/_cli.py:243:    def main(self, template_src: str, destination_path: str) -> int:\n/testbed/copier/_cli.py:247:            template_src:\n/testbed/copier/_cli.py:248:                Indicate where to get the template from.\n/testbed/copier/_cli.py:258:                template_src,\n/testbed/copier/_cli.py:282:    Use this subcommand to update an existing subproject from a template that\n/testbed/copier/_cli.py:287:    DESCRIPTION = \"Recopy a subproject from its original template\"\n/testbed/copier/_cli.py:291:        last Copier execution, including the source template (it must be a key\n/testbed/copier/_cli.py:296:        apply the template to the destination path. However, it will keep the\n/testbed/copier/_cli.py:359:    Use this subcommand to update an existing subproject from a template\n/testbed/copier/_cli.py:364:    DESCRIPTION = \"Update a subproject from its original template\"\n/testbed/copier/_cli.py:368:        from the last Copier execution, including the source template\n/testbed/copier/_cli.py:445:    latest version of a template.\n/testbed/copier/_cli.py:449:    DESCRIPTION = \"Check if a copy is using the latest version of its original template\"\n/testbed/copier/_cli.py:453:        from the last Copier execution, including the source template\n/testbed/copier/_cli.py:458:        version is available, applying PEP 440 to the template's history.\n/testbed/copier/_cli.py:473:            \"Suppress status output, exit with status 2 when a new template version is \"\n/testbed/copier/_cli.py:479:        help=\"Use prereleases to compare template VCS tags.\",\n/testbed/copier/_cli.py:524:                        \"New template version available.\\n\"\n/testbed/copier/_jinja_ext.py:37:    If `yield` tag is used in a template, this extension stores the yield context\n/testbed/copier/_jinja_ext.py:43:    Note that this extension just sets the context but renders templates as usual.\n/testbed/copier/_jinja_ext.py:53:        >>> template = env.from_string(\n/testbed/copier/_jinja_ext.py:56:        >>> template.render({\"looped_var\": [1, 2, 3]})\n/testbed/copier/_jinja_ext.py:109:                \"Attempted to parse the yield tag twice. Only one yield tag is allowed per path name.\\n\"\n/testbed/copier/_main.py:20:from tempfile import TemporaryDirectory\n/testbed/copier/_main.py:48:from ._template import Task, Template\n/testbed/copier/_main.py:96:    This value is used to template specific configuration options.\n/testbed/copier/_main.py:138:            String that can be resolved to a template path, be it local or remote.\n/testbed/copier/_main.py:156:            [copier.template.Template.answers_relpath][].\n/testbed/copier/_main.py:159:            Specify the VCS tag/commit to use in the template.\n/testbed/copier/_main.py:162:            Answers to the questionnaire defined in the template.\n/testbed/copier/_main.py:189:            Specify user defaults that may override a template's defaults during\n/testbed/copier/_main.py:220:            When `True`, allow usage of unsafe templates.\n/testbed/copier/_main.py:228:            When `True`, skip template tasks execution.\n/testbed/copier/_main.py:292:        \"\"\"Check whether a template uses unsafe features.\"\"\"\n/testbed/copier/_main.py:293:        if self.unsafe or is_trusted_repository(self.settings.trust, self.template.url):\n/testbed/copier/_main.py:296:        if self.template.jinja_extensions:\n/testbed/copier/_main.py:298:        if self.template.tasks and not self.skip_tasks:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2914,
+        "completion_tokens": 80,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 2994
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9b86c891",
+        "pi_parent_id": "01d5da83",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071041-nj7bDTqaAf3MxW20dCTz",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T10:24:04.956Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me search more specifically for where temporary directories are created and used during updates.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-66733708-d448-485a-9d37-a87b597bbb92",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"TemporaryDirectory\\|mkdtemp\\|temp_dir\\|temp_dir\\|work_dir\" /testbed/copier --include=\"*.py\" | grep -v __pycache__"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-66733708-d448-485a-9d37-a87b597bbb92",
+            "content": "/testbed/copier/_main.py:20:from tempfile import TemporaryDirectory\n/testbed/copier/_main.py:1351:            TemporaryDirectory(\n/testbed/copier/_main.py:1354:            TemporaryDirectory(\n/testbed/copier/_vcs.py:9:from tempfile import TemporaryDirectory, mkdtemp\n/testbed/copier/_vcs.py:95:    with TemporaryDirectory(prefix=f\"{__name__}.is_git_bundle.\") as dirname:\n/testbed/copier/_vcs.py:193:    location = mkdtemp(prefix=f\"{__name__}.clone.\")",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4339,
+        "completion_tokens": 80,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 4419
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0dc6f181",
+        "pi_parent_id": "0f62b746",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071043-jNvbvKh27cm66Dlc89oQ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T10:24:06.903Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the _main.py file more closely, especially around line 1351 where TemporaryDirectory is used.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-beb519d2-846a-489f-a6e2-2c2eb52704e4",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1340,
+            "limit": 80
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-beb519d2-846a-489f-a6e2-2c2eb52704e4",
+            "content": "subproject_top = Path(\n            git(\n                \"-C\",\n                self.subproject.local_abspath,\n                \"rev-parse\",\n                \"--show-toplevel\",\n            ).strip()\n        )\n        subproject_subdir = self.subproject.local_abspath.relative_to(subproject_top)\n\n        with (\n            TemporaryDirectory(\n                prefix=f\"{__name__}.old_copy.\",\n            ) as old_copy,\n            TemporaryDirectory(\n                prefix=f\"{__name__}.new_copy.\",\n            ) as new_copy,\n        ):\n            # Copy old template into a temporary destination\n            with replace(\n                self,\n                dst_path=old_copy / subproject_subdir,\n                data=self.subproject.last_answers,\n                defaults=True,\n                quiet=True,\n                src_path=self.subproject.template.url,  # type: ignore[union-attr]\n                vcs_ref=self.subproject.template.commit,  # type: ignore[union-attr]\n                # Exclude also paths listed in the new template version, so they\n                # won't be included in the diff as deleted paths to prevent deletion.\n                # https://github.com/orgs/copier-org/discussions/2345\n                exclude=[*self.template.exclude, *self.exclude],\n            ) as old_worker:\n                old_worker.run_copy()\n            # Run pre-migration tasks\n            with Phase.use(Phase.MIGRATE):\n                self._execute_tasks(\n                    self.template.migration_tasks(\"before\", self.subproject.template)  # type: ignore[arg-type]\n                )\n            # Create a Git tree object from the current (possibly dirty) index\n            # and keep the object reference.\n            with local.cwd(subproject_top):\n                subproject_head = git(\"write-tree\").strip()\n            with local.cwd(old_copy):\n                self._git_initialize_repo()\n                # Configure borrowing Git objects from the real destination.\n                set_git_alternates(subproject_top)\n                # Save a list of files that were intentionally removed in the generated\n                # project to avoid recreating them during the update.\n                # Files listed in `skip_if_exists` should only be skipped if they exist.\n                # They should even be recreated if deleted intentionally.\n                files_removed = git(\n                    \"diff-tree\",\n                    \"-r\",\n                    \"--diff-filter=D\",\n                    \"--name-only\",\n                    \"HEAD\",\n                    subproject_head,\n                ).splitlines()\n                exclude_plus_removed = list(\n                    set(self.exclude).union(\n                        f\"/{escape_git_path(path)}\"\n                        for path in map(normalize_git_path, files_removed)\n                        if not self.match_skip(Path(path))\n                    )\n                )\n            # Clear last answers cache to load possible answers migration, if\n            # skip_answered flag is not set\n            if self.skip_answered is False:\n                self.answers = AnswersMap(external=self._external_data())\n                with suppress(AttributeError):\n                    del self.subproject.last_answers\n            # Do a normal update in final destination\n            with replace(\n                self,\n                # Don't regenerate intentionally deleted paths\n                exclude=exclude_plus_removed,\n                # Files can change due to the historical diff, and those\n                # changes are not detected in this process, so it's better to\n                # say nothing than lie.\n                # TODO\n\n[495 more lines in file. Use offset=1420 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4580,
+        "completion_tokens": 83,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 4663
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f1dbd8e2",
+        "pi_parent_id": "0d3d5a1d",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071045-WGpUjUPeZoGVNgdOcjB0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T10:24:07.704Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "I see that TemporaryDirectory is used in the update process. Let me search for where the temp directories might not be cleaned up properly, especially when there's a failure.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-859608e6-63e7-4730-a670-7bae8cf3c656",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"except\\|fail\\|error\\|cleanup\\|remove\\|unlink\" /testbed/copier/_main.py | head -40"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-859608e6-63e7-4730-a670-7bae8cf3c656",
+            "content": "72:from .errors import (\n177:        cleanup_on_error:\n178:            Delete `dst_path` if there's an error?\n180:            See [cleanup_on_error][].\n243:    cleanup_on_error: bool = True\n256:    _cleanup_hooks: list[Callable[[], None]] = field(default_factory=list, init=False)\n278:            # exception was raised from code inside context manager:\n279:            # try to clean up, ignoring any exception, then re-raise\n281:                self._cleanup()\n283:        # otherwise clean up and let any exception bubble up\n284:        self._cleanup()\n286:    def _cleanup(self) -> None:\n287:        \"\"\"Execute all stored cleanup methods.\"\"\"\n288:        for method in self._cleanup_hooks:\n441:                \"cleanup_on_error\": lambda: self.cleanup_on_error,\n505:        except EOFError as err:\n546:        except FileNotFoundError:\n555:        except PermissionError as error:\n557:            if not (error.errno == 13 and platform.system() == \"Windows\"):\n559:        except IsADirectoryError:\n565:            except (FileNotFoundError, PermissionError):\n609:                except Exception:\n648:                    except EOFError as err:\n652:            except KeyboardInterrupt as err:\n715:        except ModuleNotFoundError as error:\n717:                f\"Copier could not load some Jinja extensions:\\n{error}\\n\"\n776:            # forbidden, so raise an error.\n838:            except UnicodeDecodeError:\n884:                # replace a symlink with a file we have to unlink it first\n885:                dst_abspath.unlink()\n890:                except PermissionError:\n919:        is unavailable. All git failures are swallowed so that copying or\n944:        except ProcessExecutionError:\n957:        except ProcessExecutionError:\n981:        except (OSError, ProcessExecutionError):\n982:            # git not installed, or some other unrelated git failure\n1020:                dst_abspath.unlink()\n1170:        except TypeError:\n1193:        self._cleanup_hooks.append(result._cleanup)\n1205:        self._cleanup_hooks.append(result._cleanup)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5404,
+        "completion_tokens": 90,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 34,
+          "pi_total_tokens": 5494
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "57553194",
+        "pi_parent_id": "ea3b9e96",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071046-XuXR6ATE07XGgOR8Ct7r",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T10:24:10.878Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the `_cleanup` method and how it's called, and also look for any temp directory handling during update that might not be cleaned up on error.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-39d9539d-77f7-4aeb-9f7a-f212fef845c7",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 286,
+            "limit": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-39d9539d-77f7-4aeb-9f7a-f212fef845c7",
+            "content": "def _cleanup(self) -> None:\n        \"\"\"Execute all stored cleanup methods.\"\"\"\n        for method in self._cleanup_hooks:\n            method()\n\n    def _check_unsafe(self, mode: Operation) -> None:\n        \"\"\"Check whether a template uses unsafe features.\"\"\"\n        if self.unsafe or is_trusted_repository(self.settings.trust, self.template.url):\n            return\n        features: set[str] = set()\n        if self.template.jinja_extensions:\n            features.add(\"jinja_extensions\")\n        if self.template.tasks and not self.skip_tasks:\n            features.add(\"tasks\")\n        if mode == \"update\" and self.subproject.template:\n            if self.subproject.template.jinja_extensions:\n                features.add(\"jinja_extensions\")\n            if self.subproject.template.tasks:\n                features.add(\"tasks\")\n            for stage in get_args(Literal[\"before\", \"after\"]):\n                if self.template.migration_tasks(stage, self.subproject.template):\n                    features.add(\"migrations\")\n                    break\n        if features:\n            raise UnsafeTemplateError(sorted(features))\n\n    def _external_data(self) -> LazyDict[str, Any]:\n        \"\"\"Load external data lazily.\n\n        Result keys are used for rendering, and values are the parsed contents\n\n[1599 more lines in file. Use offset=316 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6071,
+        "completion_tokens": 91,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 35,
+          "pi_total_tokens": 6162
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9766b72f",
+        "pi_parent_id": "c588eeba",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071047-JuaL1gnqL5h610cfiA2M",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T10:24:12.910Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the `replace` context manager and how it handles cleanup, and also search for where temp directories might be left behind.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-afcf5234-5e0b-409f-9788-59b3512c0226",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"class replace\\|def replace\\|with replace\" /testbed/copier --include=\"*.py\" | grep -v __pycache__"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-afcf5234-5e0b-409f-9788-59b3512c0226",
+            "content": "/testbed/copier/_main.py:1274:        with replace(self, src_path=self.subproject.template.url) as new_worker:\n/testbed/copier/_main.py:1359:            with replace(\n/testbed/copier/_main.py:1412:            with replace(\n/testbed/copier/_main.py:1426:            with replace(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6461,
+        "completion_tokens": 84,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 28,
+          "pi_total_tokens": 6545
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bedf861d",
+        "pi_parent_id": "0ba10900",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071050-HvKl8lr66X9VBw3aJELX",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-12T10:24:13.399Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the `replace` context manager definition.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-773ba1f2-a7e9-4289-b0de-85f663662b6f",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"def replace\\|class replace\" /testbed/copier/_main.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-773ba1f2-a7e9-4289-b0de-85f663662b6f",
+            "content": "(no output)\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6650,
+        "completion_tokens": 55,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12,
+          "pi_total_tokens": 6705
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "756fb66d",
+        "pi_parent_id": "6f96ef62",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071052-DV42FiXqgrv9rZv4bSSm",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-12T10:24:14.100Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me search more broadly.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-b53ba2f4-4cd6-4a99-9212-03da334f23da",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"def replace\\|class Replace\\|replace =\" /testbed/copier --include=\"*.py\" | grep -v __pycache__"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-b53ba2f4-4cd6-4a99-9212-03da334f23da",
+            "content": "(no output)\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6731,
+        "completion_tokens": 61,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 6,
+          "pi_total_tokens": 6792
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e20fe8b8",
+        "pi_parent_id": "0285f67e",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071053-TSRZgEMQMI34Bh4VYE0M",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-12T10:24:14.653Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the _tools.py file since it was in the earlier grep results.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-dd5c937d-4711-4c66-a070-d7d283e80ffd",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"replace\" /testbed/copier/_tools.py | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-dd5c937d-4711-4c66-a070-d7d283e80ffd",
+            "content": "200:    path = path.replace('\\\\\"', '\"')\n202:    path = path.encode(\"latin-1\", \"backslashreplace\").decode(\"unicode-escape\")\n204:    return path.encode(\"latin-1\", \"backslashreplace\").decode(\"utf-8\")\n223:        path = path.replace(\"\\\\\", \"\\\\\\\\\")",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6818,
+        "completion_tokens": 62,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 6880
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b3908890",
+        "pi_parent_id": "c21e2927",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071054-6FbNAfS98NzMK0LdsZTO",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-12T10:24:15.227Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me search for the `replace` context manager more broadly.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-ccd44553-5091-461d-9329-39d472c014dd",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"replace\" /testbed/copier/_main.py | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-ccd44553-5091-461d-9329-39d472c014dd",
+            "content": "14:from dataclasses import field, replace\n884:                # replace a symlink with a file we have to unlink it first\n1274:        with replace(self, src_path=self.subproject.template.url) as new_worker:\n1359:            with replace(\n1412:            with replace(\n1426:            with replace(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6975,
+        "completion_tokens": 57,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 13,
+          "pi_total_tokens": 7032
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1a947974",
+        "pi_parent_id": "2cf8a9c2",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071054-R5CppEV6510PZ54gosLh",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-12T10:24:15.934Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Ah, `replace` is from `dataclasses`. Let me look at the actual code around the update function to understand how temp directories are handled. Let me look at the update method and how it handles errors and cleanup.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9c7f2191-aae8-4cc7-9e77-3a4e1ec3af25",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"def update\\|def copy\" /testbed/copier/_main.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9c7f2191-aae8-4cc7-9e77-3a4e1ec3af25",
+            "content": "(no output)\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7131,
+        "completion_tokens": 89,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 46,
+          "pi_total_tokens": 7220
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "03377fc2",
+        "pi_parent_id": "c3866c0f",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071055-kKtQUVBLSstmljkS21Hy",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-12T10:24:16.814Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me check the subproject module for the update method.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9bc2c7d7-d9b6-45c7-866a-823f59ee92f7",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"def update\" /testbed/copier/*.py /testbed/copier/**/*.py 2>/dev/null | grep -v __pycache__"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9bc2c7d7-d9b6-45c7-866a-823f59ee92f7",
+            "content": "(no output)\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7246,
+        "completion_tokens": 72,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12,
+          "pi_total_tokens": 7318
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c48b70c4",
+        "pi_parent_id": "28a58ff7",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071055-7yYL64JwRok8G1iP3XSa",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-12T10:24:18.296Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the _subproject.py file.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-85682ff9-f664-4e47-a477-0cf5d57ad3fd",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"update\\|copy\" /testbed/copier/_subproject.py | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-85682ff9-f664-4e47-a477-0cf5d57ad3fd",
+            "content": "3:A *subproject* is a project that gets rendered and/or updated with Copier.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7344,
+        "completion_tokens": 58,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 11,
+          "pi_total_tokens": 7402
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0c7c1f3d",
+        "pi_parent_id": "00c21acc",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071056-0DbxdutBk8LdmuiM4pa2",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-12T10:24:18.974Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the _main.py file more carefully, particularly the main update/copy flow.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-03bb1080-03f8-4aa0-8008-41b9b6f5b0f5",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"^def \\|^class \" /testbed/copier/_main.py | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-03bb1080-03f8-4aa0-8008-41b9b6f5b0f5",
+            "content": "93:def as_operation(value: Operation) -> Callable[[Callable[_P, _T]], Callable[_P, _T]]:\n114:class Worker:\n1664:def run_copy(\n1716:def run_recopy(\n1768:def run_update(\n1824:def get_update_data(\n1869:def _remove_old_files(prefix: Path, cmp: dircmp[str], rm_common: bool = False) -> None:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7437,
+        "completion_tokens": 67,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 7504
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c6c33b04",
+        "pi_parent_id": "e5699898",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071058-csvOaswWw53zuBk6np9f",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-12T10:24:20.278Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the `run_update` function and the `run_copy` function to understand the flow.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-4fef3c39-3354-432c-b7c2-ca007e81ab37",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1768,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-4fef3c39-3354-432c-b7c2-ca007e81ab37",
+            "content": "def run_update(\n    dst_path: Path | str = \".\",\n    data: dict[str, Any] | None = None,\n    *,\n    answers_file: Path | str | None = None,\n    vcs_ref: str | VcsRef | None = None,\n    settings: Settings | SettingsModel | None = None,\n    exclude: Sequence[str] = (),\n    use_prereleases: bool = False,\n    skip_if_exists: Sequence[str] = (),\n    cleanup_on_error: bool = True,\n    defaults: bool = False,\n    user_defaults: dict[str, Any] | None = None,\n    overwrite: bool = False,\n    pretend: bool = False,\n    quiet: bool = False,\n    conflict: Literal[\"inline\", \"rej\"] = \"inline\",\n    context_lines: PositiveInt = 3,\n    unsafe: bool = False,\n    skip_answered: bool = False,\n    skip_tasks: bool = False,\n) -> Worker:\n    \"\"\"Update a subproject, from its template.\"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        data=data or {},\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        vcs_ref=vcs_ref,\n        settings=(\n            SettingsModel(defaults=settings.defaults, trust=settings.trust)\n            if isinstance(settings, Settings)\n            else (settings or SettingsModel.from_file())\n        ),\n        exclude=exclude,\n        use_prereleases=use_prereleases,\n        skip_if_exists=skip_if_exists,\n        cleanup_on_error=cleanup_on_error,\n        defaults=defaults,\n        user_defaults=user_defaults or {},\n        overwrite=overwrite,\n        pretend=pretend,\n        quiet=quiet,\n        conflict=conflict,\n        context_lines=context_lines,\n        unsafe=unsafe,\n        skip_answered=skip_answered,\n        skip_tasks=skip_tasks,\n    ) as worker:\n        worker.run_update()\n    return worker\n\n\ndef get_update_data(\n    dst_path: Path | str = \".\",\n    answers_file: Path | str | None = None,\n    use_prereleases: bool = False,\n) -> tuple[bool, str, str]:\n    \"\"\"Gets data regarding if a subproject has updates.\n\n    Returns a tuple containing a bool for if the project has an update,\n    a string containing a project's current version, and a string containing\n    the latest version of the template available.\n\n    See [checking a project][checking-a-project].\n    \"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        use_prereleases=use_prereleases,\n    ) as worker:\n        if worker.subproject.template is None or worker.subproject.template.ref is None:\n            raise UserMessageError(\n                \"Cannot check because cannot obtain old template references \"\n                f\"from `{worker.subproject.answers_relpath}`.\"\n            )\n        if worker.template.commit is None:\n            raise UserMessageError(\n                \"Checking is only supported in git-tracked templates.\"\n            )\n        if not worker.subproject.template.version:\n            raise UserMessageError(\n                \"Cannot check: version from last update not detected.\"\n            )\n        if not worker.template.version:\n            raise UserMessageError(\"Cannot check: version from template not detected.\")\n\n        update_available = worker.template.version > worker.subproject.template.version\n        current_version = str(worker.subproject.template.version)\n        latest_version = str(worker.template.version)\n\n    return (update_available, current_version, latest_version)\n\n\n[47 more lines in file. Use offset=1868 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7627,
+        "completion_tokens": 80,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 7707
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c1f07bbf",
+        "pi_parent_id": "3b2043b7",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071059-LA7aZqu6WIGK3wmQtVLH",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-12T10:24:21.201Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Now let me look at the Worker class and its `__enter__` and `__exit__` methods to understand the cleanup logic.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-b57e5177-ae40-490a-ab5a-86bbf57ff935",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 114,
+            "limit": 170
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-b57e5177-ae40-490a-ab5a-86bbf57ff935",
+            "content": "class Worker:\n    \"\"\"Copier process state manager.\n\n    This class represents the state of a copier work, and contains methods to\n    actually produce the desired work.\n\n    To use it properly, use it as a context manager and fill all dataclass fields.\n\n    Then, execute one of its main methods, which are prefixed with `run_`:\n\n    -   [run_copy][copier.run_copy] to copy a subproject.\n    -   [run_recopy][copier.run_recopy] to recopy a subproject.\n    -   [run_update][copier.run_update] to update a subproject.\n\n    Example:\n        ```python\n        with Worker(\n            src_path=\"https://github.com/copier-org/autopretty.git\", \"output\"\n        ) as worker:\n            worker.run_copy()\n        ```\n\n    Attributes:\n        src_path:\n            String that can be resolved to a template path, be it local or remote.\n\n            See [copier.vcs.get_repo][].\n\n            If it is `None`, then it means that you are\n            [updating a project][updating-a-project], and the original\n            `src_path` will be obtained from\n            [the answers file][the-copier-answersyml-file].\n\n        dst_path:\n            Destination path where to render the subproject.\n\n        answers_file:\n            Indicates the path for [the answers file][the-copier-answersyml-file].\n\n            The path must be relative to `dst_path`.\n\n            If it is `None`, the default value will be obtained from\n            [copier.template.Template.answers_relpath][].\n\n        vcs_ref:\n            Specify the VCS tag/commit to use in the template.\n\n        data:\n            Answers to the questionnaire defined in the template.\n\n        exclude:\n            User-chosen additional [file exclusion patterns][exclude].\n\n        use_prereleases:\n            Consider prereleases when detecting the *latest* one?\n\n            See [use_prereleases][].\n\n            Useless if specifying a [vcs_ref][].\n\n        skip_if_exists:\n            User-chosen additional [file skip patterns][skip_if_exists].\n\n        cleanup_on_error:\n            Delete `dst_path` if there's an error?\n\n            See [cleanup_on_error][].\n\n        defaults:\n            When `True`, use default answers to questions, which might be null if not\n            specified.\n\n            See [defaults][].\n\n        user_defaults:\n            Specify user defaults that may override a template's defaults during\n            question prompts.\n\n        overwrite:\n            When `True`, Overwrite files that already exist, without asking.\n\n            See [overwrite][].\n\n        pretend:\n            When `True`, produce no real rendering.\n\n            See [pretend][].\n\n        quiet:\n            When `True`, disable all output.\n\n            See [quiet][].\n\n        conflict:\n            One of \"inline\" (default), \"rej\".\n\n        context_lines:\n            Lines of context to consider when solving conflicts in updates.\n\n            With more lines, context resolution is more accurate, but it will\n            also produce more conflicts if your subproject has evolved.\n\n            With less lines, context resolution is less accurate, but it will\n            respect better the evolution of your subproject.\n\n        unsafe:\n            When `True`, allow usage of unsafe templates.\n\n            See [unsafe][]\n\n        skip_answered:\n            When `True`, skip questions that have already been answered.\n\n        skip_tasks:\n            When `True`, skip template tasks execution.\n    \"\"\"\n\n    # NOTE: attributes are fully documented in [creating.md](../docs/creating.md)\n    # make sure to update documentation upon any changes.\n\n    src_path: str | None = None\n    dst_path: Path = Path()\n    answers_file: RelativePath | None = None\n    vcs_ref: str | VcsRef | None = None\n    data: AnyByStrDict = field(default_factory=dict)\n    settings: SettingsModel = field(default_factory=SettingsModel.from_file)\n    exclude: Sequence[str] = ()\n    use_prereleases: bool = False\n    skip_if_exists: Sequence[str] = ()\n    cleanup_on_error: bool = True\n    defaults: bool = False\n    user_defaults: AnyByStrDict = field(default_factory=dict)\n    overwrite: bool = False\n    pretend: bool = False\n    quiet: bool = False\n    conflict: Literal[\"inline\", \"rej\"] = \"inline\"\n    context_lines: PositiveInt = 3\n    unsafe: bool = False\n    skip_answered: bool = False\n    skip_tasks: bool = False\n\n    answers: AnswersMap = field(default_factory=AnswersMap, init=False)\n    _cleanup_hooks: list[Callable[[], None]] = field(default_factory=list, init=False)\n\n    def __enter__(self) -> Worker:\n        \"\"\"Allow using worker as a context manager.\"\"\"\n        return self\n\n    @overload\n    def __exit__(self, type: None, value: None, traceback: None) -> None: ...\n\n    @overload\n    def __exit__(\n        self, type: type[BaseException], value: BaseException, traceback: TracebackType\n    ) -> None: ...\n\n    def __exit__(\n        self,\n        type: type[BaseException] | None,\n        value: BaseException | None,\n        traceback: TracebackType | None,\n    ) -> None:\n        \"\"\"Clean up garbage files after worker usage ends.\"\"\"\n        if value is not None:\n            # exception was raised from code inside context manager:\n            # try to clean up, ignoring any exception, then re-raise\n            with suppress(Exception):\n                self._cleanup()\n            raise value\n        # otherwise clean up and let any exception bubble up\n\n[1631 more lines in file. Use offset=284 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8509,
+        "completion_tokens": 83,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 8592
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e599d0f1",
+        "pi_parent_id": "cfb95f6d",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071060-e7TJLZWWOELDH69VSbZJ",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-12T10:24:21.790Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me continue reading the Worker.__exit__ method and the _cleanup method.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8e8d4c40-3143-4f6b-8cbf-31672c7d713f",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 284,
+            "limit": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8e8d4c40-3143-4f6b-8cbf-31672c7d713f",
+            "content": "self._cleanup()\n\n    def _cleanup(self) -> None:\n        \"\"\"Execute all stored cleanup methods.\"\"\"\n        for method in self._cleanup_hooks:\n            method()\n\n    def _check_unsafe(self, mode: Operation) -> None:\n        \"\"\"Check whether a template uses unsafe features.\"\"\"\n        if self.unsafe or is_trusted_repository(self.settings.trust, self.template.url):\n            return\n        features: set[str] = set()\n        if self.template.jinja_extensions:\n            features.add(\"jinja_extensions\")\n        if self.template.tasks and not self.skip_tasks:\n            features.add(\"tasks\")\n        if mode == \"update\" and self.subproject.template:\n            if self.subproject.template.jinja_extensions:\n                features.add(\"jinja_extensions\")\n            if self.subproject.template.tasks:\n                features.add(\"tasks\")\n            for stage in get_args(Literal[\"before\", \"after\"]):\n                if self.template.migration_tasks(stage, self.subproject.template):\n                    features.add(\"migrations\")\n                    break\n        if features:\n            raise UnsafeTemplateError(sorted(features))\n\n    def _external_data(self) -> LazyDict[str, Any]:\n        \"\"\"Load external data lazily.\n\n[1601 more lines in file. Use offset=314 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9846,
+        "completion_tokens": 73,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 9919
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e0da9030",
+        "pi_parent_id": "5f6379df",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071061-qs1R5we0vOSPMh0N0k2f",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-12T10:24:26.432Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Now let me understand how the TemporaryDirectory is used in the update process. Looking at line 1351 earlier, I saw TemporaryDirectory being used in the update process. Let me see the full context of how it's used and if there's any issue with cleanup when errors occur.\n\nLet me search for where temp directories might be created but not cleaned up properly.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8470ae38-0719-4097-872d-b0764b358892",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"TemporaryDirectory\\|old_copy\\|new_copy\" /testbed/copier/_main.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8470ae38-0719-4097-872d-b0764b358892",
+            "content": "20:from tempfile import TemporaryDirectory\n1351:            TemporaryDirectory(\n1352:                prefix=f\"{__name__}.old_copy.\",\n1353:            ) as old_copy,\n1354:            TemporaryDirectory(\n1355:                prefix=f\"{__name__}.new_copy.\",\n1356:            ) as new_copy,\n1361:                dst_path=old_copy / subproject_subdir,\n1382:            with local.cwd(old_copy):\n1428:                dst_path=new_copy / subproject_subdir,\n1444:            with local.cwd(new_copy):\n1446:                new_copy_head = git(\"rev-parse\", \"HEAD\").strip()\n1450:            with local.cwd(old_copy):\n1453:                set_git_alternates(subproject_top, Path(new_copy))\n1466:                ) & set(diff_added_cmd(\"HEAD\", new_copy_head).splitlines()):\n1507:            compared = dircmp(old_copy, new_copy)\n1529:                    old_path = Path(old_copy)\n1530:                    new_path = Path(new_copy)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10209,
+        "completion_tokens": 122,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 75,
+          "pi_total_tokens": 10331
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b4682bd7",
+        "pi_parent_id": "cf106851",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071061-e8Dl3hauTNK8ht3IyjyM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-12T10:24:28.717Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "I see. The TemporaryDirectory with `old_copy` and `new_copy` prefixes are used in the update process. These are context managers, so they should be cleaned up when the `with` block exits. Let me look at the full update code to understand the flow and where errors might cause temp directories to not be cleaned up.\n\nLet me read more of the update function.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d692dc56-eb98-4830-99ef-efb4413ed59d",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1340
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d692dc56-eb98-4830-99ef-efb4413ed59d",
+            "content": "subproject_top = Path(\n            git(\n                \"-C\",\n                self.subproject.local_abspath,\n                \"rev-parse\",\n                \"--show-toplevel\",\n            ).strip()\n        )\n        subproject_subdir = self.subproject.local_abspath.relative_to(subproject_top)\n\n        with (\n            TemporaryDirectory(\n                prefix=f\"{__name__}.old_copy.\",\n            ) as old_copy,\n            TemporaryDirectory(\n                prefix=f\"{__name__}.new_copy.\",\n            ) as new_copy,\n        ):\n            # Copy old template into a temporary destination\n            with replace(\n                self,\n                dst_path=old_copy / subproject_subdir,\n                data=self.subproject.last_answers,\n                defaults=True,\n                quiet=True,\n                src_path=self.subproject.template.url,  # type: ignore[union-attr]\n                vcs_ref=self.subproject.template.commit,  # type: ignore[union-attr]\n                # Exclude also paths listed in the new template version, so they\n                # won't be included in the diff as deleted paths to prevent deletion.\n                # https://github.com/orgs/copier-org/discussions/2345\n                exclude=[*self.template.exclude, *self.exclude],\n            ) as old_worker:\n                old_worker.run_copy()\n            # Run pre-migration tasks\n            with Phase.use(Phase.MIGRATE):\n                self._execute_tasks(\n                    self.template.migration_tasks(\"before\", self.subproject.template)  # type: ignore[arg-type]\n                )\n            # Create a Git tree object from the current (possibly dirty) index\n            # and keep the object reference.\n            with local.cwd(subproject_top):\n                subproject_head = git(\"write-tree\").strip()\n            with local.cwd(old_copy):\n                self._git_initialize_repo()\n                # Configure borrowing Git objects from the real destination.\n                set_git_alternates(subproject_top)\n                # Save a list of files that were intentionally removed in the generated\n                # project to avoid recreating them during the update.\n                # Files listed in `skip_if_exists` should only be skipped if they exist.\n                # They should even be recreated if deleted intentionally.\n                files_removed = git(\n                    \"diff-tree\",\n                    \"-r\",\n                    \"--diff-filter=D\",\n                    \"--name-only\",\n                    \"HEAD\",\n                    subproject_head,\n                ).splitlines()\n                exclude_plus_removed = list(\n                    set(self.exclude).union(\n                        f\"/{escape_git_path(path)}\"\n                        for path in map(normalize_git_path, files_removed)\n                        if not self.match_skip(Path(path))\n                    )\n                )\n            # Clear last answers cache to load possible answers migration, if\n            # skip_answered flag is not set\n            if self.skip_answered is False:\n                self.answers = AnswersMap(external=self._external_data())\n                with suppress(AttributeError):\n                    del self.subproject.last_answers\n            # Do a normal update in final destination\n            with replace(\n                self,\n                # Don't regenerate intentionally deleted paths\n                exclude=exclude_plus_removed,\n                # Files can change due to the historical diff, and those\n                # changes are not detected in this process, so it's better to\n                # say nothing than lie.\n                # TODO\n                quiet=True,\n            ) as current_worker:\n                current_worker.run_copy()\n                self.answers = current_worker.answers\n                self.answers.external = self._external_data()\n            # Render with the same answers in an empty dir to avoid pollution\n            with replace(\n                self,\n                dst_path=new_copy / subproject_subdir,\n                data={\n                    k: v\n                    for k, v in self.answers.combined.items()\n                    if not k.startswith(\"_\")\n                    and k not in self.answers.hidden\n                    and isinstance(k, JSONSerializable)\n                    and isinstance(v, JSONSerializable)\n                },\n                defaults=True,\n                quiet=True,\n                src_path=self.subproject.template.url,  # type: ignore[union-attr]\n                exclude=exclude_plus_removed,\n                vcs_ref=self.resolved_vcs_ref,\n            ) as new_worker:\n                new_worker.run_copy()\n            with local.cwd(new_copy):\n                self._git_initialize_repo()\n                new_copy_head = git(\"rev-parse\", \"HEAD\").strip()\n            # Extract diff between temporary destination and real destination\n            # with some special handling of newly added files in both the project\n            # and the template.\n            with local.cwd(old_copy):\n                # Configure borrowing Git objects from the real destination and\n                # temporary destination of the new template.\n                set_git_alternates(subproject_top, Path(new_copy))\n                # Create an empty file in the temporary destination when the\n                # same file was added in *both* the project and the temporary\n                # destination of the new template. With this minor change, the\n                # diff between the temporary destination and the real\n                # destination for such files will use the \"update file mode\"\n                # instead of the \"new file mode\" which avoids deleting the file\n                # content previously added in the project.\n                diff_added_cmd = git[\n                    \"diff-tree\", \"-r\", \"--diff-filter=A\", \"--name-only\"\n                ]\n                for filename in (\n                    set(diff_added_cmd(\"HEAD\", subproject_head).splitlines())\n                ) & set(diff_added_cmd(\"HEAD\", new_copy_head).splitlines()):\n                    f = Path(filename)\n                    f.parent.mkdir(parents=True, exist_ok=True)\n                    f.touch((subproject_top / filename).stat().st_mode)\n                    git(\"add\", \"--force\", filename)\n                self._git_commit(\"add new empty files\")\n                # Extract diff between temporary destination and real\n                # destination\n                diff_cmd = git[\n                    \"diff-tree\",\n                    f\"--unified={self.context_lines}\",\n                    \"HEAD\",\n                    subproject_head,\n                ]\n                # Get the list of modified files in the subproject directory\n                # that match the skip-if-exists patterns. These are relative\n                # paths anchored at the Git repo root because they will be used\n                # with `git apply --exclude` later, which expects paths relative\n                # to the repo root. Importantly, the skip-if-exists patterns\n                # are anchored at the subproject root, which may be a\n                # subdirectory of the Git repo, so we need to relativize the\n                # paths accordingly for pattern matching.\n                skip_if_exists_files = [\n                    escape_git_path(f)\n                    for f in map(\n                        normalize_git_path,\n                        diff_cmd(\n                            \"-r\", \"--no-commit-id\", \"--name-only\", subproject_subdir\n                        ).splitlines(),\n                    )\n                    if self.match_skip(Path(f).relative_to(subproject_subdir))\n                ]\n                try:\n                    diff = diff_cmd(\"--inter-hunk-context=-1\")\n                except ProcessExecutionError:\n                    print(\n                        colors.warn\n                        | \"Make sure Git >= 2.24 is installed to improve updates.\",\n                        file=sys.stderr,\n                    )\n                    diff = diff_cmd(\"--inter-hunk-context=0\")\n            compared = dircmp(old_copy, new_copy)\n            # Try to apply cached diff into final destination\n            with local.cwd(subproject_top):\n                apply_cmd = git[\n                    \"apply\",\n                    \"--reject\",\n                    \"--exclude\",\n                    subproject_subdir / self.answers_relpath,\n                ]\n                # Exclude modified files that match the skip-if-exists patterns\n                # to exclude them from the patch application.\n                for filename in skip_if_exists_files:\n                    apply_cmd = apply_cmd[\"--exclude\", filename]\n                ignored_files = git[\"status\", \"--ignored\", \"--porcelain\"]()\n                # returns \"!! file1\\n !! file2\\n\"\n                # adds `--exclude file1 --exclude file2` to `git apply` command\n                for filename in ignored_files.splitlines():\n                    if filename.startswith(\"!! \"):\n                        apply_cmd = apply_cmd[\"--exclude\", filename[3:]]\n                (apply_cmd << diff)(retcode=None)\n                if self.conflict == \"inline\":\n                    conflicted = []\n                    old_path = Path(old_copy)\n                    new_path = Path(new_copy)\n                    status = git(\"status\", \"--porcelain\").strip().splitlines()\n                    for line in status:\n                        # Filter merge rejections (part 1/2)\n                        if not line.startswith(\"?? \"):\n                            continue\n                        # Remove \"?? \" prefix\n                        fname = line[3:]\n                        # Normalize name\n                        fname = normalize_git_path(fname)\n                        # Filter merge rejections (part 2/2)\n                        if not fname.endswith(\".rej\"):\n                            continue\n                        # Remove \".rej\" suffix\n                        fname = fname[:-4]\n                        # Undo possible non-rejected chunks\n                        git(\n                            # Ignore hooks to avoid errors from them or\n                            # issues when .pre-commit-config.yaml is changed\n                            \"-c\",\n                            f\"core.hooksPath={os.devnull}\",\n                            \"checkout\",\n                            \"--\",\n                            fname,\n                        )\n                        # 3-way-merge the file directly\n                        git(\n                            \"merge-file\",\n                            \"-L\",\n                            \"before updating\",\n                            \"-L\",\n                            \"last update\",\n                            \"-L\",\n                            \"after updating\",\n                            fname,\n                            old_path / fname,\n                            new_path / fname,\n                            retcode=None,\n                        )\n                        # Remove rejection witness\n                        Path(f\"{fname}.rej\").unlink()\n                        # The 3-way merge might have resolved conflicts automatically,\n                        # so we need to check if the file contains conflict markers\n                        # before storing the file name for marking it as unmerged after\n                        # the loop.\n                        with Path(fname).open(\"rb\") as conflicts_candidate:\n                            if any(\n                                line.rstrip()\n                                in {\n                                    b\"<<<<<<< before updating\",\n                                    b\">>>>>>> after updating\",\n                                }\n                                for line in conflicts_candidate\n                            ):\n                                conflicted.append(fname)\n                    # We ran `git merge-file` outside of a regular merge operation,\n                    # which means no merge conflict is recorded in the index.\n                    # Only the usual stage 0 is recorded, with the hash of the current\n                    # version.\n                    # We therefore update the index with the missing stages:\n                    # 1 = current (before updating)\n                    # 2 = base (last update)\n                    # 3 = other (after updating)\n                    # See this SO post: https://stackoverflow.com/questions/79309642/\n                    # and Git docs: https://git-scm.com/docs/git-update-index#_using_index_info.\n                    if conflicted:\n                        input_lines = []\n                        for line in (\n                            git(\"ls-files\", \"--stage\", *conflicted).strip().splitlines()\n                        ):\n                            perms_sha_mode, path = line.split(\"\\t\")\n                            perms, sha, _ = perms_sha_mode.split()\n                            input_lines.append(f\"0 {'0' * 40}\\t{path}\")\n                            input_lines.append(f\"{perms} {sha} 2\\t{path}\")\n                            with suppress(ProcessExecutionError):\n                                # The following command will fail\n                                # if the file did not exist in the previous version.\n                                old_sha = git(\n                                    \"hash-object\",\n                                    \"-w\",\n                                    old_path / normalize_git_path(path),\n                                ).strip()\n                                input_lines.append(f\"{perms} {old_sha} 1\\t{path}\")\n                            with suppress(ProcessExecutionError):\n                                # The following command will fail\n                                # if the file was deleted in the latest version.\n                                new_sha = git(\n                                    \"hash-object\",\n                                    \"-w\",\n                                    new_path / normalize_git_path(path),\n                                ).strip()\n                                input_lines.append(f\"{perms} {new_sha} 3\\t{path}\")\n                        (\n                            git[\"update-index\", \"--index-info\"]\n                            << \"\\n\".join(input_lines)\n                        )()\n            # Trigger recursive removal of deleted files in last template version\n            _remove_old_files(subproject_top, compared)\n\n        # Run post-migration tasks\n        with Phase.use(Phase.MIGRATE):\n            self._execute_tasks(\n                self.template.migration_tasks(\"after\", self.subproject.template)  # type: ignore[arg-type]\n            )\n\n    def _git_initialize_repo(self) -> None:\n        \"\"\"Initialize a git repository in the current directory.\"\"\"\n        git = get_git()\n        git(\"init\", retcode=None)\n        git(\"add\", \".\")\n        self._git_commit()\n\n    def _git_commit(self, message: str = \"dumb commit\") -> None:\n        git = get_git()\n        # 1st commit could fail if any pre-commit hook reformats code\n        # 2nd commit uses --no-verify to disable pre-commit-like checks\n        git(\n            \"commit\",\n            \"--allow-empty\",\n            \"-am\",\n            f\"{message} 1\",\n            \"--no-gpg-sign\",\n            retcode=None,\n        )\n        git(\n            \"commit\",\n            \"--allow-empty\",\n            \"-am\",\n            f\"{message} 2\",\n            \"--no-gpg-sign\",\n            \"--no-verify\",\n        )\n\n\ndef run_copy(\n    src_path: str,\n    dst_path: Path | str = \".\",\n    data: dict[str, Any] | None = None,\n    *,\n    answers_file: Path | str | None = None,\n    vcs_ref: str | VcsRef | None = None,\n    settings: Settings | SettingsModel | None = None,\n    exclude: Sequence[str] = (),\n    use_prereleases: bool = False,\n    skip_if_exists: Sequence[str] = (),\n    cleanup_on_error: bool = True,\n    defaults: bool = False,\n    user_defaults: dict[str, Any] | None = None,\n    overwrite: bool = False,\n    pretend: bool = False,\n    quiet: bool = False,\n    unsafe: bool = False,\n    skip_tasks: bool = False,\n) -> Worker:\n    \"\"\"Copy a template to a destination, from zero.\"\"\"\n    with Worker(\n        src_path=src_path,\n        dst_path=Path(dst_path),\n        data=data or {},\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        vcs_ref=vcs_ref,\n        settings=(\n            SettingsModel(defaults=settings.defaults, trust=settings.trust)\n            if isinstance(settings, Settings)\n            else (settings or SettingsModel.from_file())\n        ),\n        exclude=exclude,\n        use_prereleases=use_prereleases,\n        skip_if_exists=skip_if_exists,\n        cleanup_on_error=cleanup_on_error,\n        defaults=defaults,\n        user_defaults=user_defaults or {},\n        overwrite=overwrite,\n        pretend=pretend,\n        quiet=quiet,\n        unsafe=unsafe,\n        skip_tasks=skip_tasks,\n    ) as worker:\n        worker.run_copy()\n    return worker\n\n\ndef run_recopy(\n    dst_path: Path | str = \".\",\n    data: dict[str, Any] | None = None,\n    *,\n    answers_file: Path | str | None = None,\n    vcs_ref: str | VcsRef | None = None,\n    settings: Settings | SettingsModel | None = None,\n    exclude: Sequence[str] = (),\n    use_prereleases: bool = False,\n    skip_if_exists: Sequence[str] = (),\n    cleanup_on_error: bool = True,\n    defaults: bool = False,\n    user_defaults: dict[str, Any] | None = None,\n    overwrite: bool = False,\n    pretend: bool = False,\n    quiet: bool = False,\n    unsafe: bool = False,\n    skip_answered: bool = False,\n    skip_tasks: bool = False,\n) -> Worker:\n    \"\"\"Update a subproject from its template, discarding subproject evolution.\"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        data=data or {},\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        vcs_ref=vcs_ref,\n        settings=(\n            SettingsModel(defaults=settings.defaults, trust=settings.trust)\n            if isinstance(settings, Settings)\n            else (settings or SettingsModel.from_file())\n        ),\n        exclude=exclude,\n        use_prereleases=use_prereleases,\n        skip_if_exists=skip_if_exists,\n        cleanup_on_error=cleanup_on_error,\n        defaults=defaults,\n        user_defaults=user_defaults or {},\n        overwrite=overwrite,\n        pretend=pretend,\n        quiet=quiet,\n        unsafe=unsafe,\n        skip_answered=skip_answered,\n        skip_tasks=skip_tasks,\n    ) as worker:\n        worker.run_recopy()\n    return worker\n\n\ndef run_update(\n    dst_path: Path | str = \".\",\n    data: dict[str, Any] | None = None,\n    *,\n    answers_file: Path | str | None = None,\n    vcs_ref: str | VcsRef | None = None,\n    settings: Settings | SettingsModel | None = None,\n    exclude: Sequence[str] = (),\n    use_prereleases: bool = False,\n    skip_if_exists: Sequence[str] = (),\n    cleanup_on_error: bool = True,\n    defaults: bool = False,\n    user_defaults: dict[str, Any] | None = None,\n    overwrite: bool = False,\n    pretend: bool = False,\n    quiet: bool = False,\n    conflict: Literal[\"inline\", \"rej\"] = \"inline\",\n    context_lines: PositiveInt = 3,\n    unsafe: bool = False,\n    skip_answered: bool = False,\n    skip_tasks: bool = False,\n) -> Worker:\n    \"\"\"Update a subproject, from its template.\"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        data=data or {},\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        vcs_ref=vcs_ref,\n        settings=(\n            SettingsModel(defaults=settings.defaults, trust=settings.trust)\n            if isinstance(settings, Settings)\n            else (settings or SettingsModel.from_file())\n        ),\n        exclude=exclude,\n        use_prereleases=use_prereleases,\n        skip_if_exists=skip_if_exists,\n        cleanup_on_error=cleanup_on_error,\n        defaults=defaults,\n        user_defaults=user_defaults or {},\n        overwrite=overwrite,\n        pretend=pretend,\n        quiet=quiet,\n        conflict=conflict,\n        context_lines=context_lines,\n        unsafe=unsafe,\n        skip_answered=skip_answered,\n        skip_tasks=skip_tasks,\n    ) as worker:\n        worker.run_update()\n    return worker\n\n\ndef get_update_data(\n    dst_path: Path | str = \".\",\n    answers_file: Path | str | None = None,\n    use_prereleases: bool = False,\n) -> tuple[bool, str, str]:\n    \"\"\"Gets data regarding if a subproject has updates.\n\n    Returns a tuple containing a bool for if the project has an update,\n    a string containing a project's current version, and a string containing\n    the latest version of the template available.\n\n    See [checking a project][checking-a-project].\n    \"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        use_prereleases=use_prereleases,\n    ) as worker:\n        if worker.subproject.template is None or worker.subproject.template.ref is None:\n            raise UserMessageError(\n                \"Cannot check because cannot obtain old template references \"\n                f\"from `{worker.subproject.answers_relpath}`.\"\n            )\n        if worker.template.commit is None:\n            raise UserMessageError(\n                \"Checking is only supported in git-tracked templates.\"\n            )\n        if not worker.subproject.template.version:\n            raise UserMessageError(\n                \"Cannot check: version from last update not detected.\"\n            )\n        if not worker.template.version:\n            raise UserMessageError(\"Cannot check: version from template not detected.\")\n\n        update_available = worker.template.version > worker.subproject.template.version\n        current_version = str(worker.subproject.template.version)\n        latest_version = str(worker.template.version)\n\n    return (update_available, current_version, latest_version)\n\n\ndef _remove_old_files(prefix: Path, cmp: dircmp[str], rm_common: bool = False) -> None:\n    \"\"\"Remove files and directories only found in \"old\" template.\n\n    This is an internal helper method used to process a comparison of 2\n    directories, where the left one is considered the \"old\" one, and the\n    right one is the \"new\" one.\n\n    Then, it will recursively try to remove anything that is only in the old\n    directory.\n\n    Args:\n        prefix:\n            Where we start removing. It can be different from the directories\n            being compared.\n        cmp:\n            The comparison result.\n        rm_common:\n            Should we remove common files and directories?\n    \"\"\"\n    # Gather files and dirs to remove\n    to_rm = []\n    subdirs = {}\n    with suppress(NotADirectoryError, FileNotFoundError):\n        to_rm = cmp.left_only\n        if rm_common:\n            to_rm += cmp.common_files + cmp.common_dirs\n        subdirs = cmp.subdirs\n    # Remove files found only in old template copy\n    for name in to_rm:\n        target = prefix / name\n        if target.is_file():\n            target.unlink()\n        else:\n            # Recurse in dirs totally removed in latest template\n            _remove_old_files(target, dircmp(Path(cmp.left, name), target), True)\n            # Remove subdir if it ends empty\n            with suppress(OSError):\n                target.rmdir()  # Raises if dir not empty\n    # Recurse\n    for key, value in subdirs.items():\n        subdir = prefix / key\n        _remove_old_files(subdir, value)\n        # Remove subdir if it ends empty\n        with suppress(OSError):\n            subdir.rmdir()  # Raises if dir not empty",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10609,
+        "completion_tokens": 137,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 77,
+          "pi_total_tokens": 10746
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5f576095",
+        "pi_parent_id": "8b7a899b",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071066-yVSQnuKGiz9Xu48qTQdH",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-12T10:24:36.153Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "Let me look at the tests related to update and error handling to understand the issue better.",
+      "reasoning_content": "Now I understand the issue. Looking at the `run_update` function, the `TemporaryDirectory` contexts with `old_copy` and `new_copy` are defined inside the `with Worker(...) as worker:` block in `run_update`. \n\nThe problem is that when `worker.run_update()` is called and an exception occurs partway through, the `TemporaryDirectory` contexts inside the function should still be cleaned up because they're `with` statements within the function. However, the issue might be that:\n\n1. If the `Worker.__exit__` is called with an exception, it calls `self._cleanup()` which only executes stored cleanup hooks, not the TemporaryDirectory contexts.\n\n2. But wait, the TemporaryDirectory contexts are defined INSIDE the `run_update` method, not in the Worker class itself. So they should be cleaned up when the `with` block inside `run_update` exits.\n\nLet me think about this more carefully...\n\nActually, looking at the code flow:\n1. `run_update()` creates a `Worker` and uses it as a context manager\n2. Inside `run_update()`, there's a `with TemporaryDirectory(...) as old_copy, TemporaryDirectory(...) as new_copy:` block\n3. Inside that, there are more `with` blocks\n\nWhen an exception occurs:\n- The `TemporaryDirectory` contexts should clean up their directories when they exit (even on exception, because `TemporaryDirectory` cleanup is done in `__exit__`)\n- The `Worker.__exit__` is called after `run_update()` completes, and it calls `self._cleanup()` which runs stored cleanup hooks\n\nWait, I need to look more carefully. The `TemporaryDirectory` contexts are defined inside `run_update()`, which is called from within the `with Worker(...) as worker:` block in `run_update()`. \n\nLet me trace through this more carefully:\n\n\nWhen `run_update(dst_path=\".\")` is called, it creates a Worker and enters its context. Inside the worker block, `worker.run_update()` executes, which defines `TemporaryDirectory` contexts locally. These local `with` statements should clean up their directories when they exit, even if an exception occurs within `run_update()`. The `Worker.__exit__` then runs afterward, calling any stored cleanup hooks but not directly managing the temporary directories themselves.\n\nThe real problem emerges if `run_update()` throws an exception partway through\u2014 the `TemporaryDirectory` contexts should still clean up via their `__exit__` methods, but I need to verify whether they're actually being properly nested or if there's a gap in the cleanup chain.\n\nLooking at the `Worker.__exit__` method, it catches exceptions and runs `_cleanup()` before re-raising. The `_cleanup()` method only executes stored hooks, not the `TemporaryDirectory` contexts themselves. So if an error occurs during `run_update()`, the temporary directories defined inside that function should still be cleaned up by their own `__exit__` handlers, but I need to verify this is actually happening or if there's a case where they're being left behind.\n\nThe issue description mentions that repeated failed updates cause disk space to fill up, which suggests the temporary directories aren't being removed. This could happen if `run_update()` fails partway through and the exception prevents the `TemporaryDirectory` contexts from properly exiting, or if the cleanup hooks aren't being registered or called correctly. I should check whether there's a scenario where these temporary directories persist after a failed update.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d9f91215-774a-430c-801f-6a5ecfed675c",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"cleanup_on_error\\|TemporaryDirectory\\|temp_dir\\|tmp_dir\" /testbed/tests --include=\"*.py\" | head -40"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d9f91215-774a-430c-801f-6a5ecfed675c",
+            "content": "/testbed/tests/test_cleanup.py:22:            \"./tests/demo_cleanup\", dst, quiet=True, unsafe=True, cleanup_on_error=False\n/testbed/tests/test_cleanup.py:37:            cleanup_on_error=True,\n/testbed/tests/test_config.py:326:        {\"cleanup_on_error\": \"not_a_bool\"},\n/testbed/tests/test_symlinks.py:611:        run_copy(str(src), dst, defaults=True, overwrite=True, cleanup_on_error=False)\n/testbed/tests/test_tools.py:3:from tempfile import TemporaryDirectory\n/testbed/tests/test_tools.py:23:    with TemporaryDirectory() as tmp_dir:\n/testbed/tests/test_tools.py:24:        ro_file = Path(tmp_dir) / \"readonly.txt\"\n/testbed/tests/test_tools.py:28:    assert not Path(tmp_dir).exists()\n/testbed/tests/test_tools.py:35:    with TemporaryDirectory() as tmp_dir:\n/testbed/tests/test_tools.py:37:    assert not Path(tmp_dir).exists()",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 15513,
+        "completion_tokens": 797,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 722,
+          "pi_total_tokens": 16310
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4a8aabf6",
+        "pi_parent_id": "c262fd16",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071068-0LKNQVzw7KW8Sq68qFoU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-12T10:24:36.720Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the test_cleanup.py file to understand the cleanup_on_error feature.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2ffbae1e-c761-49ae-b988-87f764105edc",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/tests/test_cleanup.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2ffbae1e-c761-49ae-b988-87f764105edc",
+            "content": "from pathlib import Path\n\nimport pytest\nfrom plumbum import local\n\nimport copier\n\n\ndef test_cleanup(tmp_path: Path) -> None:\n    \"\"\"Copier creates dst_path, fails to copy and removes it.\"\"\"\n    dst = tmp_path / \"new_folder\"\n    with pytest.raises(copier.errors.TaskError):\n        copier.run_copy(\"./tests/demo_cleanup\", dst, quiet=True, unsafe=True)\n    assert not dst.exists()\n\n\ndef test_do_not_cleanup(tmp_path: Path) -> None:\n    \"\"\"Copier creates dst_path, fails to copy and keeps it.\"\"\"\n    dst = tmp_path / \"new_folder\"\n    with pytest.raises(copier.errors.TaskError):\n        copier.run_copy(\n            \"./tests/demo_cleanup\", dst, quiet=True, unsafe=True, cleanup_on_error=False\n        )\n    assert dst.exists()\n\n\ndef test_no_cleanup_when_folder_existed(tmp_path: Path) -> None:\n    \"\"\"Copier will not delete a folder if it didn't create it.\"\"\"\n    preexisting_file = tmp_path / \"something\"\n    preexisting_file.touch()\n    with pytest.raises(copier.errors.TaskError):\n        copier.run_copy(\n            \"./tests/demo_cleanup\",\n            tmp_path,\n            quiet=True,\n            unsafe=True,\n            cleanup_on_error=True,\n        )\n    assert tmp_path.exists()\n    assert preexisting_file.exists()\n\n\ndef test_no_cleanup_when_template_in_parent_folder(tmp_path: Path) -> None:\n    \"\"\"Copier will not delete a local template in a parent folder.\"\"\"\n    src = tmp_path / \"src\"\n    src.mkdir()\n    dst = tmp_path / \"dst\"\n    dst.mkdir()\n    cwd = tmp_path / \"cwd\"\n    cwd.mkdir()\n    with local.cwd(cwd):\n        copier.run_copy(str(Path(\"..\", \"src\")), dst, quiet=True)\n    assert src.exists()",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16556,
+        "completion_tokens": 50,
+        "cached_tokens": 14784,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 16606
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "130ce15e",
+        "pi_parent_id": "3385168f",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071076-h7fXOVPLoBcOYh8bEafC",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-12T10:24:37.387Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Now let me look at test files related to update to see if there are tests for cleanup on error during update.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-25d22d8a-5bf8-4654-9e10-1c6ecaed2160",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"run_update\\|update\" /testbed/tests --include=\"*.py\" | grep -v __pycache__ | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-25d22d8a-5bf8-4654-9e10-1c6ecaed2160",
+            "content": "/testbed/tests/test_answersfile.py:382:def test_external_data_path_outside_destination_root_is_unsafe_on_update(\n/testbed/tests/test_answersfile.py:427:        copier.run_update(project, defaults=True, overwrite=True, unsafe=unsafe)\n/testbed/tests/test_check_update.py:58:def test_without_updated_template_no_opts(\n/testbed/tests/test_check_update.py:82:            \"check-update\",\n/testbed/tests/test_check_update.py:92:def test_without_updated_template_json_output_opt(\n/testbed/tests/test_check_update.py:116:            \"check-update\",\n/testbed/tests/test_check_update.py:126:        '{\"update_available\": false, \"current_version\": \"2.0.0\", \"latest_version\": \"2.0.0\"}'\n/testbed/tests/test_check_update.py:131:def test_without_updated_template_quiet_opt(\n/testbed/tests/test_check_update.py:155:            \"check-update\",\n/testbed/tests/test_check_update.py:166:def test_with_updated_template_no_opts(\n/testbed/tests/test_check_update.py:190:            \"check-update\",\n/testbed/tests/test_check_update.py:203:def test_with_updated_template_json_output_opt(\n/testbed/tests/test_check_update.py:227:            \"check-update\",\n/testbed/tests/test_check_update.py:237:        '{\"update_available\": true, \"current_version\": \"1.0.0\", \"latest_version\": \"2.0.0\"}'\n/testbed/tests/test_check_update.py:242:def test_with_updated_template_quiet_opt(\n/testbed/tests/test_check_update.py:266:            \"check-update\",\n/testbed/tests/test_check_update.py:301:            \"check-update\",\n/testbed/tests/test_check_update.py:335:            \"check-update\",\n/testbed/tests/test_check_update.py:345:        '{\"update_available\": false, \"current_version\": \"2.0.0\", \"latest_version\": \"2.0.0\"}'\n/testbed/tests/test_check_update.py:374:            \"check-update\",\n/testbed/tests/test_check_update.py:409:            \"check-update\",\n/testbed/tests/test_check_update.py:447:            \"check-update\",\n/testbed/tests/test_check_update.py:458:        '{\"update_available\": true, \"current_version\": \"2.0.0\", \"latest_version\": \"3.0.0a0\"}'\n/testbed/tests/test_check_update.py:487:            \"check-update\",\n/testbed/tests/test_check_update.py:527:            \"check-update\",\n/testbed/tests/test_check_update.py:538:            \"check-update\",\n/testbed/tests/test_cli.py:343:    run_update = CopierApp.run(\n/testbed/tests/test_cli.py:346:            \"update\",\n/testbed/tests/test_cli.py:354:    assert run_update[1] == 0\n/testbed/tests/test_cli.py:367:    assert \"copier update [SWITCHES] [destination_path=.]\" in _help",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17020,
+        "completion_tokens": 79,
+        "cached_tokens": 14784,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 23,
+          "pi_total_tokens": 17099
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "17a95f59",
+        "pi_parent_id": "07d9fabb",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071076-WpkU8DZnk9bktmO6xR84",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-12T10:24:40.697Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the test for update to understand how it works and see if there are any tests related to cleanup on error.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d8874078-2cfe-4b3a-a7f3-d9606e8ef3ee",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"def test.*update\\|def test.*recopy\" /testbed/tests --include=\"*.py\" | grep -v __pycache__ | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d8874078-2cfe-4b3a-a7f3-d9606e8ef3ee",
+            "content": "/testbed/tests/test_answersfile.py:382:def test_external_data_path_outside_destination_root_is_unsafe_on_update(\n/testbed/tests/test_check_update.py:58:def test_without_updated_template_no_opts(\n/testbed/tests/test_check_update.py:92:def test_without_updated_template_json_output_opt(\n/testbed/tests/test_check_update.py:131:def test_without_updated_template_quiet_opt(\n/testbed/tests/test_check_update.py:166:def test_with_updated_template_no_opts(\n/testbed/tests/test_check_update.py:203:def test_with_updated_template_json_output_opt(\n/testbed/tests/test_check_update.py:242:def test_with_updated_template_quiet_opt(\n/testbed/tests/test_cli.py:428:def test_update_help(capsys: pytest.CaptureFixture[str]) -> None:\n/testbed/tests/test_cli.py:497:def test_check_update_help(capsys: pytest.CaptureFixture[str]) -> None:\n/testbed/tests/test_config.py:647:def test_user_defaults_updated(\n/testbed/tests/test_demo_update_tasks.py:9:def test_update_tasks(tmp_path_factory: pytest.TempPathFactory) -> None:\n/testbed/tests/test_dirty_local.py:119:def test_update(tmp_path_factory: pytest.TempPathFactory) -> None:\n/testbed/tests/test_dirty_local.py:207:def test_update_with_gpg_sign(\n/testbed/tests/test_minimum_version.py:59:def test_minimum_version_update(\n/testbed/tests/test_prompt.py:232:def test_update_skip_answered(\n/testbed/tests/test_prompt.py:298:def test_update_with_new_field_in_new_version_skip_answered(\n/testbed/tests/test_prompt.py:643:def test_update_choice(\n/testbed/tests/test_prompt.py:1068:def test_update_multiselect_choices(\n/testbed/tests/test_recopy.py:31:def test_recopy_discards_evolution_api(tpl: str, tmp_path: Path) -> None:\n/testbed/tests/test_recopy.py:45:def test_recopy_discards_evolution_cli(tpl: str, tmp_path: Path) -> None:\n/testbed/tests/test_recopy.py:61:def test_recopy_works_without_replay(tpl: str, tmp_path: Path) -> None:\n/testbed/tests/test_recopy.py:79:def test_recopy_with_skip_answered_and_new_answer(\n/testbed/tests/test_recopy.py:103:def test_recopy_dont_validate_computed_value(\n/testbed/tests/test_subdirectory.py:97:def test_update_subdirectory(template_path: str, tmp_path: Path) -> None:\n/testbed/tests/test_subdirectory.py:110:def test_update_subdirectory_from_root_path(\n/testbed/tests/test_subdirectory.py:358:def test_subdirectory_path_outside_template_root_on_update_raises_error(\n/testbed/tests/test_symlinks.py:229:def test_update_symlink(tmp_path_factory: pytest.TempPathFactory) -> None:\n/testbed/tests/test_symlinks.py:285:def test_update_file_to_symlink(tmp_path_factory: pytest.TempPathFactory) -> None:\n/testbed/tests/test_templated_prompt.py:425:def test_templated_prompt_update_previous_answer_disabled(\n/testbed/tests/test_unsafe.py:311:def test_update(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17834,
+        "completion_tokens": 88,
+        "cached_tokens": 16896,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 17922
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "01d0703c",
+        "pi_parent_id": "0de674c5",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071077-mqhx8195kja9jg2hROVc",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 27,
+      "timestamp": "2026-12-12T10:24:41.642Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Let me look at the test_dirty_local.py update tests to understand how update works and if there are cleanup tests.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-1f0a43ea-567d-41b7-affb-6625e1e08ba1",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"cleanup\\|TemporaryDirectory\\|tmp_dir\\|temp_dir\" /testbed/tests/test_dirty_local.py | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-1f0a43ea-567d-41b7-affb-6625e1e08ba1",
+            "content": "(no output)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18721,
+        "completion_tokens": 79,
+        "cached_tokens": 16896,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 24,
+          "pi_total_tokens": 18800
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9e370174",
+        "pi_parent_id": "64987ccc",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071080-VdHBDK7S02UT5kZoRNeG",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 28,
+      "timestamp": "2026-12-12T10:24:45.849Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "Let me look at the complete run_update method and understand the flow better, especially around error handling:",
+      "reasoning_content": "Let me check if there's an issue or PR related to this. Let me first reproduce the problem to understand it better. Let me create a test case to see what happens.\n\nActually, let me first understand the issue better. The problem is that when `copier update` fails (e.g., by being killed), temporary directories are not being deleted. Looking at the code, the `TemporaryDirectory` contexts are defined inside the `run_update` method. \n\nThe issue might be that:\n1. If `run_update()` raises an exception, the `Worker.__exit__` is called\n2. `Worker.__exit__` calls `self._cleanup()` which only runs stored cleanup hooks\n3. The `TemporaryDirectory` contexts inside `run_update()` should clean up themselves, but...\n\nWait, let me re-read the code flow more carefully.\n\nIn `run_update()`:\n```python\ndef run_update(...):\n    with Worker(...) as worker:\n        worker.run_update()\n    return worker\n```\n\nInside `worker.run_update()`:\n```python\ndef run_update(self):\n    with (\n        TemporaryDirectory(prefix=f\"{__name__}.old_copy.\") as old_copy,\n        TemporaryDirectory(prefix=f\"{__name__}.new_copy.\") as new_copy,\n    ):\n        # ... lots of code ...\n```\n\nSo the `TemporaryDirectory` contexts are inside the `run_update` method, which is called within the `with Worker(...) as worker:` block.\n\nWhen an exception occurs in `run_update()`:\n1. The `TemporaryDirectory.__exit__` is called, which should clean up the temp directories\n2. Then `Worker.__exit__` is called (because we're exiting the `with Worker` block)\n\n\n3. `Worker.__exit__` calls `self._cleanup()` which runs stored hooks\n\nThe `TemporaryDirectory` contexts should clean up properly since their `__exit__` methods run even when exceptions occur. But I need to check if there's a case where they might not\u2014perhaps if the exception happens before the `with` block is entered, or if there's something about how the contexts are nested that prevents proper cleanup.\n\nLooking at the actual code structure, the `TemporaryDirectory` contexts are defined inside `run_update()` itself, so they should be cleaned up when that method exits, regardless of how it exits. The real question is whether there's a code path where these directories bypass the cleanup entirely. I should check if there are any early returns or exception handlers that might skip the cleanup logic.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d3344f69-d8b8-4419-91c1-6d35cb972de8",
+          "function_name": "bash",
+          "arguments": {
+            "command": "sed -n '1768,1870p' /testbed/copier/_main.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d3344f69-d8b8-4419-91c1-6d35cb972de8",
+            "content": "def run_update(\n    dst_path: Path | str = \".\",\n    data: dict[str, Any] | None = None,\n    *,\n    answers_file: Path | str | None = None,\n    vcs_ref: str | VcsRef | None = None,\n    settings: Settings | SettingsModel | None = None,\n    exclude: Sequence[str] = (),\n    use_prereleases: bool = False,\n    skip_if_exists: Sequence[str] = (),\n    cleanup_on_error: bool = True,\n    defaults: bool = False,\n    user_defaults: dict[str, Any] | None = None,\n    overwrite: bool = False,\n    pretend: bool = False,\n    quiet: bool = False,\n    conflict: Literal[\"inline\", \"rej\"] = \"inline\",\n    context_lines: PositiveInt = 3,\n    unsafe: bool = False,\n    skip_answered: bool = False,\n    skip_tasks: bool = False,\n) -> Worker:\n    \"\"\"Update a subproject, from its template.\"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        data=data or {},\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        vcs_ref=vcs_ref,\n        settings=(\n            SettingsModel(defaults=settings.defaults, trust=settings.trust)\n            if isinstance(settings, Settings)\n            else (settings or SettingsModel.from_file())\n        ),\n        exclude=exclude,\n        use_prereleases=use_prereleases,\n        skip_if_exists=skip_if_exists,\n        cleanup_on_error=cleanup_on_error,\n        defaults=defaults,\n        user_defaults=user_defaults or {},\n        overwrite=overwrite,\n        pretend=pretend,\n        quiet=quiet,\n        conflict=conflict,\n        context_lines=context_lines,\n        unsafe=unsafe,\n        skip_answered=skip_answered,\n        skip_tasks=skip_tasks,\n    ) as worker:\n        worker.run_update()\n    return worker\n\n\ndef get_update_data(\n    dst_path: Path | str = \".\",\n    answers_file: Path | str | None = None,\n    use_prereleases: bool = False,\n) -> tuple[bool, str, str]:\n    \"\"\"Gets data regarding if a subproject has updates.\n\n    Returns a tuple containing a bool for if the project has an update,\n    a string containing a project's current version, and a string containing\n    the latest version of the template available.\n\n    See [checking a project][checking-a-project].\n    \"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        use_prereleases=use_prereleases,\n    ) as worker:\n        if worker.subproject.template is None or worker.subproject.template.ref is None:\n            raise UserMessageError(\n                \"Cannot check because cannot obtain old template references \"\n                f\"from `{worker.subproject.answers_relpath}`.\"\n            )\n        if worker.template.commit is None:\n            raise UserMessageError(\n                \"Checking is only supported in git-tracked templates.\"\n            )\n        if not worker.subproject.template.version:\n            raise UserMessageError(\n                \"Cannot check: version from last update not detected.\"\n            )\n        if not worker.template.version:\n            raise UserMessageError(\"Cannot check: version from template not detected.\")\n\n        update_available = worker.template.version > worker.subproject.template.version\n        current_version = str(worker.subproject.template.version)\n        latest_version = str(worker.template.version)\n\n    return (update_available, current_version, latest_version)\n\n\ndef _remove_old_files(prefix: Path, cmp: dircmp[str], rm_common: bool = False) -> None:\n    \"\"\"Remove files and directories only found in \"old\" template.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18819,
+        "completion_tokens": 592,
+        "cached_tokens": 16896,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 525,
+          "pi_total_tokens": 19411
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cde7761f",
+        "pi_parent_id": "c1794363",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071081-6B7eutrX6XdddAbf8mra",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 29,
+      "timestamp": "2026-12-12T10:24:46.662Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Now let me look at the actual `run_update` method in the Worker class (not the module-level function). Let me find where the Worker's `run_update` method is defined.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-b03fd2c9-42fb-465c-8768-8251d419a10b",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"def run_update\" /testbed/copier/_main.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-b03fd2c9-42fb-465c-8768-8251d419a10b",
+            "content": "1287:    def run_update(self) -> None:\n1768:def run_update(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20234,
+        "completion_tokens": 79,
+        "cached_tokens": 19008,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 38,
+          "pi_total_tokens": 20313
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1598eed8",
+        "pi_parent_id": "8c06f5ab",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071085-jFYDrlcgKm16tspYOIpE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 30,
+      "timestamp": "2026-12-12T10:24:47.553Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "There are two `run_update` functions - one is the module-level function and one is the Worker method. Let me look at the Worker's `run_update` method starting at line 1287.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-5994faa4-1bd5-4650-84a4-c52ba0d51eca",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1287,
+            "limit": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-5994faa4-1bd5-4650-84a4-c52ba0d51eca",
+            "content": "def run_update(self) -> None:\n        \"\"\"Update a subproject that was already generated.\n\n        See [updating a project][updating-a-project].\n        \"\"\"\n        self._check_unsafe(\"update\")\n        # Check all you need is there\n        if self.subproject.vcs != \"git\":\n            raise UserMessageError(\n                \"Updating is only supported in git-tracked subprojects.\"\n            )\n        if self.subproject.is_dirty():\n            raise UserMessageError(\n                \"Destination repository is dirty; cannot continue. \"\n                \"Please commit or stash your local changes and retry.\"\n            )\n        if self.subproject.template is None or self.subproject.template.ref is None:\n            raise UserMessageError(\n                \"Cannot update because cannot obtain old template references \"\n                f\"from `{self.subproject.answers_relpath}`.\"\n            )\n        if self.template.commit is None:\n            raise UserMessageError(\n                \"Updating is only supported in git-tracked templates.\"\n            )\n        if not self.subproject.template.version:\n            raise UserMessageError(\n                \"Cannot update: version from last update not detected.\"\n            )\n        if not self.template.version:\n            raise UserMessageError(\"Cannot update: version from template not detected.\")\n        if self.subproject.template.version > self.template.version:\n            raise UserMessageError(\n                f\"You are downgrading from {self.subproject.template.version} to {self.template.version}. \"\n                \"Downgrades are not supported.\"\n            )\n        if not self.overwrite:\n            # Only git-tracked subprojects can be updated, so the user can\n            # review the diff before committing; so we can safely avoid\n            # asking for confirmation\n            raise UserMessageError(\"Enable overwrite to update a subproject.\")\n        self._print_message(self.template.message_before_update)\n        self._print_template_update_info(self.subproject.template)\n        with suppress(AttributeError):\n            # We might have switched operation context, ensure the cached property\n            # is regenerated to re-render templates.\n            del self.match_exclude\n\n        self._apply_update()\n        self._print_message(self.template.message_after_update)\n\n    def _apply_update(self) -> None:  # noqa: C901\n        git = get_git()\n        subproject_top = Path(\n            git(\n                \"-C\",\n                self.subproject.local_abspath,\n                \"rev-parse\",\n                \"--show-toplevel\",\n            ).strip()\n\n[568 more lines in file. Use offset=1347 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20352,
+        "completion_tokens": 100,
+        "cached_tokens": 19008,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 43,
+          "pi_total_tokens": 20452
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a50a0d9a",
+        "pi_parent_id": "17c70724",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071086-piXu8PAYiCDRL2TMLTy3",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 31,
+      "timestamp": "2026-12-12T10:24:48.564Z",
+      "source": "agent",
+      "model_name": "router/auto",
+      "message": "",
+      "reasoning_content": "Now I see! The `run_update` method calls `self._apply_update()`. Let me look at that method more carefully, especially the part with the TemporaryDirectory contexts.\n\nThe key part is in `_apply_update()` starting around line 1351, where the `TemporaryDirectory` contexts are used. Let me read more of that method.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-260ac338-3449-419a-9c01-9ad2f1f761f5",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1347,
+            "limit": 200
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-260ac338-3449-419a-9c01-9ad2f1f761f5",
+            "content": ")\n        subproject_subdir = self.subproject.local_abspath.relative_to(subproject_top)\n\n        with (\n            TemporaryDirectory(\n                prefix=f\"{__name__}.old_copy.\",\n            ) as old_copy,\n            TemporaryDirectory(\n                prefix=f\"{__name__}.new_copy.\",\n            ) as new_copy,\n        ):\n            # Copy old template into a temporary destination\n            with replace(\n                self,\n                dst_path=old_copy / subproject_subdir,\n                data=self.subproject.last_answers,\n                defaults=True,\n                quiet=True,\n                src_path=self.subproject.template.url,  # type: ignore[union-attr]\n                vcs_ref=self.subproject.template.commit,  # type: ignore[union-attr]\n                # Exclude also paths listed in the new template version, so they\n                # won't be included in the diff as deleted paths to prevent deletion.\n                # https://github.com/orgs/copier-org/discussions/2345\n                exclude=[*self.template.exclude, *self.exclude],\n            ) as old_worker:\n                old_worker.run_copy()\n            # Run pre-migration tasks\n            with Phase.use(Phase.MIGRATE):\n                self._execute_tasks(\n                    self.template.migration_tasks(\"before\", self.subproject.template)  # type: ignore[arg-type]\n                )\n            # Create a Git tree object from the current (possibly dirty) index\n            # and keep the object reference.\n            with local.cwd(subproject_top):\n                subproject_head = git(\"write-tree\").strip()\n            with local.cwd(old_copy):\n                self._git_initialize_repo()\n                # Configure borrowing Git objects from the real destination.\n                set_git_alternates(subproject_top)\n                # Save a list of files that were intentionally removed in the generated\n                # project to avoid recreating them during the update.\n                # Files listed in `skip_if_exists` should only be skipped if they exist.\n                # They should even be recreated if deleted intentionally.\n                files_removed = git(\n                    \"diff-tree\",\n                    \"-r\",\n                    \"--diff-filter=D\",\n                    \"--name-only\",\n                    \"HEAD\",\n                    subproject_head,\n                ).splitlines()\n                exclude_plus_removed = list(\n                    set(self.exclude).union(\n                        f\"/{escape_git_path(path)}\"\n                        for path in map(normalize_git_path, files_removed)\n                        if not self.match_skip(Path(path))\n                    )\n                )\n            # Clear last answers cache to load possible answers migration, if\n            # skip_answered flag is not set\n            if self.skip_answered is False:\n                self.answers = AnswersMap(external=self._external_data())\n                with suppress(AttributeError):\n                    del self.subproject.last_answers\n            # Do a normal update in final destination\n            with replace(\n                self,\n                # Don't regenerate intentionally deleted paths\n                exclude=exclude_plus_removed,\n                # Files can change due to the historical diff, and those\n                # changes are not detected in this process, so it's better to\n                # say nothing than lie.\n                # TODO\n                quiet=True,\n            ) as current_worker:\n                current_worker.run_copy()\n                self.answers = current_worker.answers\n                self.answers.external = self._external_data()\n            # Render with the same answers in an empty dir to avoid pollution\n            with replace(\n                self,\n                dst_path=new_copy / subproject_subdir,\n                data={\n                    k: v\n                    for k, v in self.answers.combined.items()\n                    if not k.startswith(\"_\")\n                    and k not in self.answers.hidden\n                    and isinstance(k, JSONSerializable)\n                    and isinstance(v, JSONSerializable)\n                },\n                defaults=True,\n                quiet=True,\n                src_path=self.subproject.template.url,  # type: ignore[union-attr]\n                exclude=exclude_plus_removed,\n                vcs_ref=self.resolved_vcs_ref,\n            ) as new_worker:\n                new_worker.run_copy()\n            with local.cwd(new_copy):\n                self._git_initialize_repo()\n                new_copy_head = git(\"rev-parse\", \"HEAD\").strip()\n            # Extract diff between temporary destination and real destination\n            # with some special handling of newly added files in both the project\n            # and the template.\n            with local.cwd(old_copy):\n                # Configure borrowing Git objects from the real destination and\n                # temporary destination of the new template.\n                set_git_alternates(subproject_top, Path(new_copy))\n                # Create an empty file in the temporary destination when the\n                # same file was added in *both* the project and the temporary\n                # destination of the new template. With this minor change, the\n                # diff between the temporary destination and the real\n                # destination for such files will use the \"update file mode\"\n                # instead of the \"new file mode\" which avoids deleting the file\n                # content previously added in the project.\n                diff_added_cmd = git[\n                    \"diff-tree\", \"-r\", \"--diff-filter=A\", \"--name-only\"\n                ]\n                for filename in (\n                    set(diff_added_cmd(\"HEAD\", subproject_head).splitlines())\n                ) & set(diff_added_cmd(\"HEAD\", new_copy_head).splitlines()):\n                    f = Path(filename)\n                    f.parent.mkdir(parents=True, exist_ok=True)\n                    f.touch((subproject_top / filename).stat().st_mode)\n                    git(\"add\", \"--force\", filename)\n                self._git_commit(\"add new empty files\")\n                # Extract diff between temporary destination and real\n                # destination\n                diff_cmd = git[\n                    \"diff-tree\",\n                    f\"--unified={self.context_lines}\",\n                    \"HEAD\",\n                    subproject_head,\n                ]\n                # Get the list of modified files in the subproject directory\n                # that match the skip-if-exists patterns. These are relative\n                # paths anchored at the Git repo root because they will be used\n                # with `git apply --exclude` later, which expects paths relative\n                # to the repo root. Importantly, the skip-if-exists patterns\n                # are anchored at the subproject root, which may be a\n                # subdirectory of the Git repo, so we need to relativize the\n                # paths accordingly for pattern matching.\n                skip_if_exists_files = [\n                    escape_git_path(f)\n                    for f in map(\n                        normalize_git_path,\n                        diff_cmd(\n                            \"-r\", \"--no-commit-id\", \"--name-only\", subproject_subdir\n                        ).splitlines(),\n                    )\n                    if self.match_skip(Path(f).relative_to(subproject_subdir))\n                ]\n                try:\n                    diff = diff_cmd(\"--inter-hunk-context=-1\")\n                except ProcessExecutionError:\n                    print(\n                        colors.warn\n                        | \"Make sure Git >= 2.24 is installed to improve updates.\",\n                        file=sys.stderr,\n                    )\n                    diff = diff_cmd(\"--inter-hunk-context=0\")\n            compared = dircmp(old_copy, new_copy)\n            # Try to apply cached diff into final destination\n            with local.cwd(subproject_top):\n                apply_cmd = git[\n                    \"apply\",\n                    \"--reject\",\n                    \"--exclude\",\n                    subproject_subdir / self.answers_relpath,\n                ]\n                # Exclude modified files that match the skip-if-exists patterns\n                # to exclude them from the patch application.\n                for filename in skip_if_exists_files:\n                    apply_cmd = apply_cmd[\"--exclude\", filename]\n                ignored_files = git[\"status\", \"--ignored\", \"--porcelain\"]()\n                # returns \"!! file1\\n !! file2\\n\"\n                # adds `--exclude file1 --exclude file2` to `git apply` command\n                for filename in ignored_files.splitlines():\n                    if filename.startswith(\"!! \"):\n                        apply_cmd = apply_cmd[\"--exclude\", filename[3:]]\n                (apply_cmd << diff)(retcode=None)\n                if self.conflict == \"inline\":\n                    conflicted = []\n                    old_path = Path(old_copy)\n                    new_path = Path(new_copy)\n                    status = git(\"status\", \"--porcelain\").strip().splitlines()\n                    for line in status:\n                        # Filter merge rejections (part 1/2)\n                        if not line.startswith(\"?? \"):\n                            continue\n                        # Remove \"?? \" prefix\n                        fname = line[3:]\n                        # Normalize name\n                        fname = normalize_git_path(fname)\n                        # Filter merge rejections (part 2/2)\n                        if not fname.endswith(\".rej\"):\n                            continue\n                        # Remove \".rej\" suffix\n                        fname = fname[:-4]\n                        # Undo possible non-rejected chunks\n                        git(\n\n[368 more lines in file. Use offset=1547 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 21001,
+        "completion_tokens": 130,
+        "cached_tokens": 19008,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 72,
+          "pi_total_tokens": 21131
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "15c90941",
+        "pi_parent_id": "b6dc6a14",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1797071087-MzavXacKhlk9ENOaZxsG",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 303970,
+    "total_completion_tokens": 3716,
+    "total_cached_tokens": 257664,
+    "total_steps": 31,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 2110,
+      "pi_total_tokens": 307686
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+    "schema_version": 1,
+    "id": "1b7e0fd5-71c8-429e-95cc-fd7978022918",
+    "started_at": "2026-12-12T13:22:35.313383",
+    "updated_at": "2026-12-12T14:10:59.686927",
+    "finished_at": "2026-12-12T14:10:59.686927",
+    "n_total_trials": 5,
+    "stats": {
+        "n_completed_trials": 5,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__router/auto__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 4,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "copier-org__copier-2646__3V2BbfN",
+                            "olofk__fusesoc-776_interface__teY3Zdy",
+                            "sigma67__ytmusicapi-909_interfac__hceSbkS",
+                            "nesquena__hermes-webui-330_inter__PEKJsNK"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "DaytonaNotFoundError": [
+                        "pyinfra-dev__pyinfra-1679_interf__HF9W54v"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 388012,
+        "n_cache_tokens": 256264,
+        "n_output_tokens": 6941,
+        "cost_usd": 0.14405955000000004
+    }
+}

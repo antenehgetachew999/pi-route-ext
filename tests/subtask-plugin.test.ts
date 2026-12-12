@@ -91,3 +91,43 @@ test("R5: the plugin registers no handler that can rewrite the outgoing request"
   assert.ok(existsSync(join(dir, "traces")));
   delete process.env.ROUTE_EXT_TRACE_DIR; delete process.env.ROUTE_EXT_RECEIPT_DIR;
 });
+
+test("T-16: a daily-quota error retires the key and asks Pi for one continuation; none when no key is left", async () => {
+  const dir = tmpDir();
+  process.env.ROUTE_EXT_TRACE_DIR = join(dir, "traces");
+  process.env.ROUTE_EXT_RECEIPT_DIR = join(dir, "runs");
+  const saved = Object.fromEntries(Object.keys(process.env).filter((k) => /^(GEMINI|OPENROUTER)_API_KEY/.test(k)).map((k) => [k, process.env[k]]));
+  for (const k of Object.keys(saved)) delete process.env[k];
+  process.env.GEMINI_API_KEY_1 = "a"; process.env.GEMINI_API_KEY_2 = "b";
+  try {
+    const { default: routeExt } = await import("../src/index.ts");
+    const { pi, handlers, reg } = fakePi();
+    routeExt(pi);
+    const ctx: any = { cwd: dir, hasUI: false, modelRegistry: { find: (provider: string, id: string) => ({ id, provider, contextWindow: 1e6 }) }, getContextUsage: () => null };
+    for (const h of handlers.session_start!) await h({ type: "session_start", reason: "startup" }, ctx);
+    const quota = { role: "assistant", provider: "google", stopReason: "error", errorMessage: "429 You exceeded your current quota, please check your plan and billing details" };
+    const settle = async () => (await handlers.agent_before_settle![0]!({ type: "agent_before_settle" }, ctx));
+    // overload is not a key problem: no continuation
+    await handlers.message_end![0]!({ message: { ...quota, errorMessage: "503 high demand" } });
+    assert.equal(await settle(), undefined);
+    await handlers.message_end![0]!({ message: quota });
+    const r = await settle();
+    assert.equal(r.continue, true);
+    assert.equal(r.entries.length, 1, "one hidden note appended at the end");
+    assert.equal(r.entries[0].type, "custom_message");
+    assert.equal(r.entries[0].display, false);
+    assert.equal(await settle(), undefined, "one continuation per refusal");
+    // Pi's continuation request is routed (and takes the other key); that key also refuses:
+    // the pool is now empty, so the run is allowed to end.
+    await reg.vm.route({ reason: "continuation", messages: [{ role: "user", content: "fix it", timestamp: 0 }] }, ctx);
+    await handlers.message_end![0]!({ message: quota });
+    assert.equal(await settle(), undefined);
+    const recs = readJsonl(join(dir, "traces", readdirSync(join(dir, "traces"))[0]!)).filter((r: any) => r.type === "key_recovery");
+    assert.deepEqual(recs.map((r: any) => [r.continued, r.live_keys]), [[true, 1], [false, 0]]);
+    assert.ok(!JSON.stringify(recs).includes('"a"'), "no key value in the trace");
+  } finally {
+    delete process.env.GEMINI_API_KEY_1; delete process.env.GEMINI_API_KEY_2;
+    Object.assign(process.env, saved);
+    delete process.env.ROUTE_EXT_TRACE_DIR; delete process.env.ROUTE_EXT_RECEIPT_DIR;
+  }
+});

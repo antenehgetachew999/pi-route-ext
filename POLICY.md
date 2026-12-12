@@ -85,6 +85,7 @@ The policy above picks the model. A separate key layer (`src/keys/pool.ts`) then
 - The key is swapped on Pi's own provider (`google`, `openrouter`), so Gemini's tool-call history stays valid (E5).
 - Each decision record has `key` = provider and key number (e.g. `google#7`). Key values never appear in traces, logs or the repo.
 - Actual spend is $0 (free tiers). Receipts also show reference spend at published prices (`prices.json` `reference`).
+- If a turn still ends on a daily-quota or bad-key error (Pi never retries those), the key is retired and the task continues on the next live key (T-16, at most 10 times per task). Each time writes a `key_recovery` record.
 
 ## Switch pricing
 

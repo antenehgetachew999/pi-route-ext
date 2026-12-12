@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "B-pyinfra-dev__pyinfra-1679_interf__tcCwjkr",
+  "task_id": "pyinfra-dev",
+  "policy_version": "0.3.0",
+  "decisions": 31,
+  "switches": 0,
+  "model_mix": {
+    "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "cost_usd": 0,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.888,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.113905,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.02507,
+  "tokens_in": 463834,
+  "tokens_out": 11739,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

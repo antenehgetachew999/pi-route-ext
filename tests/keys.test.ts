@@ -1,7 +1,7 @@
 // Key pools (CHANGELOG v0.2.2) and reference spend (tutors' $0 rule).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { KeyPool, keyEnvNames, labelOf, startOffset } from "../src/keys/pool.ts";
+import { KeyPool, isKeyDead, keyEnvNames, labelOf, startOffset } from "../src/keys/pool.ts";
 import { buildReceipt } from "../src/ui/receipt.ts";
 import { prices } from "./helpers.ts";
 
@@ -49,4 +49,15 @@ test("price gap between the pair is at least 3x on input and on output (tutors' 
   const s = p.models.strong!.reference!, c = p.models.cheap!.reference!;
   assert.ok(s.input_usd_per_mtok / c.input_usd_per_mtok >= 3, "input gap");
   assert.ok(s.output_usd_per_mtok / c.output_usd_per_mtok >= 3, "output gap");
+});
+
+test("T-16: isKeyDead tells key-level refusals from model overload; live counts unretired keys", () => {
+  assert.equal(isKeyDead("429 You exceeded your current quota, please check your plan and billing details"), true);
+  assert.equal(isKeyDead("API key not valid. Please pass a valid API key."), true);
+  assert.equal(isKeyDead("503 This model is currently experiencing high demand"), false);
+  assert.equal(isKeyDead(null), false);
+  const p = new KeyPool("google", ["K_1", "K_2"], 0);
+  assert.equal(p.live, 2);
+  p.reportFailure("K_1", "quota exceeded");
+  assert.equal(p.live, 1);
 });

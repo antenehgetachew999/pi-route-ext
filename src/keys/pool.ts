@@ -6,6 +6,8 @@
 //   signatures only when provider and model match; a per-key provider alias would strip them (E3 400).
 // - Pi never retries Gemini's daily-quota 429 (its text says "billing", which pi-ai treats as
 //   non-retryable), so the router cannot react to it; keys are therefore used in turn from the start.
+// - T-16: when a run still ends on such a refusal, index.ts retires the key and asks Pi for one
+//   context-only continuation at agent_before_settle (no new message; Pi drops the errored turn).
 // Keys are read from the environment by NAME only; the value is never logged, traced or written.
 // No Pi import here, so it is testable; index.ts applies the choice with pi.registerProvider.
 
@@ -25,6 +27,14 @@ export function keyEnvNames(prefix: string, env: NodeJS.ProcessEnv): string[] {
 /** Daily-quota or key-level refusals: skip this key for the rest of the session. */
 const KEY_DEAD = /quota|resource.?exhausted|api key not valid|invalid api key|key limit exceeded|\b401\b|\b403\b/i;
 
+/** True for an error that condemns the key, not the model (T-16). A 503 or a timeout is not one. */
+export function isKeyDead(errorMessage: string | null | undefined): boolean {
+  return KEY_DEAD.test(errorMessage ?? "");
+}
+
+/** T-16: most times one session continues past key-level refusals before it lets the run end. */
+export const MAX_KEY_RECOVERIES = 10;
+
 export class KeyPool {
   readonly provider: string;
   readonly envs: string[];
@@ -41,6 +51,9 @@ export class KeyPool {
 
   get size(): number { return this.envs.length; }
 
+  /** Keys not yet retired in this session. */
+  get live(): number { return this.envs.length - this.exhausted.size; }
+
   /** Next usable key in turn; null when the pool is empty or every key is exhausted. */
   pick(): KeyChoice | null {
     for (let i = 0; i < this.envs.length; i++) {
@@ -55,7 +68,7 @@ export class KeyPool {
 
   /** Record a failed attempt; a quota or auth refusal retires the key for this session. Returns true if retired. */
   reportFailure(env: string, errorMessage: string | null | undefined): boolean {
-    if (!this.envs.includes(env) || !KEY_DEAD.test(errorMessage ?? "")) return false;
+    if (!this.envs.includes(env) || !isKeyDead(errorMessage)) return false;
     this.exhausted.add(env);
     return true;
   }

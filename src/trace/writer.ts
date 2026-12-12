@@ -50,7 +50,7 @@ export interface DecisionRecord {
   outcome: { resolved: boolean | null; tests_passed: boolean | null; task_wall_s: number | null };
 }
 
-export type OtherRecord = { type: "plugin_loaded" | "compaction" | "router_off" | "router_on" | "receipt" | "error"; [k: string]: unknown };
+export type OtherRecord = { type: "plugin_loaded" | "compaction" | "router_off" | "router_on" | "receipt" | "error" | "key_recovery"; [k: string]: unknown };
 
 export function cacheFields(stay: CacheView | null, sw: CacheView | null, switched: boolean): DecisionRecord["cache"] {
   const c = stay ?? sw;
