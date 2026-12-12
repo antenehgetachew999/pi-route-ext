@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-nesquena__hermes-webui-330_inter__iLHcPMS",
+  "task_id": "nesquena",
+  "policy_version": "0.4.0",
+  "decisions": 31,
+  "switches": 0,
+  "model_mix": {
+    "gemini-4-hydrogen": 31
+  },
+  "cost_usd": 0.196886,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.881,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.196886,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 1.135029,
+  "tokens_in": 746866,
+  "tokens_out": 1964,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

@@ -54,7 +54,7 @@ L2 is the only place route-ext writes context. L2 was not used in any held-out r
 |---|---|---|
 | 503, timeout, 429 "resource exhausted" | Pi retries (8 tries, 4 s base, 60 s max). Each retry goes through `route()` and takes the next key. On the 3rd error in a row, the next attempt uses the other provider's model (`retry.failover`). It comes back after 2 good answers, unless incompatible history blocks it. | `src/router.ts`, `policy.yaml provider_errors` |
 | 429 daily quota or a bad key (Pi does not retry these) | The key is retired for the session. At `agent_before_settle`, one hidden note is appended and Pi continues on the next live key (T-16, at most 10 per task). | `src/keys/pool.ts`, `src/index.ts` |
-| 413 or context overflow | Not handled; the task ends (KNOWN_GAPS 16) | n/a |
+| 413 or context overflow | Not handled; the task ends (KNOWN_GAPS 19) | n/a |
 | Key choice | Keys are used in turn from a start offset hashed from the run id. Only the key on Pi's built-in provider is swapped (`registerProvider(name, {apiKey: "$ENV"})`), which keeps Gemini's signatures valid (E5). | `src/keys/pool.ts` |
 
 ## What is recorded, and replay (R7, R8)

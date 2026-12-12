@@ -27,6 +27,7 @@ Cost- and policy-aware model routing plugin for `@earendil-works/pi-coding-agent
 | Models | strong `google/gemini-4-hydrogen` (policy 0.4.0; `gemini-3.8-flash` in the 0.3.0 runs), cheap `openrouter/nvidia/nemotron-3.5-lightning:free` |
 | Keys | `GEMINI_API_KEY_1..n`, `OPENROUTER_API_KEY_1..n` (free tier, used in turn) |
 | Run caps (A, B and Best alike) | 30 model turns, 4 GB memory, 10 GB disk (Daytona) |
+| CPUs | 4 for the Hydrogen A and Best runs (`HARBOR_CPUS=4`, speed only); B ran with the task default |
 
 The baselines use the same plugin: A is `ROUTE_EXT_MODE=pin_strong` and B is `ROUTE_EXT_MODE=pin_cheap`. In pinned mode there is no engine and no gate, but the trace and receipt are the same.
 
@@ -53,11 +54,12 @@ Harbor 0.28.0 with Daytona (`uv tool install 'harbor[daytona]==0.28.0'`):
 ```bash
 set -a; . ./.env; set +a
 DS="swe-rebench/swe-rebench-leaderboard@sha256:ebe7444e313a0d8db94fa541139826eaebe2b0abcd4900c6f73e750494910dca"
-HARBOR_ENV=daytona HARBOR_CONCURRENCY=1 bash scripts/harbor_run.sh A    "$DS" heldout_ids.txt -y
+HARBOR_ENV=daytona HARBOR_CONCURRENCY=1 HARBOR_CPUS=4 bash scripts/harbor_run.sh A    "$DS" heldout_ids.txt -y
 HARBOR_ENV=daytona HARBOR_CONCURRENCY=1 bash scripts/harbor_run.sh B    "$DS" heldout_ids.txt -y
-HARBOR_ENV=daytona HARBOR_CONCURRENCY=1 bash scripts/harbor_run.sh BEST "$DS" heldout_ids.txt -y
+HARBOR_ENV=daytona HARBOR_CONCURRENCY=1 HARBOR_CPUS=4 bash scripts/harbor_run.sh BEST "$DS" heldout_ids.txt -y
 
 # Tables, detectors and replay, computed from runs/
+# Main results: A = A/2026-12-12__17-19-13 + A/2026-12-12__17-26-16, B = B/2026-12-12__13-22-27 + B/2026-12-12__15-55-21, Best = BEST/2026-12-12__17-50-43
 python3 scripts/results_table.py runs/harbor/A/<job> runs/harbor/B/<job> runs/harbor/BEST/<job>
 python3 scripts/detect_failures.py --config BEST runs/harbor/BEST/<job>/*/agent/route-ext/traces/*.jsonl
 docker exec trp2-pi-dev sh -c 'cd /workspace && node scripts/replay.ts policy/policy.yaml runs/harbor/BEST/<job>/*/agent/route-ext/traces/*.jsonl'

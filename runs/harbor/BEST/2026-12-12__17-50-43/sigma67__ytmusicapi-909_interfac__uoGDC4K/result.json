@@ -1,0 +1,142 @@
+{
+    "schema_version": 1,
+    "id": "8757dbd9-87e0-43f2-ac5b-b428ccb26d3f",
+    "task_name": "swe-rebench/sigma67__ytmusicapi-909_interface",
+    "trial_name": "sigma67__ytmusicapi-909_interfac__uoGDC4K",
+    "trial_uri": "file:///Users/ante/Downloads/trp2-interim-kit/runs/harbor/BEST/2026-12-12__17-50-43/sigma67__ytmusicapi-909_interfac__uoGDC4K",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "sigma67__ytmusicapi-909_interface",
+        "ref": "sha256:0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "30375d64af3679e013b1a8aa5e2862d695bb9db11168fa223ba85e745ee5c5ae",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/sigma67__ytmusicapi-909_interface",
+            "ref": "sha256:0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "sigma67__ytmusicapi-909_interfac__uoGDC4K",
+        "trials_dir": "runs/harbor/BEST/2026-12-12__17-50-43",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "harbor_adapter.route_ext_agent:RouteExtPi",
+            "model_name": "router/auto",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 30
+            },
+            "env": {
+                "ROUTE_EXT_MODE": "route"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "daytona",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": 4,
+            "override_memory_mb": 4096,
+            "override_storage_mb": 10240,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "78d54955-3e26-488e-9ef3-2a92dede1240",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "router/auto",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 773028,
+        "n_cache_tokens": 667335,
+        "n_output_tokens": 48875,
+        "cost_usd": 0.575152125,
+        "model_usage": {
+            "router/auto": {
+                "n_input_tokens": 773028,
+                "n_cache_tokens": 667335,
+                "n_output_tokens": 48875,
+                "cost_usd": 0.575152125
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T15:06:41.675573Z",
+    "finished_at": "2026-12-12T15:13:21.153591Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T15:06:41.679219Z",
+        "finished_at": "2026-12-12T15:06:44.946153Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T15:06:44.946365Z",
+        "finished_at": "2026-12-12T15:07:28.629046Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T15:07:28.641453Z",
+        "finished_at": "2026-12-12T15:12:52.698725Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T15:13:10.369877Z",
+        "finished_at": "2026-12-12T15:13:20.346542Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

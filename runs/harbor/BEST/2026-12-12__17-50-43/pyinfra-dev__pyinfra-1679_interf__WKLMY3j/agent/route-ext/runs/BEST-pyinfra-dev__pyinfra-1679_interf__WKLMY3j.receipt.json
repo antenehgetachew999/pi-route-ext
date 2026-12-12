@@ -1,0 +1,24 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-pyinfra-dev__pyinfra-1679_interf__WKLMY3j",
+  "task_id": "pyinfra-dev",
+  "policy_version": "0.4.0",
+  "decisions": 31,
+  "switches": 1,
+  "model_mix": {
+    "gemini-4-hydrogen": 27,
+    "nvidia/nemotron-3.5-lightning:free": 4
+  },
+  "cost_usd": 0.295719,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.71,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.364057,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.759794,
+  "tokens_in": 545753,
+  "tokens_out": 13003,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

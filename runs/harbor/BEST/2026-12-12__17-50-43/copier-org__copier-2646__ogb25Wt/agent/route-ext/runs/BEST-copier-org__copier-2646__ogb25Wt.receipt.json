@@ -1,0 +1,24 @@
+{
+  "type": "receipt",
+  "run_id": "BEST-copier-org__copier-2646__ogb25Wt",
+  "task_id": "copier-org",
+  "policy_version": "0.4.0",
+  "decisions": 31,
+  "switches": 1,
+  "model_mix": {
+    "gemini-4-hydrogen": 27,
+    "nvidia/nemotron-3.5-lightning:free": 4
+  },
+  "cost_usd": 0.453077,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.826,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.568909,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 1.665683,
+  "tokens_in": 1143960,
+  "tokens_out": 26508,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

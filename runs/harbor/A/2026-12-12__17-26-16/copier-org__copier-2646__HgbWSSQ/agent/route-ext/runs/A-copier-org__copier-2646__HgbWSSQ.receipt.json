@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "A-copier-org__copier-2646__HgbWSSQ",
+  "task_id": "copier-org",
+  "policy_version": "0.4.0",
+  "decisions": 31,
+  "switches": 0,
+  "model_mix": {
+    "gemini-4-hydrogen": 31
+  },
+  "cost_usd": 0.309341,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.673,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.309341,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.678311,
+  "tokens_in": 384847,
+  "tokens_out": 13472,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

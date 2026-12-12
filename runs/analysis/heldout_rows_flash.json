@@ -1,0 +1,736 @@
+[
+ {
+  "task": "copier-org__copier-2646",
+  "trial": "copier-org__copier-2646__3V2BbfN",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 7,
+  "http": {
+   "200": 5,
+   "429": 1,
+   "503": 1
+  },
+  "ok_calls": 5,
+  "quota_429": 1,
+  "other_429": 0,
+  "status_503": 1,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 7
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.013388,
+  "est_pinned_strong_usd": 0.010457,
+  "tokens_in": 15731,
+  "tokens_out": 424,
+  "cache_hit_rate": 0.276,
+  "agent_wall_s": 118,
+  "rules": {
+   "baseline.pin": 7
+  },
+  "job": "runs/harbor/A/2026-12-12__13-22-27"
+ },
+ {
+  "task": "nesquena__hermes-webui-330_interface",
+  "trial": "nesquena__hermes-webui-330_inter__PEKJsNK",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 8,
+  "http": {
+   "200": 4,
+   "429": 1,
+   "503": 3
+  },
+  "ok_calls": 4,
+  "quota_429": 1,
+  "other_429": 0,
+  "status_503": 3,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 8
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.011069,
+  "est_pinned_strong_usd": 0.009555,
+  "tokens_in": 12928,
+  "tokens_out": 366,
+  "cache_hit_rate": 0.173,
+  "agent_wall_s": 123,
+  "rules": {
+   "baseline.pin": 8
+  },
+  "job": "runs/harbor/A/2026-12-12__13-22-27"
+ },
+ {
+  "task": "olofk__fusesoc-776_interface",
+  "trial": "olofk__fusesoc-776_interface__teY3Zdy",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 17,
+  "http": {
+   "200": 14,
+   "429": 1,
+   "503": 2
+  },
+  "ok_calls": 14,
+  "quota_429": 1,
+  "other_429": 0,
+  "status_503": 2,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 17
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.172904,
+  "est_pinned_strong_usd": 0.074823,
+  "tokens_in": 221293,
+  "tokens_out": 1849,
+  "cache_hit_rate": 0.657,
+  "agent_wall_s": 329,
+  "rules": {
+   "baseline.pin": 17
+  },
+  "job": "runs/harbor/A/2026-12-12__13-22-27"
+ },
+ {
+  "task": "pyinfra-dev__pyinfra-1679_interface",
+  "trial": "pyinfra-dev__pyinfra-1679_interf__HF9W54v",
+  "reward": null,
+  "exception": "DaytonaNotFoundError",
+  "policy_version": null,
+  "mode": null,
+  "decisions": 0,
+  "http": {},
+  "ok_calls": 0,
+  "quota_429": 0,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": null,
+  "model_mix": null,
+  "actual_spend_usd": null,
+  "reference_spend_usd": null,
+  "est_pinned_strong_usd": null,
+  "tokens_in": null,
+  "tokens_out": null,
+  "cache_hit_rate": null,
+  "agent_wall_s": 1541,
+  "rules": {},
+  "job": "runs/harbor/A/2026-12-12__13-22-27"
+ },
+ {
+  "task": "sigma67__ytmusicapi-909_interface",
+  "trial": "sigma67__ytmusicapi-909_interfac__hceSbkS",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 15,
+  "http": {
+   "200": 13,
+   "429": 1,
+   "503": 1
+  },
+  "ok_calls": 13,
+  "quota_429": 1,
+  "other_429": 0,
+  "status_503": 1,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 15
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.119678,
+  "est_pinned_strong_usd": 0.049224,
+  "tokens_in": 138060,
+  "tokens_out": 4302,
+  "cache_hit_rate": 0.756,
+  "agent_wall_s": 361,
+  "rules": {
+   "baseline.pin": 15
+  },
+  "job": "runs/harbor/A/2026-12-12__13-22-27"
+ },
+ {
+  "task": "copier-org__copier-2646",
+  "trial": "copier-org__copier-2646__bhsNbaA",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 31,
+  "http": {
+   "200": 19,
+   "429": 9,
+   "503": 3
+  },
+  "ok_calls": 19,
+  "quota_429": 1,
+  "other_429": 8,
+  "status_503": 3,
+  "key_recoveries": 1,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.117794,
+  "est_pinned_strong_usd": 0.081014,
+  "tokens_in": 150919,
+  "tokens_out": 1228,
+  "cache_hit_rate": 0.361,
+  "agent_wall_s": 781,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/A/2026-12-12__15-01-45"
+ },
+ {
+  "task": "nesquena__hermes-webui-330_interface",
+  "trial": "nesquena__hermes-webui-330_inter__mRzqRnx",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 31,
+  "http": {
+   "200": 21,
+   "429": 9,
+   "503": 1
+  },
+  "ok_calls": 21,
+  "quota_429": 9,
+  "other_429": 0,
+  "status_503": 1,
+  "key_recoveries": 9,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.179233,
+  "est_pinned_strong_usd": 0.080549,
+  "tokens_in": 230488,
+  "tokens_out": 1698,
+  "cache_hit_rate": 0.634,
+  "agent_wall_s": 456,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/A/2026-12-12__15-01-45"
+ },
+ {
+  "task": "olofk__fusesoc-776_interface",
+  "trial": "olofk__fusesoc-776_interface__PbQLEP9",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 30,
+  "http": {
+   "200": 17,
+   "429": 7,
+   "503": 6
+  },
+  "ok_calls": 17,
+  "quota_429": 7,
+  "other_429": 0,
+  "status_503": 6,
+  "key_recoveries": 6,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 30
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.226226,
+  "est_pinned_strong_usd": 0.099713,
+  "tokens_in": 269499,
+  "tokens_out": 6427,
+  "cache_hit_rate": 0.695,
+  "agent_wall_s": 519,
+  "rules": {
+   "baseline.pin": 30
+  },
+  "job": "runs/harbor/A/2026-12-12__15-01-45"
+ },
+ {
+  "task": "pyinfra-dev__pyinfra-1679_interface",
+  "trial": "pyinfra-dev__pyinfra-1679_interf__xTgw7Xr",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 31,
+  "http": {
+   "200": 21,
+   "429": 6,
+   "503": 4
+  },
+  "ok_calls": 21,
+  "quota_429": 6,
+  "other_429": 0,
+  "status_503": 4,
+  "key_recoveries": 6,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.187896,
+  "est_pinned_strong_usd": 0.086674,
+  "tokens_in": 215673,
+  "tokens_out": 6971,
+  "cache_hit_rate": 0.695,
+  "agent_wall_s": 767,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/A/2026-12-12__15-01-45"
+ },
+ {
+  "task": "sigma67__ytmusicapi-909_interface",
+  "trial": "sigma67__ytmusicapi-909_interfac__qMaYnR5",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_strong",
+  "decisions": 30,
+  "http": {
+   "200": 6,
+   "429": 24
+  },
+  "ok_calls": 6,
+  "quota_429": 10,
+  "other_429": 14,
+  "status_503": 0,
+  "key_recoveries": 9,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 30
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.025147,
+  "est_pinned_strong_usd": 0.016975,
+  "tokens_in": 27514,
+  "tokens_out": 1203,
+  "cache_hit_rate": 0.44,
+  "agent_wall_s": 360,
+  "rules": {
+   "baseline.pin": 30
+  },
+  "job": "runs/harbor/A/2026-12-12__15-01-45"
+ },
+ {
+  "task": "copier-org__copier-2646",
+  "trial": "copier-org__copier-2646__f2VsEiD",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_cheap",
+  "decisions": 31,
+  "http": {
+   "200": 31
+  },
+  "ok_calls": 31,
+  "quota_429": 0,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.015793,
+  "est_pinned_strong_usd": 0.067989,
+  "tokens_in": 303970,
+  "tokens_out": 3716,
+  "cache_hit_rate": 0.848,
+  "agent_wall_s": 53,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/B/2026-12-12__13-22-27"
+ },
+ {
+  "task": "nesquena__hermes-webui-330_interface",
+  "trial": "nesquena__hermes-webui-330_inter__qBDr3Bc",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_cheap",
+  "decisions": 31,
+  "http": {
+   "200": 31
+  },
+  "ok_calls": 31,
+  "quota_429": 0,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.078663,
+  "est_pinned_strong_usd": 0.246098,
+  "tokens_in": 1519353,
+  "tokens_out": 16843,
+  "cache_hit_rate": 0.933,
+  "agent_wall_s": 169,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/B/2026-12-12__13-22-27"
+ },
+ {
+  "task": "olofk__fusesoc-776_interface",
+  "trial": "olofk__fusesoc-776_interface__zdeBF3U",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_cheap",
+  "decisions": 31,
+  "http": {
+   "200": 31
+  },
+  "ok_calls": 31,
+  "quota_429": 0,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.020862,
+  "est_pinned_strong_usd": 0.083924,
+  "tokens_in": 399106,
+  "tokens_out": 5665,
+  "cache_hit_rate": 0.878,
+  "agent_wall_s": 58,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/B/2026-12-12__13-22-27"
+ },
+ {
+  "task": "pyinfra-dev__pyinfra-1679_interface",
+  "trial": "pyinfra-dev__pyinfra-1679_interf__tcCwjkr",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_cheap",
+  "decisions": 31,
+  "http": {
+   "200": 31
+  },
+  "ok_calls": 31,
+  "quota_429": 0,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.02507,
+  "est_pinned_strong_usd": 0.113905,
+  "tokens_in": 463834,
+  "tokens_out": 11739,
+  "cache_hit_rate": 0.888,
+  "agent_wall_s": 127,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/B/2026-12-12__13-22-27"
+ },
+ {
+  "task": "sigma67__ytmusicapi-909_interface",
+  "trial": "sigma67__ytmusicapi-909_interfac__wHxwbAr",
+  "reward": null,
+  "exception": "DownloadVerifierDirError",
+  "policy_version": "0.3.0",
+  "mode": "pin_cheap",
+  "decisions": 31,
+  "http": {
+   "200": 31
+  },
+  "ok_calls": 31,
+  "quota_429": 0,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.026816,
+  "est_pinned_strong_usd": 0.106431,
+  "tokens_in": 504197,
+  "tokens_out": 10037,
+  "cache_hit_rate": 0.909,
+  "agent_wall_s": 102,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/B/2026-12-12__13-22-27"
+ },
+ {
+  "task": "sigma67__ytmusicapi-909_interface",
+  "trial": "sigma67__ytmusicapi-909_interfac__7gHJKEg",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "pin_cheap",
+  "decisions": 31,
+  "http": {
+   "200": 31
+  },
+  "ok_calls": 31,
+  "quota_429": 0,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "nvidia/nemotron-3.5-lightning:free": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.032761,
+  "est_pinned_strong_usd": 0.121187,
+  "tokens_in": 623793,
+  "tokens_out": 9821,
+  "cache_hit_rate": 0.911,
+  "agent_wall_s": 131,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "job": "runs/harbor/B/2026-12-12__15-55-21"
+ },
+ {
+  "task": "copier-org__copier-2646",
+  "trial": "copier-org__copier-2646__qnWPNm3",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "route",
+  "decisions": 31,
+  "http": {
+   "200": 24,
+   "429": 6,
+   "503": 1
+  },
+  "ok_calls": 24,
+  "quota_429": 2,
+  "other_429": 4,
+  "status_503": 1,
+  "key_recoveries": 2,
+  "failovers": 1,
+  "switches": 1,
+  "model_mix": {
+   "gemini-3.8-flash": 17,
+   "nvidia/nemotron-3.5-lightning:free": 14
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.049888,
+  "est_pinned_strong_usd": 0.059048,
+  "tokens_in": 212443,
+  "tokens_out": 2070,
+  "cache_hit_rate": 0.753,
+  "agent_wall_s": 364,
+  "rules": {
+   "engine.advice": 3,
+   "stay": 1,
+   "stepup.no_progress": 9,
+   "retry.stay": 4,
+   "retry.failover": 1,
+   "noswitch.min_dwell": 1,
+   "noswitch.incompatible_history": 12
+  },
+  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+ },
+ {
+  "task": "nesquena__hermes-webui-330_interface",
+  "trial": "nesquena__hermes-webui-330_inter__rNG9Sg8",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "route",
+  "decisions": 30,
+  "http": {
+   "200": 19,
+   "429": 8,
+   "503": 3
+  },
+  "ok_calls": 19,
+  "quota_429": 8,
+  "other_429": 0,
+  "status_503": 3,
+  "key_recoveries": 8,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 30
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.16735,
+  "est_pinned_strong_usd": 0.086517,
+  "tokens_in": 210498,
+  "tokens_out": 2527,
+  "cache_hit_rate": 0.569,
+  "agent_wall_s": 542,
+  "rules": {
+   "engine.advice": 3,
+   "stepup.failed_cmds": 8,
+   "retry.stay": 2,
+   "stepup.no_progress": 13,
+   "stay": 4
+  },
+  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+ },
+ {
+  "task": "olofk__fusesoc-776_interface",
+  "trial": "olofk__fusesoc-776_interface__p9YBRPn",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "route",
+  "decisions": 31,
+  "http": {
+   "200": 23,
+   "429": 5,
+   "503": 3
+  },
+  "ok_calls": 23,
+  "quota_429": 5,
+  "other_429": 0,
+  "status_503": 3,
+  "key_recoveries": 5,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.253533,
+  "est_pinned_strong_usd": 0.123955,
+  "tokens_in": 293344,
+  "tokens_out": 8940,
+  "cache_hit_rate": 0.654,
+  "agent_wall_s": 656,
+  "rules": {
+   "engine.advice": 5,
+   "retry.stay": 3,
+   "stay": 3,
+   "stepup.no_progress": 20
+  },
+  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+ },
+ {
+  "task": "pyinfra-dev__pyinfra-1679_interface",
+  "trial": "pyinfra-dev__pyinfra-1679_interf__chAPrAE",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "route",
+  "decisions": 31,
+  "http": {
+   "200": 17,
+   "429": 10,
+   "503": 4
+  },
+  "ok_calls": 17,
+  "quota_429": 10,
+  "other_429": 0,
+  "status_503": 4,
+  "key_recoveries": 10,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.105295,
+  "est_pinned_strong_usd": 0.053723,
+  "tokens_in": 122528,
+  "tokens_out": 3573,
+  "cache_hit_rate": 0.624,
+  "agent_wall_s": 833,
+  "rules": {
+   "engine.advice": 3,
+   "stay": 5,
+   "stepup.no_progress": 17,
+   "stepup.failed_cmds": 2,
+   "retry.stay": 4
+  },
+  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+ },
+ {
+  "task": "sigma67__ytmusicapi-909_interface",
+  "trial": "sigma67__ytmusicapi-909_interfac__5Vk44pL",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.3.0",
+  "mode": "route",
+  "decisions": 30,
+  "http": {
+   "200": 13,
+   "429": 14,
+   "503": 3
+  },
+  "ok_calls": 13,
+  "quota_429": 9,
+  "other_429": 5,
+  "status_503": 3,
+  "key_recoveries": 8,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-3.8-flash": 30
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.205104,
+  "est_pinned_strong_usd": 0.086315,
+  "tokens_in": 253222,
+  "tokens_out": 4050,
+  "cache_hit_rate": 0.695,
+  "agent_wall_s": 322,
+  "rules": {
+   "engine.advice": 4,
+   "retry.stay": 8,
+   "stepup.no_progress": 18
+  },
+  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+ }
+]

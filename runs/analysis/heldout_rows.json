@@ -1,344 +1,204 @@
 [
  {
-  "task": "copier-org__copier-2646",
-  "trial": "copier-org__copier-2646__3V2BbfN",
-  "reward": 0.0,
-  "exception": null,
-  "policy_version": "0.3.0",
-  "mode": "pin_strong",
-  "decisions": 7,
-  "http": {
-   "200": 5,
-   "429": 1,
-   "503": 1
-  },
-  "ok_calls": 5,
-  "quota_429": 1,
-  "other_429": 0,
-  "status_503": 1,
-  "key_recoveries": 0,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 7
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.013388,
-  "est_pinned_strong_usd": 0.010457,
-  "tokens_in": 15731,
-  "tokens_out": 424,
-  "cache_hit_rate": 0.276,
-  "agent_wall_s": 118,
-  "rules": {
-   "baseline.pin": 7
-  },
-  "job": "runs/harbor/A/2026-12-12__13-22-27"
- },
- {
   "task": "nesquena__hermes-webui-330_interface",
-  "trial": "nesquena__hermes-webui-330_inter__PEKJsNK",
+  "trial": "nesquena__hermes-webui-330_inter__6AqJgEy",
   "reward": 0.0,
   "exception": null,
-  "policy_version": "0.3.0",
+  "policy_version": "0.4.0",
   "mode": "pin_strong",
-  "decisions": 8,
+  "decisions": 30,
   "http": {
-   "200": 4,
-   "429": 1,
-   "503": 3
+   "200": 27,
+   "429": 3
   },
-  "ok_calls": 4,
-  "quota_429": 1,
-  "other_429": 0,
-  "status_503": 3,
-  "key_recoveries": 0,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 8
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.011069,
-  "est_pinned_strong_usd": 0.009555,
-  "tokens_in": 12928,
-  "tokens_out": 366,
-  "cache_hit_rate": 0.173,
-  "agent_wall_s": 123,
-  "rules": {
-   "baseline.pin": 8
-  },
-  "job": "runs/harbor/A/2026-12-12__13-22-27"
- },
- {
-  "task": "olofk__fusesoc-776_interface",
-  "trial": "olofk__fusesoc-776_interface__teY3Zdy",
-  "reward": 0.0,
-  "exception": null,
-  "policy_version": "0.3.0",
-  "mode": "pin_strong",
-  "decisions": 17,
-  "http": {
-   "200": 14,
-   "429": 1,
-   "503": 2
-  },
-  "ok_calls": 14,
-  "quota_429": 1,
-  "other_429": 0,
-  "status_503": 2,
-  "key_recoveries": 0,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 17
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.172904,
-  "est_pinned_strong_usd": 0.074823,
-  "tokens_in": 221293,
-  "tokens_out": 1849,
-  "cache_hit_rate": 0.657,
-  "agent_wall_s": 329,
-  "rules": {
-   "baseline.pin": 17
-  },
-  "job": "runs/harbor/A/2026-12-12__13-22-27"
- },
- {
-  "task": "pyinfra-dev__pyinfra-1679_interface",
-  "trial": "pyinfra-dev__pyinfra-1679_interf__HF9W54v",
-  "reward": null,
-  "exception": "DaytonaNotFoundError",
-  "policy_version": null,
-  "mode": null,
-  "decisions": 0,
-  "http": {},
-  "ok_calls": 0,
+  "ok_calls": 27,
   "quota_429": 0,
-  "other_429": 0,
+  "other_429": 3,
   "status_503": 0,
   "key_recoveries": 0,
   "failovers": 0,
-  "switches": null,
-  "model_mix": null,
-  "actual_spend_usd": null,
-  "reference_spend_usd": null,
-  "est_pinned_strong_usd": null,
-  "tokens_in": null,
-  "tokens_out": null,
-  "cache_hit_rate": null,
-  "agent_wall_s": 1541,
-  "rules": {},
-  "job": "runs/harbor/A/2026-12-12__13-22-27"
+  "switches": 0,
+  "model_mix": {
+   "gemini-4-hydrogen": 30
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 1.229113,
+  "est_pinned_strong_usd": 0.238294,
+  "tokens_in": 785334,
+  "tokens_out": 6815,
+  "cache_hit_rate": 0.885,
+  "agent_wall_s": 106,
+  "rules": {
+   "baseline.pin": 30
+  },
+  "tests": {
+   "passed": 4,
+   "failed": 4,
+   "errors": 0,
+   "summary": "4 failed, 4 passed in 0.87s"
+  },
+  "job": "runs/harbor/A/2026-12-12__17-19-13"
  },
  {
-  "task": "sigma67__ytmusicapi-909_interface",
-  "trial": "sigma67__ytmusicapi-909_interfac__hceSbkS",
+  "task": "copier-org__copier-2646",
+  "trial": "copier-org__copier-2646__HgbWSSQ",
   "reward": 0.0,
   "exception": null,
-  "policy_version": "0.3.0",
+  "policy_version": "0.4.0",
   "mode": "pin_strong",
-  "decisions": 15,
+  "decisions": 31,
   "http": {
-   "200": 13,
-   "429": 1,
+   "200": 28,
+   "429": 3
+  },
+  "ok_calls": 28,
+  "quota_429": 0,
+  "other_429": 3,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-4-hydrogen": 31
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.678311,
+  "est_pinned_strong_usd": 0.309341,
+  "tokens_in": 384847,
+  "tokens_out": 13472,
+  "cache_hit_rate": 0.673,
+  "agent_wall_s": 152,
+  "rules": {
+   "baseline.pin": 31
+  },
+  "tests": {
+   "passed": 6,
+   "failed": 1,
+   "errors": 0,
+   "summary": "1 failed, 6 passed in 10.15s"
+  },
+  "job": "runs/harbor/A/2026-12-12__17-26-16"
+ },
+ {
+  "task": "olofk__fusesoc-776_interface",
+  "trial": "olofk__fusesoc-776_interface__mKifdVE",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.4.0",
+  "mode": "pin_strong",
+  "decisions": 31,
+  "http": {
+   "200": 23,
+   "429": 7,
    "503": 1
   },
-  "ok_calls": 13,
-  "quota_429": 1,
-  "other_429": 0,
+  "ok_calls": 23,
+  "quota_429": 0,
+  "other_429": 7,
   "status_503": 1,
   "key_recoveries": 0,
   "failovers": 0,
   "switches": 0,
   "model_mix": {
-   "gemini-3.8-flash": 15
+   "gemini-4-hydrogen": 31
   },
   "actual_spend_usd": 0,
-  "reference_spend_usd": 0.119678,
-  "est_pinned_strong_usd": 0.049224,
-  "tokens_in": 138060,
-  "tokens_out": 4302,
-  "cache_hit_rate": 0.756,
-  "agent_wall_s": 361,
+  "reference_spend_usd": 0.599813,
+  "est_pinned_strong_usd": 0.21475,
+  "tokens_in": 360730,
+  "tokens_out": 7829,
+  "cache_hit_rate": 0.749,
+  "agent_wall_s": 248,
   "rules": {
-   "baseline.pin": 15
+   "baseline.pin": 31
   },
-  "job": "runs/harbor/A/2026-12-12__13-22-27"
+  "tests": {
+   "passed": 14,
+   "failed": 1,
+   "errors": 0,
+   "summary": "1 failed, 14 passed in 1.17s"
+  },
+  "job": "runs/harbor/A/2026-12-12__17-26-16"
  },
  {
-  "task": "copier-org__copier-2646",
-  "trial": "copier-org__copier-2646__bhsNbaA",
+  "task": "pyinfra-dev__pyinfra-1679_interface",
+  "trial": "pyinfra-dev__pyinfra-1679_interf__vorar3D",
   "reward": 0.0,
   "exception": null,
-  "policy_version": "0.3.0",
+  "policy_version": "0.4.0",
+  "mode": "pin_strong",
+  "decisions": 30,
+  "http": {
+   "200": 25,
+   "429": 5
+  },
+  "ok_calls": 25,
+  "quota_429": 0,
+  "other_429": 5,
+  "status_503": 0,
+  "key_recoveries": 0,
+  "failovers": 0,
+  "switches": 0,
+  "model_mix": {
+   "gemini-4-hydrogen": 30
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.751184,
+  "est_pinned_strong_usd": 0.329609,
+  "tokens_in": 407339,
+  "tokens_out": 18690,
+  "cache_hit_rate": 0.726,
+  "agent_wall_s": 183,
+  "rules": {
+   "baseline.pin": 30
+  },
+  "tests": {
+   "passed": 10,
+   "failed": 3,
+   "errors": 0,
+   "summary": "3 failed, 10 passed in 0.14s"
+  },
+  "job": "runs/harbor/A/2026-12-12__17-26-16"
+ },
+ {
+  "task": "sigma67__ytmusicapi-909_interface",
+  "trial": "sigma67__ytmusicapi-909_interfac__QKmVpVo",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.4.0",
   "mode": "pin_strong",
   "decisions": 31,
   "http": {
-   "200": 19,
-   "429": 9,
-   "503": 3
+   "200": 30,
+   "429": 1
   },
-  "ok_calls": 19,
+  "ok_calls": 30,
   "quota_429": 1,
-  "other_429": 8,
-  "status_503": 3,
+  "other_429": 0,
+  "status_503": 0,
   "key_recoveries": 1,
   "failovers": 0,
   "switches": 0,
   "model_mix": {
-   "gemini-3.8-flash": 31
+   "gemini-4-hydrogen": 31
   },
   "actual_spend_usd": 0,
-  "reference_spend_usd": 0.117794,
-  "est_pinned_strong_usd": 0.081014,
-  "tokens_in": 150919,
-  "tokens_out": 1228,
-  "cache_hit_rate": 0.361,
-  "agent_wall_s": 781,
+  "reference_spend_usd": 1.160325,
+  "est_pinned_strong_usd": 0.402539,
+  "tokens_in": 708025,
+  "tokens_out": 13105,
+  "cache_hit_rate": 0.751,
+  "agent_wall_s": 479,
   "rules": {
    "baseline.pin": 31
   },
-  "job": "runs/harbor/A/2026-12-12__15-01-45"
- },
- {
-  "task": "nesquena__hermes-webui-330_interface",
-  "trial": "nesquena__hermes-webui-330_inter__mRzqRnx",
-  "reward": 0.0,
-  "exception": null,
-  "policy_version": "0.3.0",
-  "mode": "pin_strong",
-  "decisions": 31,
-  "http": {
-   "200": 21,
-   "429": 9,
-   "503": 1
+  "tests": {
+   "passed": 5,
+   "failed": 20,
+   "errors": 14,
+   "summary": "20 failed, 5 passed, 14 errors, 20 retried in 201.86s (0:03:21)"
   },
-  "ok_calls": 21,
-  "quota_429": 9,
-  "other_429": 0,
-  "status_503": 1,
-  "key_recoveries": 9,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 31
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.179233,
-  "est_pinned_strong_usd": 0.080549,
-  "tokens_in": 230488,
-  "tokens_out": 1698,
-  "cache_hit_rate": 0.634,
-  "agent_wall_s": 456,
-  "rules": {
-   "baseline.pin": 31
-  },
-  "job": "runs/harbor/A/2026-12-12__15-01-45"
- },
- {
-  "task": "olofk__fusesoc-776_interface",
-  "trial": "olofk__fusesoc-776_interface__PbQLEP9",
-  "reward": 0.0,
-  "exception": null,
-  "policy_version": "0.3.0",
-  "mode": "pin_strong",
-  "decisions": 30,
-  "http": {
-   "200": 17,
-   "429": 7,
-   "503": 6
-  },
-  "ok_calls": 17,
-  "quota_429": 7,
-  "other_429": 0,
-  "status_503": 6,
-  "key_recoveries": 6,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 30
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.226226,
-  "est_pinned_strong_usd": 0.099713,
-  "tokens_in": 269499,
-  "tokens_out": 6427,
-  "cache_hit_rate": 0.695,
-  "agent_wall_s": 519,
-  "rules": {
-   "baseline.pin": 30
-  },
-  "job": "runs/harbor/A/2026-12-12__15-01-45"
- },
- {
-  "task": "pyinfra-dev__pyinfra-1679_interface",
-  "trial": "pyinfra-dev__pyinfra-1679_interf__xTgw7Xr",
-  "reward": 0.0,
-  "exception": null,
-  "policy_version": "0.3.0",
-  "mode": "pin_strong",
-  "decisions": 31,
-  "http": {
-   "200": 21,
-   "429": 6,
-   "503": 4
-  },
-  "ok_calls": 21,
-  "quota_429": 6,
-  "other_429": 0,
-  "status_503": 4,
-  "key_recoveries": 6,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 31
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.187896,
-  "est_pinned_strong_usd": 0.086674,
-  "tokens_in": 215673,
-  "tokens_out": 6971,
-  "cache_hit_rate": 0.695,
-  "agent_wall_s": 767,
-  "rules": {
-   "baseline.pin": 31
-  },
-  "job": "runs/harbor/A/2026-12-12__15-01-45"
- },
- {
-  "task": "sigma67__ytmusicapi-909_interface",
-  "trial": "sigma67__ytmusicapi-909_interfac__qMaYnR5",
-  "reward": 0.0,
-  "exception": null,
-  "policy_version": "0.3.0",
-  "mode": "pin_strong",
-  "decisions": 30,
-  "http": {
-   "200": 6,
-   "429": 24
-  },
-  "ok_calls": 6,
-  "quota_429": 10,
-  "other_429": 14,
-  "status_503": 0,
-  "key_recoveries": 9,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 30
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.025147,
-  "est_pinned_strong_usd": 0.016975,
-  "tokens_in": 27514,
-  "tokens_out": 1203,
-  "cache_hit_rate": 0.44,
-  "agent_wall_s": 360,
-  "rules": {
-   "baseline.pin": 30
-  },
-  "job": "runs/harbor/A/2026-12-12__15-01-45"
+  "job": "runs/harbor/A/2026-12-12__17-26-16"
  },
  {
   "task": "copier-org__copier-2646",
@@ -370,6 +230,12 @@
   "agent_wall_s": 53,
   "rules": {
    "baseline.pin": 31
+  },
+  "tests": {
+   "passed": 6,
+   "failed": 1,
+   "errors": 0,
+   "summary": "1 failed, 6 passed in 44.40s"
   },
   "job": "runs/harbor/B/2026-12-12__13-22-27"
  },
@@ -404,6 +270,12 @@
   "rules": {
    "baseline.pin": 31
   },
+  "tests": {
+   "passed": 3,
+   "failed": 5,
+   "errors": 0,
+   "summary": "5 failed, 3 passed in 0.90s"
+  },
   "job": "runs/harbor/B/2026-12-12__13-22-27"
  },
  {
@@ -436,6 +308,12 @@
   "agent_wall_s": 58,
   "rules": {
    "baseline.pin": 31
+  },
+  "tests": {
+   "passed": 14,
+   "failed": 1,
+   "errors": 0,
+   "summary": "1 failed, 14 passed in 2.07s"
   },
   "job": "runs/harbor/B/2026-12-12__13-22-27"
  },
@@ -470,6 +348,12 @@
   "rules": {
    "baseline.pin": 31
   },
+  "tests": {
+   "passed": 10,
+   "failed": 3,
+   "errors": 0,
+   "summary": "3 failed, 10 passed in 0.17s"
+  },
   "job": "runs/harbor/B/2026-12-12__13-22-27"
  },
  {
@@ -503,6 +387,7 @@
   "rules": {
    "baseline.pin": 31
   },
+  "tests": null,
   "job": "runs/harbor/B/2026-12-12__13-22-27"
  },
  {
@@ -536,201 +421,235 @@
   "rules": {
    "baseline.pin": 31
   },
+  "tests": {
+   "passed": 0,
+   "failed": 0,
+   "errors": 1,
+   "summary": "1 error in 0.22s"
+  },
   "job": "runs/harbor/B/2026-12-12__15-55-21"
  },
  {
   "task": "copier-org__copier-2646",
-  "trial": "copier-org__copier-2646__qnWPNm3",
+  "trial": "copier-org__copier-2646__ogb25Wt",
   "reward": 0.0,
   "exception": null,
-  "policy_version": "0.3.0",
+  "policy_version": "0.4.0",
   "mode": "route",
   "decisions": 31,
   "http": {
-   "200": 24,
-   "429": 6,
-   "503": 1
+   "200": 27,
+   "429": 4
   },
-  "ok_calls": 24,
-  "quota_429": 2,
-  "other_429": 4,
-  "status_503": 1,
-  "key_recoveries": 2,
+  "ok_calls": 27,
+  "quota_429": 1,
+  "other_429": 3,
+  "status_503": 0,
+  "key_recoveries": 1,
   "failovers": 1,
   "switches": 1,
   "model_mix": {
-   "gemini-3.8-flash": 17,
-   "nvidia/nemotron-3.5-lightning:free": 14
+   "gemini-4-hydrogen": 27,
+   "nvidia/nemotron-3.5-lightning:free": 4
   },
   "actual_spend_usd": 0,
-  "reference_spend_usd": 0.049888,
-  "est_pinned_strong_usd": 0.059048,
-  "tokens_in": 212443,
-  "tokens_out": 2070,
-  "cache_hit_rate": 0.753,
-  "agent_wall_s": 364,
+  "reference_spend_usd": 1.665683,
+  "est_pinned_strong_usd": 0.568909,
+  "tokens_in": 1143960,
+  "tokens_out": 26508,
+  "cache_hit_rate": 0.826,
+  "agent_wall_s": 217,
   "rules": {
-   "engine.advice": 3,
-   "stay": 1,
-   "stepup.no_progress": 9,
-   "retry.stay": 4,
+   "engine.advice": 6,
+   "stepup.no_progress": 13,
+   "stay": 6,
+   "retry.stay": 2,
    "retry.failover": 1,
    "noswitch.min_dwell": 1,
-   "noswitch.incompatible_history": 12
+   "noswitch.incompatible_history": 2
   },
-  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+  "tests": {
+   "passed": 6,
+   "failed": 1,
+   "errors": 0,
+   "summary": "1 failed, 6 passed in 10.34s"
+  },
+  "job": "runs/harbor/BEST/2026-12-12__17-50-43"
  },
  {
   "task": "nesquena__hermes-webui-330_interface",
-  "trial": "nesquena__hermes-webui-330_inter__rNG9Sg8",
+  "trial": "nesquena__hermes-webui-330_inter__iLHcPMS",
   "reward": 0.0,
   "exception": null,
-  "policy_version": "0.3.0",
-  "mode": "route",
-  "decisions": 30,
-  "http": {
-   "200": 19,
-   "429": 8,
-   "503": 3
-  },
-  "ok_calls": 19,
-  "quota_429": 8,
-  "other_429": 0,
-  "status_503": 3,
-  "key_recoveries": 8,
-  "failovers": 0,
-  "switches": 0,
-  "model_mix": {
-   "gemini-3.8-flash": 30
-  },
-  "actual_spend_usd": 0,
-  "reference_spend_usd": 0.16735,
-  "est_pinned_strong_usd": 0.086517,
-  "tokens_in": 210498,
-  "tokens_out": 2527,
-  "cache_hit_rate": 0.569,
-  "agent_wall_s": 542,
-  "rules": {
-   "engine.advice": 3,
-   "stepup.failed_cmds": 8,
-   "retry.stay": 2,
-   "stepup.no_progress": 13,
-   "stay": 4
-  },
-  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
- },
- {
-  "task": "olofk__fusesoc-776_interface",
-  "trial": "olofk__fusesoc-776_interface__p9YBRPn",
-  "reward": 0.0,
-  "exception": null,
-  "policy_version": "0.3.0",
+  "policy_version": "0.4.0",
   "mode": "route",
   "decisions": 31,
   "http": {
    "200": 23,
-   "429": 5,
-   "503": 3
+   "429": 6,
+   "503": 2
   },
   "ok_calls": 23,
   "quota_429": 5,
-  "other_429": 0,
-  "status_503": 3,
+  "other_429": 1,
+  "status_503": 2,
   "key_recoveries": 5,
   "failovers": 0,
   "switches": 0,
   "model_mix": {
-   "gemini-3.8-flash": 31
+   "gemini-4-hydrogen": 31
   },
   "actual_spend_usd": 0,
-  "reference_spend_usd": 0.253533,
-  "est_pinned_strong_usd": 0.123955,
-  "tokens_in": 293344,
-  "tokens_out": 8940,
-  "cache_hit_rate": 0.654,
-  "agent_wall_s": 656,
+  "reference_spend_usd": 1.135029,
+  "est_pinned_strong_usd": 0.196886,
+  "tokens_in": 746866,
+  "tokens_out": 1964,
+  "cache_hit_rate": 0.881,
+  "agent_wall_s": 99,
   "rules": {
-   "engine.advice": 5,
+   "engine.advice": 6,
+   "stepup.no_progress": 18,
    "retry.stay": 3,
-   "stay": 3,
-   "stepup.no_progress": 20
+   "stay": 4
   },
-  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+  "tests": {
+   "passed": 4,
+   "failed": 4,
+   "errors": 0,
+   "summary": "4 failed, 4 passed in 0.87s"
+  },
+  "job": "runs/harbor/BEST/2026-12-12__17-50-43"
  },
  {
-  "task": "pyinfra-dev__pyinfra-1679_interface",
-  "trial": "pyinfra-dev__pyinfra-1679_interf__chAPrAE",
-  "reward": 0.0,
+  "task": "olofk__fusesoc-776_interface",
+  "trial": "olofk__fusesoc-776_interface__bnCdqfA",
+  "reward": 1.0,
   "exception": null,
-  "policy_version": "0.3.0",
+  "policy_version": "0.4.0",
   "mode": "route",
   "decisions": 31,
   "http": {
-   "200": 17,
-   "429": 10,
-   "503": 4
+   "200": 29,
+   "429": 2
   },
-  "ok_calls": 17,
-  "quota_429": 10,
+  "ok_calls": 29,
+  "quota_429": 2,
   "other_429": 0,
-  "status_503": 4,
-  "key_recoveries": 10,
+  "status_503": 0,
+  "key_recoveries": 2,
   "failovers": 0,
   "switches": 0,
   "model_mix": {
-   "gemini-3.8-flash": 31
+   "gemini-4-hydrogen": 31
   },
   "actual_spend_usd": 0,
-  "reference_spend_usd": 0.105295,
-  "est_pinned_strong_usd": 0.053723,
-  "tokens_in": 122528,
-  "tokens_out": 3573,
-  "cache_hit_rate": 0.624,
-  "agent_wall_s": 833,
+  "reference_spend_usd": 2.039499,
+  "est_pinned_strong_usd": 0.873555,
+  "tokens_in": 1258851,
+  "tokens_out": 20163,
+  "cache_hit_rate": 0.65,
+  "agent_wall_s": 385,
   "rules": {
-   "engine.advice": 3,
-   "stay": 5,
-   "stepup.no_progress": 17,
-   "stepup.failed_cmds": 2,
-   "retry.stay": 4
+   "engine.advice": 5,
+   "stay": 8,
+   "stepup.failed_cmds": 1,
+   "stepup.no_progress": 17
   },
-  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+  "tests": {
+   "passed": 15,
+   "failed": 0,
+   "errors": 0,
+   "summary": "15 passed in 1.29s"
+  },
+  "job": "runs/harbor/BEST/2026-12-12__17-50-43"
+ },
+ {
+  "task": "pyinfra-dev__pyinfra-1679_interface",
+  "trial": "pyinfra-dev__pyinfra-1679_interf__WKLMY3j",
+  "reward": 0.0,
+  "exception": null,
+  "policy_version": "0.4.0",
+  "mode": "route",
+  "decisions": 31,
+  "http": {
+   "200": 27,
+   "429": 4
+  },
+  "ok_calls": 27,
+  "quota_429": 1,
+  "other_429": 3,
+  "status_503": 0,
+  "key_recoveries": 1,
+  "failovers": 1,
+  "switches": 1,
+  "model_mix": {
+   "gemini-4-hydrogen": 27,
+   "nvidia/nemotron-3.5-lightning:free": 4
+  },
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.759794,
+  "est_pinned_strong_usd": 0.364057,
+  "tokens_in": 545753,
+  "tokens_out": 13003,
+  "cache_hit_rate": 0.71,
+  "agent_wall_s": 196,
+  "rules": {
+   "engine.advice": 7,
+   "stepup.no_progress": 13,
+   "stay": 5,
+   "retry.stay": 2,
+   "retry.failover": 1,
+   "noswitch.min_dwell": 1,
+   "noswitch.incompatible_history": 2
+  },
+  "tests": {
+   "passed": 10,
+   "failed": 3,
+   "errors": 0,
+   "summary": "3 failed, 10 passed in 0.14s"
+  },
+  "job": "runs/harbor/BEST/2026-12-12__17-50-43"
  },
  {
   "task": "sigma67__ytmusicapi-909_interface",
-  "trial": "sigma67__ytmusicapi-909_interfac__5Vk44pL",
+  "trial": "sigma67__ytmusicapi-909_interfac__uoGDC4K",
   "reward": 0.0,
   "exception": null,
-  "policy_version": "0.3.0",
+  "policy_version": "0.4.0",
   "mode": "route",
-  "decisions": 30,
+  "decisions": 31,
   "http": {
-   "200": 13,
-   "429": 14,
-   "503": 3
+   "200": 26,
+   "429": 5
   },
-  "ok_calls": 13,
-  "quota_429": 9,
-  "other_429": 5,
-  "status_503": 3,
-  "key_recoveries": 8,
+  "ok_calls": 26,
+  "quota_429": 5,
+  "other_429": 0,
+  "status_503": 0,
+  "key_recoveries": 5,
   "failovers": 0,
   "switches": 0,
   "model_mix": {
-   "gemini-3.8-flash": 30
+   "gemini-4-hydrogen": 31
   },
   "actual_spend_usd": 0,
-  "reference_spend_usd": 0.205104,
-  "est_pinned_strong_usd": 0.086315,
-  "tokens_in": 253222,
-  "tokens_out": 4050,
-  "cache_hit_rate": 0.695,
-  "agent_wall_s": 322,
+  "reference_spend_usd": 1.526105,
+  "est_pinned_strong_usd": 0.575152,
+  "tokens_in": 773028,
+  "tokens_out": 48875,
+  "cache_hit_rate": 0.863,
+  "agent_wall_s": 324,
   "rules": {
    "engine.advice": 4,
-   "retry.stay": 8,
-   "stepup.no_progress": 18
+   "stepup.no_progress": 26,
+   "stepup.failed_cmds": 1
   },
-  "job": "runs/harbor/BEST/2026-12-12__15-02-05"
+  "tests": {
+   "passed": 0,
+   "failed": 0,
+   "errors": 1,
+   "summary": "1 error in 0.23s"
+  },
+  "job": "runs/harbor/BEST/2026-12-12__17-50-43"
  }
 ]

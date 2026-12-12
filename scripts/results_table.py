@@ -18,6 +18,19 @@ def t(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() if s else None
 
 
+def verifier_tests(d):
+    """Last pytest summary line in verifier/test-stdout.txt -> {passed, failed, errors, summary}."""
+    f = os.path.join(d, "verifier", "test-stdout.txt")
+    if not os.path.exists(f):
+        return None
+    lines = [l for l in open(f, errors="replace") if re.match(r"^=+ .*\b(passed|failed|error|errors)\b.* in [0-9.]+s", l)]
+    if not lines:
+        return None
+    line = lines[-1].strip("= \n")
+    n = lambda k: int(m.group(1)) if (m := re.search(r"(\d+) " + k + r"\b", line)) else 0
+    return {"passed": n("passed"), "failed": n("failed"), "errors": n("errors") or n("error"), "summary": line}
+
+
 def trial_row(d):
     res = json.load(open(os.path.join(d, "result.json")))
     recs = []
@@ -34,6 +47,7 @@ def trial_row(d):
     ex = res.get("exception_info")
     reward = ((res.get("verifier_result") or {}).get("rewards") or {}).get("reward")
     plugin = next((r for r in recs if r.get("type") == "plugin_loaded"), {})
+    tests = verifier_tests(d)
     return {
         "task": res.get("task_name", os.path.basename(d)).split("/")[-1],
         "trial": os.path.basename(d.rstrip("/")),
@@ -59,6 +73,7 @@ def trial_row(d):
         "cache_hit_rate": rc.get("cache_hit_rate"),
         "agent_wall_s": round(t(ae.get("finished_at")) - t(ae.get("started_at"))) if ae.get("started_at") and ae.get("finished_at") else None,
         "rules": dict(rules),
+        "tests": tests,
     }
 
 
@@ -78,7 +93,7 @@ def main():
         print(f"{r['job']:40} {r['task']:38} reward={r['reward']} exc={r['exception']} dec={r['decisions']} ok={r['ok_calls']} "
               f"q429={r['quota_429']} o429={r['other_429']} 503={r['status_503']} recov={r['key_recoveries']} failover={r['failovers']} sw={r['switches']} "
               f"ref=${r['reference_spend_usd']} pinA_est=${r['est_pinned_strong_usd']} in={r['tokens_in']} out={r['tokens_out']} "
-              f"cache={r['cache_hit_rate']} wall={r['agent_wall_s']}s mix={r['model_mix']}")
+              f"cache={r['cache_hit_rate']} wall={r['agent_wall_s']}s mix={r['model_mix']} tests={(r['tests'] or {}).get('summary')}")
 
 
 if __name__ == "__main__":

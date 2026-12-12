@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "A-pyinfra-dev__pyinfra-1679_interf__vorar3D",
+  "task_id": "pyinfra-dev",
+  "policy_version": "0.4.0",
+  "decisions": 30,
+  "switches": 0,
+  "model_mix": {
+    "gemini-4-hydrogen": 30
+  },
+  "cost_usd": 0.329609,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.726,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.329609,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 0.751184,
+  "tokens_in": 407339,
+  "tokens_out": 18690,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}

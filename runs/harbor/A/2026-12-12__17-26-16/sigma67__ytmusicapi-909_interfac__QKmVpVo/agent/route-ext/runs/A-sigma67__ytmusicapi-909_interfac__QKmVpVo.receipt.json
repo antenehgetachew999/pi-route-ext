@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "run_id": "A-sigma67__ytmusicapi-909_interfac__QKmVpVo",
+  "task_id": "sigma67",
+  "policy_version": "0.4.0",
+  "decisions": 31,
+  "switches": 0,
+  "model_mix": {
+    "gemini-4-hydrogen": 31
+  },
+  "cost_usd": 0.402539,
+  "cost_from_provider": false,
+  "cache_hit_rate": 0.751,
+  "floors_applied": 0,
+  "l2_subtasks": 0,
+  "est_cost_pinned_strong_usd": 0.402539,
+  "actual_spend_usd": 0,
+  "reference_spend_usd": 1.160325,
+  "tokens_in": 708025,
+  "tokens_out": 13105,
+  "est_label": "ESTIMATE",
+  "aborted": true
+}
